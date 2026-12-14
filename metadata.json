@@ -1,0 +1,8 @@
+{
+  "name": "阿卡西百科",
+  "description": "收錄各種內容、自由民主價值觀的線上百科",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

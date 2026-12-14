@@ -1,0 +1,94 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-serif: 'Noto Serif TC', 'Songti TC', 'Source Han Serif TC', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, .font-serif {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+}
+
+/* Custom scrollbars for timeline and TOC */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(150, 150, 150, 0.3);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(150, 150, 150, 0.5);
+}
+
+@keyframes danmaku-scroll-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes danmaku-scroll-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.danmaku-track-left {
+  animation: danmaku-scroll-left var(--danmaku-duration, 65s) linear infinite;
+  will-change: transform;
+}
+
+.danmaku-track-right {
+  animation: danmaku-scroll-right var(--danmaku-duration, 70s) linear infinite;
+  will-change: transform;
+}
+
+.danmaku-row:hover .danmaku-track-left,
+.danmaku-row:hover .danmaku-track-right {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .danmaku-track-left,
+  .danmaku-track-right,
+  .hero-float-arrow {
+    animation: none;
+  }
+}
+
+@keyframes hero-float-arrow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 4px, 0);
+  }
+}
+
+.hero-float-arrow {
+  animation: hero-float-arrow 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+
