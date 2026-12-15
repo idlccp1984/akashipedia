@@ -108,6 +108,8 @@ function sanitizeSettingsPayload(settings: UserSettings): UserSettings {
     fontFamily: VALID_FONTS.has(settings.fontFamily) ? settings.fontFamily : 'default',
     fontSize: VALID_SIZES.has(settings.fontSize) ? settings.fontSize : 'base',
     lineHeight: VALID_LINE_HEIGHTS.has(settings.lineHeight) ? settings.lineHeight : 'normal',
+    hideFootnotes: Boolean(settings.hideFootnotes),
+    plainLinks: Boolean(settings.plainLinks),
   };
 }
 
@@ -159,6 +161,8 @@ export async function fetchUserDisplaySettings(uid: string): Promise<Partial<Use
       fontFamily: data.fontFamily,
       fontSize: data.fontSize,
       lineHeight: data.lineHeight,
+      hideFootnotes: data.hideFootnotes,
+      plainLinks: data.plainLinks,
     });
   } catch (error) {
     handleFirestoreError(error, OperationType.GET, prefPath);

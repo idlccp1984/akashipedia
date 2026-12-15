@@ -3,10 +3,10 @@
 
 @layer base {
   :root {
-    --font-serif: 'Noto Serif TC', 'Songti TC', 'Source Han Serif TC', Georgia, serif;
-    --font-sans: 'Plus Jakarta Sans', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
-    --font-kai: 'Kaiti TC', 'STKaiti', 'BiauKai', 'DFKai-SB', 'Noto Serif TC', Georgia, serif;
-    --font-mono-tc: ui-monospace, 'SFMono-Regular', 'Noto Sans Mono CJK TC', Menlo, Monaco, Consolas, monospace;
+    --font-serif: 'Noto Serif TC', 'Songti TC', 'Source Han Serif TC', 'PMingLiU', Georgia, serif;
+    --font-sans: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', 'Source Han Sans TC', system-ui, sans-serif;
+    --font-kai: 'LXGW WenKai TC', 'Kaiti TC', 'BiauKai', 'DFKai-SB', 'STKaiti', 'Noto Serif TC', serif;
+    --font-mono-tc: 'Noto Sans Mono CJK TC', 'Noto Sans TC', ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
     --reading-line-height: 1.65;
   }
 
@@ -16,37 +16,77 @@
     line-height: var(--reading-line-height);
   }
 
+  html[data-font='sans'] {
+    --font-serif: var(--font-sans);
+  }
+
   html[data-font='sans'] body,
   html[data-font='sans'] h1,
   html[data-font='sans'] h2,
   html[data-font='sans'] h3,
+  html[data-font='sans'] h4,
+  html[data-font='sans'] .font-sans,
   html[data-font='sans'] .font-serif {
     font-family: var(--font-sans);
+  }
+
+  html[data-font='serif'] {
+    --font-sans: var(--font-serif);
   }
 
   html[data-font='serif'] body,
   html[data-font='serif'] h1,
   html[data-font='serif'] h2,
   html[data-font='serif'] h3,
-  html[data-font='serif'] .font-sans {
+  html[data-font='serif'] h4,
+  html[data-font='serif'] .font-sans,
+  html[data-font='serif'] .font-serif {
     font-family: var(--font-serif);
+  }
+
+  html[data-font='kai'] {
+    --font-sans: var(--font-kai);
+    --font-serif: var(--font-kai);
   }
 
   html[data-font='kai'] body,
   html[data-font='kai'] h1,
   html[data-font='kai'] h2,
   html[data-font='kai'] h3,
+  html[data-font='kai'] h4,
   html[data-font='kai'] .font-sans,
   html[data-font='kai'] .font-serif {
     font-family: var(--font-kai);
+  }
+
+  html[data-font='mono'] {
+    --font-sans: var(--font-mono-tc);
+    --font-serif: var(--font-mono-tc);
   }
 
   html[data-font='mono'] body,
   html[data-font='mono'] h1,
   html[data-font='mono'] h2,
   html[data-font='mono'] h3,
+  html[data-font='mono'] h4,
   html[data-font='mono'] .font-sans,
   html[data-font='mono'] .font-serif {
+    font-family: var(--font-mono-tc);
+  }
+
+  .font-preview-sans {
+    font-family: var(--font-sans);
+  }
+
+  .font-preview-serif {
+    font-family: var(--font-serif);
+  }
+
+  .font-preview-kai {
+    font-family: var(--font-kai);
+  }
+
+  .font-preview-mono {
     font-family: var(--font-mono-tc);
   }
 
@@ -147,4 +187,89 @@
 
 .hero-float-arrow {
   animation: hero-float-arrow 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+/* User Reading Settings: Hide Footnotes */
+html[data-hide-footnotes='true'] [data-cite-ref],
+html[data-hide-footnotes='true'] [data-cite-backlink] {
+  display: none;
+}
+
+/* User Reading Settings: Neutral Non-Blue Links */
+html[data-plain-links='true'] a:not(.danmaku-item),
+html[data-plain-links='true'] :is(button, dd, ol, h3, span, div):not(.danmaku-item):is(
+  [class*='text-[#0645ad]'],
+  [class*='text-[#6b9eff]'],
+  [class*='text-blue-600'],
+  [class*='text-blue-700'],
+  [class*='dark:text-blue-400'],
+  [class*='dark:text-sky-400'],
+  [class*='text-sky-700']
+) {
+  color: #202122;
+}
+
+html.dark[data-plain-links='true'] a:not(.danmaku-item),
+html.dark[data-plain-links='true'] :is(button, dd, ol, h3, span, div):not(.danmaku-item):is(
+  [class*='text-[#0645ad]'],
+  [class*='text-[#6b9eff]'],
+  [class*='text-blue-600'],
+  [class*='text-blue-700'],
+  [class*='dark:text-blue-400'],
+  [class*='dark:text-sky-400'],
+  [class*='text-sky-700']
+) {
+  color: #e5e7eb;
+}
+
+html[data-plain-links='true'] :is(a, button, span, h3, div):not(.danmaku-item):is(
+  [class*='hover:text-blue-'],
+  [class*='hover:text-sky-']
+):hover,
+html[data-plain-links='true'] .group:hover :is(span, h3, div):is(
+  [class*='group-hover:text-blue-'],
+  [class*='group-hover:text-sky-']
+) {
+  color: #171717;
+}
+
+html.dark[data-plain-links='true'] :is(a, button, span, h3, div):not(.danmaku-item):is(
+  [class*='hover:text-blue-'],
+  [class*='hover:text-sky-']
+):hover,
+html.dark[data-plain-links='true'] .group:hover :is(span, h3, div):is(
+  [class*='group-hover:text-blue-'],
+  [class*='group-hover:text-sky-']
+) {
+  color: #ffffff;
+}
+
+html[data-plain-links='true'] a[class*='border-sky-'] {
+  border-color: rgba(115, 115, 115, 0.55);
+}
+
+html[data-plain-links='true'] a[class*='border-sky-']:hover {
+  color: #000000;
+  border-color: #404040;
+}
+
+html.dark[data-plain-links='true'] a[class*='border-sky-']:hover {
+  color: #ffffff;
+  border-color: #a3a3a3;
+}
+
+html[data-plain-links='true'] .markdown-prose a:not([class*='border-b']),
+html[data-plain-links='true'] #references a,
+html[data-plain-links='true'] #references button:not([data-cite-backlink]),
+html[data-plain-links='true'] aside[aria-label='條目資訊框'] dd button {
+  text-decoration: underline;
+  text-decoration-color: rgba(115, 115, 115, 0.5);
+  text-underline-offset: 3px;
+}
+
+html.dark[data-plain-links='true'] .markdown-prose a:not([class*='border-b']),
+html.dark[data-plain-links='true'] #references a,
+html.dark[data-plain-links='true'] #references button:not([data-cite-backlink]),
+html.dark[data-plain-links='true'] aside[aria-label='條目資訊框'] dd button {
+  text-decoration-color: rgba(163, 163, 163, 0.55);
 }

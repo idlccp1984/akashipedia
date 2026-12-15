@@ -18,7 +18,7 @@ import {
 } from '../data/historyEvents';
 import { didYouKnowData, statsData } from '../data/stats';
 import { articles } from '../data/articles';
-import { MarkdownRenderer } from '../utils/markdownParser';
+import { MarkdownRenderer, InlineMarkdown } from '../utils/markdownParser';
 
 export type ArchiveTab = 'all' | 'history' | 'dyk' | 'numbers';
 
@@ -536,7 +536,10 @@ export function FactsAndTimelineView({
                         {String(idx + 1).padStart(2, '0')}.
                       </span>
                       <p className="text-sm text-neutral-800 dark:text-neutral-200 leading-relaxed">
-                        {item.fact}
+                        <InlineMarkdown
+                          content={item.fact}
+                          onNavigateInternalLink={onSelectArticle}
+                        />
                       </p>
                     </div>
                     {article && (

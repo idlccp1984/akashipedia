@@ -67,6 +67,8 @@ service cloud.firestore {
           'fontFamily',
           'fontSize',
           'lineHeight',
+          'hideFootnotes',
+          'plainLinks',
           'createdAt',
           'updatedAt'
         ])
@@ -83,6 +85,8 @@ service cloud.firestore {
         && data.fontSize in ['sm', 'base', 'lg', 'xl']
         && data.lineHeight is string
         && data.lineHeight in ['compact', 'normal', 'relaxed']
+        && (!('hideFootnotes' in data) || data.hideFootnotes is bool)
+        && (!('plainLinks' in data) || data.plainLinks is bool)
         && data.createdAt is timestamp
         && data.updatedAt is timestamp;
     }
@@ -135,6 +139,8 @@ service cloud.firestore {
           'fontFamily',
           'fontSize',
           'lineHeight',
+          'hideFootnotes',
+          'plainLinks',
           'updatedAt'
         ]);
       allow delete: if isValidId(userId) && isValidId(prefId) && prefId == 'display' && isOwner(userId);

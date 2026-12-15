@@ -32,10 +32,12 @@ export function ArticleView({
   const [isPaused, setIsPaused] = useState(false);
   const [bannerError, setBannerError] = useState(false);
   const [infoboxImgError, setInfoboxImgError] = useState(false);
+  const [highlightedRef, setHighlightedRef] = useState<number | null>(null);
 
   useEffect(() => {
     setBannerError(false);
     setInfoboxImgError(false);
+    setHighlightedRef(null);
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       window.speechSynthesis.cancel();
       setIsSpeaking(false);
@@ -43,10 +45,47 @@ export function ArticleView({
     }
   }, [article?.id]);
 
-  const headings = useMemo(
-    () => (article ? extractTocHeadings(article.markdown, true) : []),
-    [article]
-  );
+  const handleJumpToReference = (refNum: number) => {
+    setHighlightedRef(refNum);
+    const target = document.getElementById(`cite_note-${refNum}`);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    window.setTimeout(() => {
+      setHighlightedRef((prev) => (prev === refNum ? null : prev));
+    }, 2200);
+  };
+
+  const { numberedHeadings, topLevelHeadingCount } = useMemo(() => {
+    const raw = article ? extractTocHeadings(article.markdown, true) : [];
+    let major = 0;
+    let minor = 0;
+    let sub = 0;
+
+    const items = raw.map((h) => {
+      if (h.level <= 2) {
+        major += 1;
+        minor = 0;
+        sub = 0;
+        return { ...h, number: `${major}` };
+      }
+      if (h.level === 3) {
+        const parentMajor = major || 1;
+        minor += 1;
+        sub = 0;
+        return { ...h, number: `${parentMajor}.${minor}` };
+      }
+      const parentMajor = major || 1;
+      const parentMinor = minor || 1;
+      sub += 1;
+      return { ...h, number: `${parentMajor}.${parentMinor}.${sub}` };
+    });
+
+    return {
+      numberedHeadings: items,
+      topLevelHeadingCount: major,
+    };
+  }, [article]);
 
   const { leadText, bodyText } = useMemo(() => {
     if (!article) return { leadText: '', bodyText: '' };
@@ -277,89 +316,82 @@ export function ArticleView({
         <MarkdownRenderer
           content={leadText}
           onNavigateInternalLink={(slug) => onSelectArticle(slug)}
+          sources={article.sources}
+          onClickFootnote={handleJumpToReference}
         />
       </div>
 
-      {/* 4. Compact Two-Column Infobox (Wikipedia-style Factual Content Above Table of Contents) */}
+      {/* 4. Infobox (Original Clean Two-Column Layout with Chinese Header Above TOC) */}
       {((article.infobox?.rows?.length ?? 0) > 0 || Boolean(article.infobox?.image)) && (() => {
-        const customTitle =
+        const boxTitle =
           article.infobox?.title && article.infobox.title !== '基本資訊'
             ? article.infobox.title
-            : undefined;
+            : article.title;
         const subtitle = article.infobox?.subtitle;
         return (
-          <aside
-            aria-label="條目資訊框"
-            className="my-6 pt-1 pb-2 font-sans"
-          >
-            {(customTitle || subtitle) ? (
-              <div className="flex items-baseline gap-2 pb-2 border-b border-neutral-200 dark:border-neutral-800 min-w-0">
-                {customTitle && (
-                  <h2 className="text-sm sm:text-base font-bold text-neutral-900 dark:text-neutral-100 truncate">
-                    {customTitle}
-                  </h2>
-                )}
-                {subtitle && (
-                  <span className="text-xs text-neutral-400 dark:text-neutral-500 truncate">
-                    {subtitle}
-                  </span>
-                )}
-              </div>
-            ) : (
-              <div className="border-t border-neutral-200 dark:border-neutral-800" />
-            )}
+          <aside aria-label="條目資訊框" className="my-6 font-sans">
+            <div className="pb-2 border-b border-neutral-200 dark:border-neutral-800 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+              <h2 className="font-serif font-bold text-sm sm:text-base text-neutral-900 dark:text-neutral-100">
+                {boxTitle}
+              </h2>
+              {subtitle && (
+                <span className="text-xs text-neutral-500 dark:text-neutral-400">
+                  · {subtitle}
+                </span>
+              )}
+            </div>
 
-          <div className="flex flex-col sm:flex-row sm:items-start gap-5 pt-1">
-            {(article.infobox?.rows?.length ?? 0) > 0 && (
-              <dl className="flex-1 min-w-0 grid grid-cols-1 md:grid-cols-2 gap-x-8">
-                {article.infobox?.rows.map((row, idx) => (
-                  <div
-                    key={`${row.label}-${idx}`}
-                    className="flex items-baseline gap-3 py-2 border-b border-dotted border-neutral-200 dark:border-neutral-800 text-[13px] leading-snug"
-                  >
-                    <dt className="w-24 sm:w-28 shrink-0 text-neutral-400 dark:text-neutral-500 font-normal truncate">
-                      {row.label}
-                    </dt>
-                    <dd className="flex-1 min-w-0 text-neutral-800 dark:text-neutral-200 break-words">
-                      {row.articleId ? (
-                        <button
-                          onClick={() => onSelectArticle(row.articleId!)}
-                          className="text-[#0645ad] dark:text-[#6b9eff] hover:underline cursor-pointer text-left"
-                        >
-                          {row.value}
-                        </button>
-                      ) : (
-                        row.value
-                      )}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            )}
+            <div className="pt-1 flex flex-col sm:flex-row sm:items-start gap-5 sm:gap-6">
+              {(article.infobox?.rows?.length ?? 0) > 0 && (
+                <dl className="flex-1 min-w-0 grid grid-cols-1 md:grid-cols-2 gap-x-8">
+                  {article.infobox?.rows.map((row, idx) => (
+                    <div
+                      key={`${row.label}-${idx}`}
+                      className="flex items-baseline gap-3 py-2 border-b border-dotted border-neutral-200 dark:border-neutral-800 text-[13px] leading-snug"
+                    >
+                      <dt className="w-24 sm:w-28 shrink-0 text-neutral-500 dark:text-neutral-400 truncate">
+                        {row.label}
+                      </dt>
+                      <dd className="flex-1 min-w-0 text-neutral-800 dark:text-neutral-200 break-words">
+                        {row.articleId ? (
+                          <button
+                            onClick={() => onSelectArticle(row.articleId!)}
+                            className="text-[#0645ad] dark:text-[#6b9eff] hover:underline cursor-pointer text-left"
+                          >
+                            {row.value}
+                          </button>
+                        ) : (
+                          row.value
+                        )}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
 
-            {article.infobox?.image && !infoboxImgError && (
-              <figure className="sm:w-44 shrink-0 pt-2 text-center space-y-1.5">
-                <img
-                  src={article.infobox.image.url}
-                  alt={article.infobox.image.alt || article.infobox.title || article.title}
-                  referrerPolicy="no-referrer"
-                  onError={() => setInfoboxImgError(true)}
-                  className="mx-auto max-h-44 w-full object-cover rounded-lg border border-neutral-200/80 dark:border-neutral-800"
-                />
-                {article.infobox.image.caption && (
-                  <figcaption className="text-[11px] text-neutral-400 dark:text-neutral-500 leading-tight">
-                    {article.infobox.image.caption}
-                  </figcaption>
-                )}
-              </figure>
-            )}
-          </div>
-        </aside>
+              {article.infobox?.image && !infoboxImgError && (
+                <figure className="sm:w-44 shrink-0 pt-2 text-center space-y-1.5">
+                  <img
+                    src={article.infobox.image.url}
+                    alt={article.infobox.image.alt || boxTitle}
+                    referrerPolicy="no-referrer"
+                    onError={() => setInfoboxImgError(true)}
+                    className="mx-auto max-h-44 w-full object-cover rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900"
+                  />
+                  {article.infobox.image.caption && (
+                    <figcaption className="text-[11px] text-neutral-500 dark:text-neutral-400 leading-tight">
+                      {article.infobox.image.caption}
+                    </figcaption>
+                  )}
+                </figure>
+              )}
+            </div>
+          </aside>
         );
       })()}
 
       {/* 5. Table of Contents */}
-      {headings.length > 0 && (
+      {numberedHeadings.length > 0 && (
         <nav className="my-6 p-4 rounded-xl bg-neutral-50 dark:bg-[#14181d] border border-neutral-200 dark:border-neutral-800">
           <div className="flex items-center justify-between">
             <button
@@ -376,11 +408,12 @@ export function ArticleView({
 
           {tocOpen && (
             <ol className="mt-3 space-y-1.5 text-xs font-sans text-neutral-600 dark:text-neutral-300 tabular-nums">
-              {headings.map((h, i) => (
+              {numberedHeadings.map((h, i) => (
                 <li
                   key={i}
-                  style={{ paddingLeft: `${(h.level - 2) * 16}px` }}
-                  className="leading-snug"
+                  className={`leading-snug ${
+                    h.level <= 2 ? '' : h.level === 3 ? 'pl-4' : 'pl-8'
+                  }`}
                 >
                   <button
                     type="button"
@@ -390,15 +423,17 @@ export function ArticleView({
                         target.scrollIntoView({ behavior: 'smooth', block: 'start' });
                       }
                     }}
-                    className="hover:text-blue-700 dark:hover:text-blue-400 hover:underline transition-colors inline-flex items-center gap-1.5 text-left cursor-pointer"
+                    className="hover:text-blue-700 dark:hover:text-blue-400 hover:underline transition-colors inline-flex items-baseline gap-1.5 text-left cursor-pointer"
                   >
-                    <span className="font-mono text-neutral-400 text-[11px]">{i + 1}.</span>
+                    <span className="font-mono text-neutral-400 text-[11px] shrink-0">
+                      {h.number}
+                    </span>
                     <span>{h.text}</span>
                   </button>
                 </li>
               ))}
               {article.sources && article.sources.length > 0 && (
-                <li className="pt-1">
+                <li className="pt-0.5">
                   <button
                     type="button"
                     onClick={() => {
@@ -407,9 +442,11 @@ export function ArticleView({
                         target.scrollIntoView({ behavior: 'smooth', block: 'start' });
                       }
                     }}
-                    className="hover:text-blue-700 dark:hover:text-blue-400 hover:underline transition-colors inline-flex items-center gap-1.5 text-left cursor-pointer"
+                    className="hover:text-blue-700 dark:hover:text-blue-400 hover:underline transition-colors inline-flex items-baseline gap-1.5 text-left cursor-pointer"
                   >
-                    <span className="font-mono text-neutral-400 text-[11px]">{headings.length + 1}.</span>
+                    <span className="font-mono text-neutral-400 text-[11px] shrink-0">
+                      {topLevelHeadingCount + 1}
+                    </span>
                     <span>參考資料</span>
                   </button>
                 </li>
@@ -425,30 +462,68 @@ export function ArticleView({
           <MarkdownRenderer
             content={bodyText}
             onNavigateInternalLink={(slug) => onSelectArticle(slug)}
+            sources={article.sources}
+            onClickFootnote={handleJumpToReference}
           />
         </section>
       )}
 
-      {/* 6. References & Sources */}
+      {/* 6. References & Sources (With Wikipedia-style footnote anchors and back-links) */}
       {article.sources && article.sources.length > 0 && (
         <section id="references" className="mt-12 pt-6 border-t border-neutral-200 dark:border-neutral-800">
           <h2 className="text-lg font-serif font-bold text-neutral-900 dark:text-neutral-100 mb-3 tabular-nums">
             參考資料 ({article.sources.length})
           </h2>
           <ol className="space-y-1.5 text-xs text-neutral-600 dark:text-neutral-400 font-sans list-decimal list-inside leading-relaxed">
-            {article.sources.map((src, idx) => (
-              <li key={idx} className="hover:text-neutral-900 dark:hover:text-neutral-200">
-                <a
-                  href={src.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-blue-700 dark:text-blue-400 hover:underline inline-flex items-center gap-1 ml-1"
+            {article.sources.map((src, idx) => {
+              const refNum = idx + 1;
+              const isHighlighted = highlightedRef === refNum;
+              const isInternalRoute = src.url.startsWith('#');
+              return (
+                <li
+                  key={idx}
+                  id={`cite_note-${refNum}`}
+                  className={`scroll-mt-24 px-2 py-1 -mx-2 rounded transition-colors hover:text-neutral-900 dark:hover:text-neutral-200 ${
+                    isHighlighted ? 'bg-sky-50 dark:bg-sky-950/40 ring-1 ring-sky-300/60 dark:ring-sky-700/60' : ''
+                  }`}
                 >
-                  <span>{src.title}</span>
-                  <ExternalLink className="w-3 h-3 text-neutral-400 shrink-0" />
-                </a>
-              </li>
-            ))}
+                  <button
+                    type="button"
+                    data-cite-backlink="true"
+                    onClick={() => {
+                      const backTarget = document.querySelector(`[data-cite-ref="${refNum}"]`);
+                      if (backTarget) {
+                        backTarget.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                      }
+                    }}
+                    className="text-neutral-600 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-neutral-100 hover:underline font-bold mx-1 cursor-pointer transition-colors"
+                    title={`回到第 ${refNum} 處腳註`}
+                    aria-label={`回到第 ${refNum} 處腳註`}
+                  >
+                    ^
+                  </button>
+                  {isInternalRoute ? (
+                    <button
+                      type="button"
+                      onClick={() => onNavigate(src.url.replace(/^#\/?/, ''))}
+                      className="text-[#0645ad] dark:text-[#6b9eff] hover:underline inline-flex items-center gap-1 cursor-pointer text-left"
+                    >
+                      <span>{src.title}</span>
+                    </button>
+                  ) : (
+                    <a
+                      href={src.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[#0645ad] dark:text-[#6b9eff] hover:underline inline-flex items-center gap-1"
+                    >
+                      <span>{src.title}</span>
+                      <ExternalLink className="w-3 h-3 text-neutral-400 shrink-0" />
+                    </a>
+                  )}
+                </li>
+              );
+            })}
           </ol>
         </section>
       )}

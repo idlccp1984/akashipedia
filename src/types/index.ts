@@ -94,5 +94,7 @@ export interface UserSettings {
   fontFamily: FontFamilySetting;
   fontSize: FontSizeSetting;
   lineHeight: LineHeightSetting;
+  hideFootnotes: boolean;
+  plainLinks: boolean;
 }
 

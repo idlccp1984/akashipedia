@@ -36,19 +36,20 @@ export const myTopicArticle: Article = {
     alt: '橫幅替代文字',
   },
   infobox: {
-    title: '條目標題（可省略，預設同 title）',
-    subtitle: '副標題或英文原稱（選填）',
+    title: '條目標題（須使用中文；可省略，預設同 title）',
+    subtitle: '中文副標題或類別簡述（選填；外文名稱請列入下方欄位）',
     rows: [
+      { label: '外文名稱', value: 'Example Subject' },
       { label: '核心定義', value: '簡潔條列事實' },
       { label: '發生時間', value: '2026 年' },
       { label: '關聯條目', value: '可跳轉條目名稱', articleId: 'other-article-id' },
     ],
   },
-  markdown: \`這裡是導言段落（位於第一個 ## 之前），應簡潔定義條目並交代重點。
+  markdown: \`這裡是導言段落（位於第一個 ## 之前），應簡潔定義條目並交代重點[^1]。
 
 ## 背景與脈絡
 
-正文內容可使用 **粗體**、*斜體* 與 [[other-article-id|內部條目連結]]。
+正文內容可使用 **粗體**、*斜體*、腳註引用[^1] 與 [[other-article-id|內部條目連結]]。
 
 ![圖片說明文字](/assets/example-scene.jpg)
 
@@ -56,7 +57,7 @@ export const myTopicArticle: Article = {
 
 ::video[相關紀錄片或公開影音說明](https://www.youtube.com/watch?v=VIDEO_ID)
 
-> 引用公開文書、條文或逐字發言時使用引言區塊。
+> 引用公開文書、條文或逐字發言時使用引言區塊[^1]。
 
 | 項目 | 具體事實 | 查證來源 |
 | :--- | :--- | :--- |
@@ -295,8 +296,8 @@ export function DocsGuideView({ mode, onNavigate }: DocsGuideViewProps) {
             <ul className="space-y-2 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 list-disc pl-5 leading-relaxed">
               <li>確認 <code className="font-mono">id</code> 全站唯一且不含空白或特殊符號。</li>
               <li>確認第一個 <code className="font-mono">##</code> 之前已撰寫清晰導言，且正文不再重複寫 <code className="font-mono"># 條目標題</code>。</li>
-              <li>確認 <code className="font-mono">infobox.rows</code> 精煉準確（建議 4～8 列），僅列出條目本身的事實屬性，不包含站內收錄日期或分類。</li>
-              <li>確認所有實質斷言皆可對應至 <code className="font-mono">sources</code> 內的公開查證連結（可使用《大紀元》，正常情況下應避免引用親中共或獨裁國家媒體）。</li>
+              <li>確認 <code className="font-mono">infobox.title</code> 與 <code className="font-mono">subtitle</code> 皆使用中文（外文名稱改置於欄位列），<code className="font-mono">rows</code> 精煉準確（建議 4～8 列），不包含站內收錄日期或分類。</li>
+              <li>確認重要事實斷言皆透過 <code className="font-mono">[^1]</code> 等腳註語法對應至 <code className="font-mono">sources</code> 內的公開查證連結（可使用《大紀元》，正常情況下應避免引用親中共或獨裁國家媒體）。</li>
               <li>確認論述符合阿卡西百科「真中立（守底線／按規範）」原則，並可點擊右上方切換閱讀「格式手冊」。</li>
             </ul>
           </section>
@@ -436,9 +437,12 @@ export function DocsGuideView({ mode, onNavigate }: DocsGuideViewProps) {
             <div className="space-y-4">
               <div className="space-y-2 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
                 <p>
-                  資訊框維持簡潔無框的兩欄排版，置於導言下方、目錄上方；<strong>內容格式比照維基百科，僅呈現條目主題本身的客觀事實屬性</strong>：
+                  資訊框維持簡潔無框的兩欄排版，置於導言下方、目錄上方；<strong>內容僅呈現條目主題本身的客觀事實屬性</strong>：
                 </p>
                 <ul className="list-disc pl-5 space-y-1.5">
+                  <li>
+                    <strong>標題必須使用中文</strong>：<code className="font-mono text-xs">infobox.title</code> 與 <code className="font-mono text-xs">subtitle</code> 應一律以中文撰寫（省略 <code className="font-mono text-xs">title</code> 時會自動帶入條目的中文 <code className="font-mono text-xs">article.title</code>）；英文或外文官方名稱請列入 <code className="font-mono text-xs">rows</code> 的「英文名稱／外文名稱」欄位。
+                  </li>
                   <li>
                     <code className="font-mono text-xs">rows</code> 建議維持 <strong>4 至 8 列</strong>（偶數列可讓左右兩欄對齊更整齊），標籤（<code className="font-mono text-xs">label</code>）控制在 2～6 字。
                   </li>
@@ -451,23 +455,28 @@ export function DocsGuideView({ mode, onNavigate }: DocsGuideViewProps) {
                 </ul>
               </div>
 
-              {/* Live Visual Mock Preview of Two-Column Wikipedia-Content Infobox Above TOC */}
+              {/* Live Visual Mock Preview of Clean Two-Column Infobox Above TOC */}
               <div className="p-4 rounded-xl border border-neutral-200/80 dark:border-neutral-800 bg-white dark:bg-[#14181d]">
-                <div className="pb-2 border-b border-neutral-200 dark:border-neutral-800 text-xs text-neutral-400">
-                  Example Subject · 簡潔兩欄樣式預覽（位於目錄上方）
+                <div className="pb-2 border-b border-neutral-200 dark:border-neutral-800 flex flex-wrap items-baseline gap-x-2 text-xs">
+                  <span className="font-serif font-bold text-sm text-neutral-900 dark:text-neutral-100">
+                    條目標題範例
+                  </span>
+                  <span className="text-neutral-400">
+                    · 簡潔兩欄樣式預覽（位於目錄上方）
+                  </span>
                 </div>
                 <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 pt-1 text-xs">
-                  <div className="flex items-baseline gap-3 py-2 border-b border-dotted border-neutral-200 dark:border-neutral-800">
-                    <dt className="w-24 shrink-0 text-neutral-400">中文名稱</dt>
-                    <dd className="text-neutral-800 dark:text-neutral-200">條目標題範例</dd>
-                  </div>
                   <div className="flex items-baseline gap-3 py-2 border-b border-dotted border-neutral-200 dark:border-neutral-800">
                     <dt className="w-24 shrink-0 text-neutral-400">外文名稱</dt>
                     <dd className="text-neutral-800 dark:text-neutral-200">Example Subject</dd>
                   </div>
                   <div className="flex items-baseline gap-3 py-2 border-b border-dotted border-neutral-200 dark:border-neutral-800">
-                    <dt className="w-24 shrink-0 text-neutral-400">成立／發生時間</dt>
+                    <dt className="w-24 shrink-0 text-neutral-400">成立時間</dt>
                     <dd className="text-neutral-800 dark:text-neutral-200">2024 年 6 月</dd>
+                  </div>
+                  <div className="flex items-baseline gap-3 py-2 border-b border-dotted border-neutral-200 dark:border-neutral-800">
+                    <dt className="w-24 shrink-0 text-neutral-400">性質類型</dt>
+                    <dd className="text-neutral-800 dark:text-neutral-200">公共制度／歷史事件</dd>
                   </div>
                   <div className="flex items-baseline gap-3 py-2 border-b border-dotted border-neutral-200 dark:border-neutral-800">
                     <dt className="w-24 shrink-0 text-neutral-400">關鍵參與方</dt>
@@ -511,6 +520,13 @@ export function DocsGuideView({ mode, onNavigate }: DocsGuideViewProps) {
                     </td>
                   </tr>
                   <tr>
+                    <td className="px-4 py-2.5 font-medium">腳註引用</td>
+                    <td className="px-4 py-2.5 font-mono text-xs">事實現況說明[^1]</td>
+                    <td className="px-4 py-2.5 text-neutral-600 dark:text-neutral-400">
+                      對應 <code className="font-mono">sources</code> 第 1 筆來源，產生可雙向跳轉之 <code className="font-mono">[1]</code> 上標腳註。
+                    </td>
+                  </tr>
+                  <tr>
                     <td className="px-4 py-2.5 font-medium">原始文獻引言</td>
                     <td className="px-4 py-2.5 font-mono text-xs">&gt; 引言文字⋯⋯</td>
                     <td className="px-4 py-2.5 text-neutral-600 dark:text-neutral-400">
@@ -547,6 +563,16 @@ export function DocsGuideView({ mode, onNavigate }: DocsGuideViewProps) {
                   </tr>
                 </tbody>
               </table>
+            </div>
+            <div className="p-4 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#14181d] space-y-1.5 text-xs sm:text-sm">
+              <div className="font-serif font-bold text-neutral-900 dark:text-neutral-100">
+                「你知道嗎？」維基式問句格式規範
+              </div>
+              <p className="text-neutral-700 dark:text-neutral-300 leading-relaxed">
+                比照中文維基百科體例，每則須為完整疑問句並以「？」結尾，且以{' '}
+                <code className="font-mono text-xs">**[[article-id|哪一位／哪一場⋯⋯]]**</code>{' '}
+                將疑問主詞加粗連結至目標條目（不在問句中提前寫出條目標題答案）。
+              </p>
             </div>
           </section>
 

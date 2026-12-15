@@ -66,6 +66,8 @@ const DEFAULT_SETTINGS: UserSettings = {
   fontFamily: 'default',
   fontSize: 'base',
   lineHeight: 'normal',
+  hideFootnotes: false,
+  plainLinks: false,
 };
 
 const FONT_SIZE_MAP: Record<FontSizeSetting, string> = {
@@ -169,6 +171,8 @@ export default function App() {
     root.dataset.font = settings.fontFamily;
     root.dataset.monochrome = String(settings.monochrome);
     root.dataset.lineHeight = settings.lineHeight;
+    root.dataset.hideFootnotes = String(Boolean(settings.hideFootnotes));
+    root.dataset.plainLinks = String(Boolean(settings.plainLinks));
     root.style.fontSize = FONT_SIZE_MAP[settings.fontSize] || '16px';
 
     if (settings.themeMode === 'system') {

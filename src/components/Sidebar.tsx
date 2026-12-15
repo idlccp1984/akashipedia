@@ -23,6 +23,8 @@ import {
   SlidersHorizontal,
   FilePlus2,
   BookOpen,
+  EyeOff,
+  Link2Off,
 } from 'lucide-react';
 import { articles } from '../data/articles';
 import {
@@ -147,12 +149,17 @@ export function Sidebar({
     { id: 'system', label: '系統', icon: Monitor },
   ];
 
-  const fontOptions: { id: FontFamilySetting; label: string; sample: string }[] = [
-    { id: 'default', label: '預設混排', sample: '黑體介面＋明體標題' },
-    { id: 'sans', label: '黑體（無襯線）', sample: '現代清晰閱讀' },
-    { id: 'serif', label: '明體（襯線）', sample: '百科典籍排版' },
-    { id: 'kai', label: '楷體風格', sample: '溫潤手寫書卷感' },
-    { id: 'mono', label: '等寬字體', sample: '紀實文獻對齊' },
+  const fontOptions: {
+    id: FontFamilySetting;
+    label: string;
+    sample: string;
+    previewClass: string;
+  }[] = [
+    { id: 'default', label: '預設混排', sample: '思源黑體＋思源宋體', previewClass: 'font-preview-sans' },
+    { id: 'sans', label: '中文黑體', sample: '思源黑體清晰閱讀', previewClass: 'font-preview-sans' },
+    { id: 'serif', label: '中文明體', sample: '思源宋體典籍排版', previewClass: 'font-preview-serif' },
+    { id: 'kai', label: '中文楷體', sample: '霞鶩文楷溫潤筆觸', previewClass: 'font-preview-kai' },
+    { id: 'mono', label: '中文等寬', sample: '紀實文獻整齊對齊', previewClass: 'font-preview-mono' },
   ];
 
   const sizeOptions: { id: FontSizeSetting; label: string; px: string }[] = [
@@ -537,7 +544,7 @@ export function Sidebar({
                           }`}
                         >
                           <span
-                            className={`text-xs font-medium ${
+                            className={`text-xs font-medium ${font.previewClass} ${
                               active
                                 ? 'text-blue-700 dark:text-blue-300'
                                 : 'text-neutral-800 dark:text-neutral-200'
@@ -545,7 +552,7 @@ export function Sidebar({
                           >
                             {font.label}
                           </span>
-                          <span className="text-[11px] text-neutral-500 dark:text-neutral-400">
+                          <span className={`text-[11px] text-neutral-500 dark:text-neutral-400 ${font.previewClass}`}>
                             {font.sample}
                           </span>
                         </button>
@@ -609,6 +616,80 @@ export function Sidebar({
                       );
                     })}
                   </div>
+                </section>
+
+                {/* 5. 閱讀與連結顯示 */}
+                <section className="space-y-2">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-neutral-500 dark:text-neutral-400">
+                    <SlidersHorizontal className="w-3.5 h-3.5" />
+                    <span>閱讀與連結顯示</span>
+                  </div>
+
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={Boolean(settings.hideFootnotes)}
+                    onClick={() => onUpdateSettings({ hideFootnotes: !settings.hideFootnotes })}
+                    className="w-full flex items-center justify-between gap-3 p-3 rounded-xl border border-neutral-200 dark:border-neutral-800 hover:bg-neutral-50 dark:hover:bg-neutral-800/50 transition-colors cursor-pointer text-left"
+                  >
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <EyeOff className="w-4 h-4 text-neutral-500 dark:text-neutral-400 shrink-0" />
+                      <div className="min-w-0">
+                        <div className="text-xs font-medium text-neutral-900 dark:text-neutral-100">
+                          不顯示腳註
+                        </div>
+                        <div className="text-[11px] text-neutral-500 dark:text-neutral-400">
+                          隱藏內文 [1] 引用上標與返回標記
+                        </div>
+                      </div>
+                    </div>
+                    <span
+                      className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors ${
+                        settings.hideFootnotes
+                          ? 'bg-neutral-900 dark:bg-neutral-100'
+                          : 'bg-neutral-300 dark:bg-neutral-700'
+                      }`}
+                    >
+                      <span
+                        className={`inline-block h-3.5 w-3.5 transform rounded-full bg-white dark:bg-neutral-900 transition-transform ${
+                          settings.hideFootnotes ? 'translate-x-4.5' : 'translate-x-1'
+                        }`}
+                      />
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={Boolean(settings.plainLinks)}
+                    onClick={() => onUpdateSettings({ plainLinks: !settings.plainLinks })}
+                    className="w-full flex items-center justify-between gap-3 p-3 rounded-xl border border-neutral-200 dark:border-neutral-800 hover:bg-neutral-50 dark:hover:bg-neutral-800/50 transition-colors cursor-pointer text-left"
+                  >
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <Link2Off className="w-4 h-4 text-neutral-500 dark:text-neutral-400 shrink-0" />
+                      <div className="min-w-0">
+                        <div className="text-xs font-medium text-neutral-900 dark:text-neutral-100">
+                          連結不使用藍色
+                        </div>
+                        <div className="text-[11px] text-neutral-500 dark:text-neutral-400">
+                          以一般文字色與底線顯示站內外連結
+                        </div>
+                      </div>
+                    </div>
+                    <span
+                      className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors ${
+                        settings.plainLinks
+                          ? 'bg-neutral-900 dark:bg-neutral-100'
+                          : 'bg-neutral-300 dark:bg-neutral-700'
+                      }`}
+                    >
+                      <span
+                        className={`inline-block h-3.5 w-3.5 transform rounded-full bg-white dark:bg-neutral-900 transition-transform ${
+                          settings.plainLinks ? 'translate-x-4.5' : 'translate-x-1'
+                        }`}
+                      />
+                    </span>
+                  </button>
                 </section>
 
                 <button

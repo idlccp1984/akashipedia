@@ -5,6 +5,7 @@ import { getTodayHistoryData, formatEventDate } from '../data/historyEvents';
 import { didYouKnowData, statsData } from '../data/stats';
 import { getTopLevelCategories, getArticlesInCategory } from '../data/categories';
 import { searchArticles } from '../utils/search';
+import { InlineMarkdown } from '../utils/markdownParser';
 import { ArchiveTab } from './FactsAndTimelineView';
 import {
   ChevronDown,
@@ -64,13 +65,11 @@ export function PortalHome({
   }, []);
 
   const danmakuRows = useMemo(() => {
-    if (articles.length < 6) return [];
+    if (articles.length === 0) return [];
     const rowCount = 7;
-    const rows: Article[][] = Array.from({ length: rowCount }, () => []);
-    articles.forEach((art, idx) => {
-      rows[idx % rowCount].push(art);
-    });
-    const durations = ['68s', '84s', '72s', '90s', '76s', '82s', '66s'];
+    const minItemsPerHalf = 18;
+    const durations = ['54s', '66s', '58s', '72s', '62s', '68s', '56s'];
+    const delays = ['-6s', '-24s', '-14s', '-38s', '-20s', '-45s', '-11s'];
     const opacities = [
       'opacity-55',
       'opacity-80',
@@ -80,14 +79,28 @@ export function PortalHome({
       'opacity-80',
       'opacity-55',
     ];
-    return rows
-      .map((items, idx) => ({
-        items,
+
+    return Array.from({ length: rowCount }, (_, idx) => {
+      const offset = (idx * 3) % articles.length;
+      const rotated = [
+        ...articles.slice(offset),
+        ...articles.slice(0, offset),
+      ];
+      const ordered = idx % 2 === 1 ? [...rotated].reverse() : rotated;
+
+      const baseItems: Article[] = [];
+      while (baseItems.length < minItemsPerHalf) {
+        baseItems.push(...ordered);
+      }
+
+      return {
+        items: baseItems,
         direction: idx % 2 === 0 ? 'left' : 'right',
         duration: durations[idx],
+        delay: delays[idx],
         opacityClass: opacities[idx],
-      }))
-      .filter((r) => r.items.length > 0);
+      };
+    });
   }, []);
 
   const heroAllResults = useMemo(
@@ -174,7 +187,12 @@ export function PortalHome({
                     className={`flex items-center gap-3 sm:gap-5 w-max ${
                       row.direction === 'left' ? 'danmaku-track-left' : 'danmaku-track-right'
                     }`}
-                    style={{ '--danmaku-duration': row.duration } as React.CSSProperties}
+                    style={
+                      {
+                        '--danmaku-duration': row.duration,
+                        animationDelay: row.delay,
+                      } as React.CSSProperties
+                    }
                   >
                     {[...row.items, ...row.items].map((art, itemIdx) => (
                       <button
@@ -182,7 +200,7 @@ export function PortalHome({
                         type="button"
                         onClick={() => onSelectArticle(art.id)}
                         title={`點擊閱讀：${art.title}`}
-                        className="inline-flex items-center px-3 py-1 rounded-xl text-xs sm:text-sm font-medium text-neutral-600/75 dark:text-sky-100/45 hover:text-neutral-950 dark:hover:text-white hover:bg-white/75 dark:hover:bg-white/12 hover:backdrop-blur-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                        className="danmaku-item inline-flex items-center px-3 py-1 rounded-xl text-xs sm:text-sm font-medium text-neutral-600/75 dark:text-sky-100/45 hover:text-neutral-950 dark:hover:text-white hover:bg-white/75 dark:hover:bg-white/12 hover:backdrop-blur-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                       >
                         <span>{art.title}</span>
                       </button>
@@ -578,13 +596,17 @@ export function PortalHome({
 
               <div className="p-5 text-xs sm:text-sm text-neutral-800 dark:text-neutral-200 leading-relaxed">
                 {displayedDyk.length > 0 ? (
-                  <ul className="list-disc pl-5 space-y-2">
+                  <ul className="list-disc pl-5 space-y-2.5">
                     {displayedDyk.map((item, idx) => {
+                      const hasInlineLink = item.fact.includes('[[');
                       const targetArt = articles.find((a) => a.id === item.articleId);
                       return (
                         <li key={idx}>
-                          <span>{item.fact}</span>
-                          {targetArt && (
+                          <InlineMarkdown
+                            content={item.fact}
+                            onNavigateInternalLink={(slug) => onSelectArticle(slug)}
+                          />
+                          {!hasInlineLink && targetArt && (
                             <button
                               onClick={() => onSelectArticle(targetArt.id)}
                               className="ml-1.5 text-[#0645ad] dark:text-[#6b9eff] hover:underline font-medium cursor-pointer"

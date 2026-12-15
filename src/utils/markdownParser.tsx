@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Volume2, Play, Pause, Film, ExternalLink, ImageOff } from 'lucide-react';
+import { NewsSource } from '../types';
 
 const WIKILINK_ALIASES: Record<string, string> = {};
 
@@ -278,15 +279,17 @@ export function extractTocHeadings(markdown: string, skipFirstH1 = true): TocHea
 
 function renderInlineFormatting(
   text: string,
-  onNavigateInternalLink?: (slug: string) => void
+  onNavigateInternalLink?: (slug: string) => void,
+  sources?: NewsSource[],
+  onClickFootnote?: (refNum: number) => void
 ): React.ReactNode[] {
   const nodes: React.ReactNode[] = [];
   let remaining = text;
   let keyIndex = 0;
 
-  // Supports [[slug|title]], standard [text](url), **bold**, `code`, *italic*
+  // Supports [^1] footnotes, [[slug|title]], standard [text](url), **bold**, `code`, *italic*
   const tokenRegex =
-    /(\[\[([^|\]]+)\|([^\]]+)\]\]|\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*|`([^`]+)`|\*([^*]+)\*)/;
+    /(\[\^(\d+)\]|\[\[([^|\]]+)\|([^\]]+)\]\]|\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*|`([^`]+)`|\*([^*]+)\*)/;
 
   while (remaining.length > 0) {
     const match = remaining.match(tokenRegex);
@@ -300,10 +303,39 @@ function renderInlineFormatting(
     }
 
     const matchedStr = match[0];
-    if (matchedStr.startsWith('[[')) {
-      const rawSlug = match[2].trim();
+    if (matchedStr.startsWith('[^')) {
+      const refNum = parseInt(match[2], 10);
+      const sourceTitle = sources?.[refNum - 1]?.title;
+      nodes.push(
+        <sup
+          key={`footnote-${refNum}-${keyIndex++}`}
+          data-cite-ref={refNum}
+          className="ml-0.5 font-sans text-[11px] font-medium leading-none scroll-mt-24"
+        >
+          <button
+            type="button"
+            onClick={() => {
+              if (onClickFootnote) {
+                onClickFootnote(refNum);
+              } else {
+                const target = document.getElementById(`cite_note-${refNum}`);
+                if (target) {
+                  target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+              }
+            }}
+            className="text-neutral-600 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-neutral-100 hover:underline cursor-pointer px-[1px] transition-colors"
+            title={sourceTitle ? `參考資料 [${refNum}]：${sourceTitle}` : `跳至參考資料 [${refNum}]`}
+            aria-label={sourceTitle ? `參考資料 ${refNum}：${sourceTitle}` : `跳至參考資料 ${refNum}`}
+          >
+            [{refNum}]
+          </button>
+        </sup>
+      );
+    } else if (matchedStr.startsWith('[[')) {
+      const rawSlug = match[3].trim();
       const slug = WIKILINK_ALIASES[rawSlug.toLowerCase()] || rawSlug;
-      const title = match[3].trim();
+      const title = match[4].trim();
       nodes.push(
         <a
           key={`internal-wiki-link-${keyIndex++}`}
@@ -323,8 +355,8 @@ function renderInlineFormatting(
         </a>
       );
     } else if (matchedStr.startsWith('[')) {
-      const linkText = match[4];
-      const linkUrl = match[5];
+      const linkText = match[5];
+      const linkUrl = match[6];
       const isExternal = linkUrl.startsWith('http') || linkUrl.startsWith('//');
       nodes.push(
         <a
@@ -340,7 +372,7 @@ function renderInlineFormatting(
     } else if (matchedStr.startsWith('**')) {
       nodes.push(
         <strong key={`inline-bold-${keyIndex++}`} className="font-semibold text-neutral-900 dark:text-neutral-100">
-          {match[6]}
+          {renderInlineFormatting(match[7], onNavigateInternalLink, sources, onClickFootnote)}
         </strong>
       );
     } else if (matchedStr.startsWith('`')) {
@@ -349,13 +381,13 @@ function renderInlineFormatting(
           key={`inline-code-${keyIndex++}`}
           className="px-1.5 py-0.5 text-xs font-mono bg-neutral-100 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 rounded border border-neutral-200 dark:border-neutral-700"
         >
-          {match[7]}
+          {match[8]}
         </code>
       );
     } else if (matchedStr.startsWith('*')) {
       nodes.push(
         <em key={`inline-em-${keyIndex++}`} className="italic">
-          {match[8]}
+          {match[9]}
         </em>
       );
     }
@@ -374,6 +406,19 @@ export interface MarkdownRendererProps {
   isSpeaking?: boolean;
   isPaused?: boolean;
   onNavigateInternalLink?: (slug: string) => void;
+  sources?: NewsSource[];
+  onClickFootnote?: (refNum: number) => void;
+}
+
+export function InlineMarkdown({
+  content,
+  onNavigateInternalLink,
+}: {
+  content: string;
+  onNavigateInternalLink?: (slug: string) => void;
+}) {
+  if (!content) return null;
+  return <>{renderInlineFormatting(content, onNavigateInternalLink)}</>;
 }
 
 export function MarkdownRenderer({
@@ -384,10 +429,13 @@ export function MarkdownRenderer({
   isSpeaking,
   isPaused,
   onNavigateInternalLink,
+  sources,
+  onClickFootnote,
 }: MarkdownRendererProps) {
   if (!content) return null;
 
-  const renderInline = (t: string) => renderInlineFormatting(t, onNavigateInternalLink);
+  const renderInline = (t: string) =>
+    renderInlineFormatting(t, onNavigateInternalLink, sources, onClickFootnote);
 
   const chapterMap = useMemo(() => {
     const list = extractChapterSections(content);
