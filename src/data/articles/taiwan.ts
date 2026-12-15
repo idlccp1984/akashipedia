@@ -64,7 +64,7 @@ export const taiwanArticle: Article = {
 
 ### 現況
 
-現任總統為[[lai-ching-te|賴清德]]，2024年5月20日就任[^1]。2026年地方選舉中，[[chiang-wan-an|蔣萬安]]以781,665票連任臺北市市長，[[shen-pao-yang|沈伯洋]]以664,586票落選[^10]。[[lee-szu-chuan|李四川]]當選新北市市長，[[su-chiao-hui|蘇巧慧]]落選。
+現任總統為[[lai-ching-te|賴清德]]，2024年5月20日就任[^1]。
 
 ### 外交
 
