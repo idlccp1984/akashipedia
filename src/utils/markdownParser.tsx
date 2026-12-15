@@ -1,6 +1,9 @@
 import React, { useMemo, useState } from 'react';
 import { Volume2, Play, Pause, Film, ExternalLink, ImageOff } from 'lucide-react';
 import { NewsSource } from '../types';
+import { articles } from '../data/articles';
+
+const EXISTING_ARTICLE_IDS = new Set(articles.map((a) => a.id));
 
 const WIKILINK_ALIASES: Record<string, string> = {};
 
@@ -289,7 +292,7 @@ function renderInlineFormatting(
 
   // Supports [^1] footnotes, [[slug|title]], standard [text](url), **bold**, `code`, *italic*
   const tokenRegex =
-    /(\[\^(\d+)\]|\[\[([^|\]]+)\|([^\]]+)\]\]|\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*|`([^`]+)`|\*([^*]+)\*)/;
+    /(\[\^(\d+)\]|\[\[([^|\]]+)(?:\|([^\]]+))?\]\]|\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*|`([^`]+)`|\*([^*]+)\*)/;
 
   while (remaining.length > 0) {
     const match = remaining.match(tokenRegex);
@@ -335,7 +338,8 @@ function renderInlineFormatting(
     } else if (matchedStr.startsWith('[[')) {
       const rawSlug = match[3].trim();
       const slug = WIKILINK_ALIASES[rawSlug.toLowerCase()] || rawSlug;
-      const title = match[4].trim();
+      const title = (match[4] || match[3]).trim();
+      const isRedLink = !EXISTING_ARTICLE_IDS.has(slug);
       nodes.push(
         <a
           key={`internal-wiki-link-${keyIndex++}`}
@@ -348,8 +352,8 @@ function renderInlineFormatting(
               window.location.hash = `#article?id=${slug}`;
             }
           }}
-          className="inline-block text-sky-700 dark:text-sky-300 border-b border-dashed border-sky-500 hover:border-sky-700 hover:text-sky-900 dark:hover:text-sky-100 font-medium transition-colors cursor-pointer"
-          title={`前往內部條目：${title} (${slug})`}
+          className={isRedLink ? "inline-block text-red-600 dark:text-red-400 border-b border-dashed border-red-400 hover:text-red-800 dark:hover:text-red-300 font-medium transition-colors cursor-pointer" : "inline-block text-sky-700 dark:text-sky-300 border-b border-dashed border-sky-500 hover:border-sky-700 hover:text-sky-900 dark:hover:text-sky-100 font-medium transition-colors cursor-pointer"}
+          title={isRedLink ? `條目尚未建立：${title}` : `前往內部條目：${title} (${slug})`}
         >
           {title}
         </a>

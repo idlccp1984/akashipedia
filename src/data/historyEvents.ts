@@ -1,6 +1,16 @@
 import { HistoryEvent } from '../types';
 
-export const allHistoryEvents: HistoryEvent[] = [];
+export const allHistoryEvents: HistoryEvent[] = [
+  { date: '2026-03-17', monthDay: '03-17', year: 2026, month: 3, day: 17, title: 'Taiwan.md發起', articleId: 'taiwan-md', articleTitle: 'Taiwan.md', category: '科技' },
+  { date: '2026-07-13', monthDay: '07-13', year: 2026, month: 7, day: 13, title: '佀廣洋放棄國民黨提名', articleId: 'si-guang-yang', articleTitle: '佀廣洋', category: '政治' },
+  { date: '2026-09-04', monthDay: '09-04', year: 2026, month: 9, day: 4, title: '王妃登記參選桃園市議員', articleId: 'wang-fei-tian-beng-kai-ju', articleTitle: '王妃天崩開局穿越整頓霸凌者佀廣洋', category: '政治' },
+  { date: '2026-11-06', monthDay: '11-06', year: 2026, month: 11, day: 6, title: '又一村事件發生', articleId: 'you-yi-cun-incident', articleTitle: '又一村事件', category: '政治' },
+  { date: '2026-11-28', monthDay: '11-28', year: 2026, month: 11, day: 28, title: '2026年地方公職人員選舉投開票', articleId: 'taiwan', articleTitle: '台灣', category: '政治' },
+  { date: '2026-12-09', monthDay: '12-09', year: 2026, month: 12, day: 9, title: '臺鵠正式發布', articleId: 'taihu', articleTitle: '臺鵠', category: '科技' },
+  { date: '2023-04-01', monthDay: '04-01', year: 2023, month: 4, day: 1, title: 'TAIDE計畫啟動', articleId: 'taide', articleTitle: 'TAIDE', category: '科技' },
+  { date: '1987-07-15', monthDay: '07-15', year: 1987, month: 7, day: 15, title: '台灣解除戒嚴', articleId: 'taiwan', articleTitle: '台灣', category: '歷史' },
+  { date: '1996-03-23', monthDay: '03-23', year: 1996, month: 3, day: 23, title: '首屆總統直選', articleId: 'taiwan', articleTitle: '台灣', category: '歷史' },
+];
 
 export function formatEventDate(dateStr: string): string {
   const parts = dateStr.split('-');
