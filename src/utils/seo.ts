@@ -1,3 +1,4 @@
+// Page metadata: title and share image follow the current page.
 export interface SeoOptions {
   title?: string;
   description?: string;
@@ -11,7 +12,7 @@ export function updateDocumentSeo({
   title,
   description,
   url,
-  image = 'https://idlccp1984.github.io/akashipedia/IMG_0203.jpeg',
+  image = '/og-preview.jpg',
   type = 'website',
   publishedTime,
 }: SeoOptions) {
