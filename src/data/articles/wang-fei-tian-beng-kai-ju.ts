@@ -241,7 +241,7 @@ export const wangFeiArticle: Article = {
       publisher: '三立新聞網',
     },
   ],
-  relatedIds: ['si-guang-yang'], [],
+  relatedIds: ['si-guang-yang'],
 };
 
 

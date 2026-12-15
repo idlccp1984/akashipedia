@@ -73,5 +73,5 @@ export const youYiCunArticle: Article = {
     { title: '徐巧芯道完歉又喊「灌5星好評」！又一村掌門人嗆爆', url: 'https://www.ftvnews.com.tw/news/detail/2026B08W0539', publisher: '民視新聞網', date: '2026-11-08', accessDate: '2026-12-16' },
     { title: '辯沒出征又喊洗5星！又一村創辦人嗆「神也是她鬼也是她」　徐巧芯笑回這句話', url: 'https://www.ftnn.com.tw/news/594090', publisher: 'FTNN新聞網', author: '呂炯昌', date: '2026-11-09', accessDate: '2026-12-16' },
   ],
-  relatedIds: ['chiang-wan-an', 'shen-pao-yang'], [],
+  relatedIds: ['chiang-wan-an', 'shen-pao-yang'],
 };

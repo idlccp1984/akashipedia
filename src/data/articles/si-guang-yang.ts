@@ -70,5 +70,5 @@ export const siGuangYangArticle: Article = {
     { title: '佀廣洋太胖免當兵？　內政部次長：歡迎複檢加入國軍', url: 'https://news.cts.com.tw/cts/politics/202607/202607153055552.html', publisher: '華視新聞網', date: '2026-07-15', accessDate: '2026-12-16' },
     { title: '佀廣洋開撕名嘴求償百萬！吳靜怡反擊誣告再爆黑料　律師示警「恐招1後果」', url: 'https://www.ftvnews.com.tw/news/detail/2026C13W0121', publisher: '民視新聞網', date: '2026-12-13', accessDate: '2026-12-16' },
   ],
-  relatedIds: ['wang-fei-tian-beng-kai-ju'], [],
+  relatedIds: ['wang-fei-tian-beng-kai-ju'],
 };
