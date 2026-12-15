@@ -18,7 +18,7 @@
 
 撰寫條目前請先閱讀：
 
-- [核心紅線和方針準則](docs/CORE_PRINCIPLES.md)：封閉事實庫、來源分級、評價實名歸屬、詞彙與導言規範、AI 腔防範
+- [核心紅線和方針準則](docs/CORE_PRINCIPLES.md)：事實查證、來源分級、評價實名歸屬、詞彙與導言規範、AI 腔防範
 - [格式手冊](docs/STYLE_GUIDE.md)
 - [如何增加條目](docs/HOW_TO_ADD_ARTICLE.md)
 
@@ -60,3 +60,4 @@ src/
 docs/           編輯規範與指南
 public/         封面圖、favicon 等靜態檔案
 ```
+
