@@ -10,6 +10,11 @@ export const wangFeiArticle: Article = {
   infobox: {
     title: '王妃天崩開局穿越整頓霸凌者佀廣洋',
     subtitle: '候任桃園市議員',
+    image: {
+      url: 'https://raw.githubusercontent.com/idlccp1984/akashipedia/main/docs/IMG_0208.jpeg',
+      alt: '王妃天崩開局穿越整頓霸凌者佀廣洋2026年9月身穿古裝前往桃園市選舉委員會登記參選市議員',
+      caption: '2026年9月，王妃身穿古裝前往桃園市選舉委員會登記參選市議員。',
+    },
     rows: [
       { label: '原名', value: '王寶淇' },
       { label: '藝名', value: 'Angela寶7、寶7' },
