@@ -1,13 +1,11 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { Search, Menu, Shuffle, Moon, Sun } from 'lucide-react';
+import { Search, Menu, Shuffle } from 'lucide-react';
 import { articles } from '../data/articles';
 import { searchArticles } from '../utils/search';
 
 interface HeaderProps {
   currentRoute: string;
   onNavigate: (route: string, param?: string) => void;
-  darkMode: boolean;
-  onToggleDarkMode: () => void;
   onSelectArticle: (articleId: string) => void;
   onOpenSidebar: () => void;
   onRandomArticle: () => void;
@@ -17,8 +15,6 @@ interface HeaderProps {
 export function Header({
   currentRoute,
   onNavigate,
-  darkMode,
-  onToggleDarkMode,
   onSelectArticle,
   onOpenSidebar,
   onRandomArticle,
@@ -46,7 +42,6 @@ export function Header({
     { id: 'home', label: '首頁' },
     { id: 'about', label: '編輯立場' },
     { id: 'categories', label: '維基分類' },
-    { id: 'columns', label: '專欄' },
     { id: 'archive', label: '事實與時間軸' },
   ];
 
@@ -96,7 +91,7 @@ export function Header({
           })}
         </nav>
 
-        {/* Zone 3: Search & Utility Controls */}
+        {/* Zone 3: Search & Settings Menu Control */}
         <div className="flex items-center gap-2 flex-1 md:flex-initial justify-end max-w-xs sm:max-w-sm">
           <form
             onSubmit={(e) => {
@@ -167,7 +162,6 @@ export function Header({
                         </div>
                         <div className="text-[11px] text-neutral-500 dark:text-neutral-400 font-mono tabular-nums truncate">
                           {item.category} · {item.date}
-                          {item.isMainBiography ? ' · 主條目' : ''}
                         </div>
                         {matchIn === 'content' && (
                           <div className="text-[11px] text-neutral-500 dark:text-neutral-400 line-clamp-1 mt-0.5">
@@ -198,15 +192,6 @@ export function Header({
               <Shuffle className="w-4 h-4" />
             </button>
           )}
-
-          <button
-            onClick={onToggleDarkMode}
-            title={darkMode ? '切換為明亮模式' : '切換為深色模式'}
-            aria-label="切換深淺色主題"
-            className="p-2 rounded-lg text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors cursor-pointer shrink-0"
-          >
-            {darkMode ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4" />}
-          </button>
         </div>
       </div>
     </header>

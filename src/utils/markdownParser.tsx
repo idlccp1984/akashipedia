@@ -1,7 +1,178 @@
-import React, { useMemo } from 'react';
-import { Volume2, Play, Pause } from 'lucide-react';
+import React, { useMemo, useState } from 'react';
+import { Volume2, Play, Pause, Film, ExternalLink, ImageOff } from 'lucide-react';
 
 const WIKILINK_ALIASES: Record<string, string> = {};
+
+type ParsedVideoSource =
+  | { kind: 'iframe'; embedUrl: string; provider: 'YouTube' | 'Vimeo' }
+  | { kind: 'video'; srcUrl: string }
+  | { kind: 'external'; href: string }
+  | { kind: 'invalid' };
+
+function parseVideoSource(rawUrl: string): ParsedVideoSource {
+  const trimmed = rawUrl.trim();
+  if (!trimmed) return { kind: 'invalid' };
+
+  // Local bundled asset path or relative video file
+  if (trimmed.startsWith('/') && /\.(mp4|webm|ogg)(\?.*)?$/i.test(trimmed)) {
+    return { kind: 'video', srcUrl: trimmed };
+  }
+
+  let parsed: URL;
+  try {
+    parsed = new URL(trimmed);
+  } catch {
+    return { kind: 'invalid' };
+  }
+
+  if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+    return { kind: 'invalid' };
+  }
+
+  const host = parsed.hostname.toLowerCase();
+
+  // YouTube (watch, youtu.be, shorts, embed)
+  let youtubeId: string | null = null;
+  if (host === 'youtu.be') {
+    youtubeId = parsed.pathname.replace(/^\/+/, '').split('/')[0] || null;
+  } else if (
+    host === 'youtube.com' ||
+    host === 'www.youtube.com' ||
+    host === 'm.youtube.com' ||
+    host === 'www.youtube-nocookie.com'
+  ) {
+    if (parsed.pathname === '/watch') {
+      youtubeId = parsed.searchParams.get('v');
+    } else if (
+      parsed.pathname.startsWith('/embed/') ||
+      parsed.pathname.startsWith('/shorts/') ||
+      parsed.pathname.startsWith('/live/')
+    ) {
+      youtubeId = parsed.pathname.split('/')[2] || null;
+    }
+  }
+
+  if (youtubeId && /^[a-zA-Z0-9_-]{6,20}$/.test(youtubeId)) {
+    return {
+      kind: 'iframe',
+      embedUrl: `https://www.youtube-nocookie.com/embed/${youtubeId}`,
+      provider: 'YouTube',
+    };
+  }
+
+  // Vimeo
+  if (host === 'vimeo.com' || host === 'www.vimeo.com' || host === 'player.vimeo.com') {
+    const segments = parsed.pathname.split('/').filter(Boolean);
+    const vimeoId = segments[segments.length - 1];
+    if (vimeoId && /^\d{5,15}$/.test(vimeoId)) {
+      return {
+        kind: 'iframe',
+        embedUrl: `https://player.vimeo.com/video/${vimeoId}`,
+        provider: 'Vimeo',
+      };
+    }
+  }
+
+  // Direct HTML5 video file
+  if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(parsed.pathname)) {
+    return { kind: 'video', srcUrl: parsed.toString() };
+  }
+
+  return { kind: 'external', href: parsed.toString() };
+}
+
+function EmbeddedVideoFigure({ caption, url }: { caption: string; url: string }) {
+  const source = useMemo(() => parseVideoSource(url), [url]);
+
+  if (source.kind === 'invalid') {
+    return null;
+  }
+
+  if (source.kind === 'external') {
+    return (
+      <div className="my-6 p-4 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-[#14181d] flex items-center justify-between gap-3">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <Film className="w-4 h-4 text-neutral-500 shrink-0" />
+          <span className="text-xs sm:text-sm font-sans text-neutral-700 dark:text-neutral-300 truncate">
+            {caption || '相關影音紀錄'}
+          </span>
+        </div>
+        <a
+          href={source.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="px-3 py-1.5 rounded-lg bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-xs font-sans text-[#0645ad] dark:text-[#6b9eff] hover:underline inline-flex items-center gap-1 shrink-0"
+        >
+          <span>開啟外部影片</span>
+          <ExternalLink className="w-3 h-3" />
+        </a>
+      </div>
+    );
+  }
+
+  return (
+    <figure className="my-6 rounded-2xl overflow-hidden border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#14181d] shadow-xs">
+      <div className="relative w-full aspect-video bg-neutral-950">
+        {source.kind === 'iframe' ? (
+          <iframe
+            src={source.embedUrl}
+            title={caption || `${source.provider} 嵌入影片`}
+            className="w-full h-full border-0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowFullScreen
+            loading="lazy"
+            referrerPolicy="strict-origin-when-cross-origin"
+          />
+        ) : (
+          <video
+            controls
+            preload="metadata"
+            playsInline
+            className="w-full h-full object-contain bg-black"
+          >
+            <source src={source.srcUrl} />
+            您的瀏覽器不支援內嵌影片播放。
+          </video>
+        )}
+      </div>
+      {caption && (
+        <figcaption className="px-3.5 py-2.5 text-center text-xs text-neutral-500 dark:text-neutral-400 bg-neutral-50 dark:bg-[#14181d] border-t border-neutral-200 dark:border-neutral-800 font-sans flex items-center justify-center gap-1.5">
+          <Film className="w-3.5 h-3.5 text-neutral-400 shrink-0" />
+          <span>{caption}</span>
+        </figcaption>
+      )}
+    </figure>
+  );
+}
+
+function MarkdownImageFigure({ alt, src }: { alt: string; src: string }) {
+  const [failed, setFailed] = useState(false);
+
+  return (
+    <figure className="my-6 rounded-2xl overflow-hidden border border-neutral-200 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-900 shadow-xs">
+      {failed ? (
+        <div className="py-10 px-4 flex flex-col items-center justify-center gap-2 text-neutral-400 dark:text-neutral-500 text-xs font-sans">
+          <ImageOff className="w-6 h-6" />
+          <span>圖片暫時無法載入</span>
+        </div>
+      ) : (
+        <img
+          src={src}
+          alt={alt}
+          referrerPolicy="no-referrer"
+          loading="lazy"
+          onError={() => setFailed(true)}
+          className="w-full h-auto object-cover max-h-[500px]"
+        />
+      )}
+      {alt && (
+        <figcaption className="px-3.5 py-2.5 text-center text-xs text-neutral-500 dark:text-neutral-400 bg-neutral-50 dark:bg-[#14181d] border-t border-neutral-200 dark:border-neutral-800 font-sans">
+          {alt}
+        </figcaption>
+      )}
+    </figure>
+  );
+}
 
 export interface TocHeading {
   id: string;
@@ -498,20 +669,32 @@ export function MarkdownRenderer({
       flushBlockquote();
     }
 
+    const videoMatch = trimmed.match(/^(?:::video|@)\[([^\]]*)\]\(([^)]+)\)$/);
+    if (videoMatch) {
+      flushList();
+      flushBlockquote();
+      flushTable();
+      elements.push(
+        <EmbeddedVideoFigure
+          key={`video-${index++}`}
+          caption={videoMatch[1].trim()}
+          url={videoMatch[2].trim()}
+        />
+      );
+      continue;
+    }
+
     const imgMatch = trimmed.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
     if (imgMatch) {
       flushList();
       flushBlockquote();
       flushTable();
       elements.push(
-        <figure key={`img-${index++}`} className="my-5 rounded-2xl overflow-hidden border border-neutral-200 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-900 shadow-xs">
-          <img src={imgMatch[2]} alt={imgMatch[1]} className="w-full h-auto object-cover max-h-[500px]" loading="lazy" />
-          {imgMatch[1] && (
-            <figcaption className="p-2.5 text-center text-xs text-neutral-500 dark:text-neutral-400 bg-neutral-50 dark:bg-[#14181d] border-t border-neutral-200 dark:border-neutral-800">
-              {imgMatch[1]}
-            </figcaption>
-          )}
-        </figure>
+        <MarkdownImageFigure
+          key={`img-${index++}`}
+          alt={imgMatch[1].trim()}
+          src={imgMatch[2].trim()}
+        />
       );
       continue;
     }

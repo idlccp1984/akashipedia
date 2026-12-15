@@ -1,0 +1,117 @@
+{
+  "entities": {
+    "UserPrivateProfile": {
+      "title": "UserPrivateProfile",
+      "description": "Authenticated user private profile record isolated under user private subcollection.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name from Google account.",
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified email address.",
+          "maxLength": 254
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "Profile avatar URL.",
+          "maxLength": 512
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated."
+        }
+      },
+      "required": ["uid", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "DisplayPreferences": {
+      "title": "DisplayPreferences",
+      "description": "Synced user reading and appearance preferences (font, font size, theme, monochrome, line height).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "themeMode": {
+          "type": "string",
+          "enum": ["light", "dark", "system"],
+          "description": "Preferred color theme mode."
+        },
+        "monochrome": {
+          "type": "boolean",
+          "description": "Pure black-and-white grayscale reading mode toggle."
+        },
+        "fontFamily": {
+          "type": "string",
+          "enum": ["default", "sans", "serif", "kai", "mono"],
+          "description": "Preferred font family."
+        },
+        "fontSize": {
+          "type": "string",
+          "enum": ["sm", "base", "lg", "xl"],
+          "description": "Preferred base font size."
+        },
+        "lineHeight": {
+          "type": "string",
+          "enum": ["compact", "normal", "relaxed"],
+          "description": "Preferred reading line height."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated."
+        }
+      },
+      "required": [
+        "uid",
+        "themeMode",
+        "monochrome",
+        "fontFamily",
+        "fontSize",
+        "lineHeight",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/private/{docId}": {
+      "schema": {
+        "$ref": "#/entities/UserPrivateProfile"
+      },
+      "description": "Isolated private profile document for authenticated users (docId: profile)."
+    },
+    "/users/{userId}/preferences/{prefId}": {
+      "schema": {
+        "$ref": "#/entities/DisplayPreferences"
+      },
+      "description": "Synced reading display preferences for authenticated users (prefId: display)."
+    }
+  }
+}

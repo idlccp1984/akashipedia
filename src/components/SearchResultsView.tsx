@@ -203,11 +203,6 @@ export function SearchResultsView({
                   <h3 className="text-base sm:text-lg font-serif font-bold text-neutral-900 dark:text-neutral-50 group-hover:text-blue-700 dark:group-hover:text-blue-400 transition-colors truncate">
                     {highlightMatch(article.title, query)}
                   </h3>
-                  {article.isMainBiography && (
-                    <span className="text-[11px] font-medium text-amber-700 dark:text-amber-400 whitespace-nowrap shrink-0">
-                      · 主條目
-                    </span>
-                  )}
                 </div>
 
                 <div className="flex items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400 font-mono tabular-nums whitespace-nowrap shrink-0">

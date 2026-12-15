@@ -17,6 +17,9 @@ export function stripMarkdownForSearch(markdown: string): string {
     .replace(/\[\^?\d+\]/g, '')
     .replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g, '$2')
     .replace(/\[\[([^\]]+)\]\]/g, '$1')
+    .replace(/::video\[([^\]]*)\]\([^)]+\)/g, '$1')
+    .replace(/@\[([^\]]*)\]\([^)]+\)/g, '$1')
+    .replace(/!\[([^\]]*)\]\([^)]+\)/g, '$1')
     .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
     .replace(/^#{1,6}\s+/gm, '')
     .replace(/[*_`~>]/g, '')
@@ -91,7 +94,6 @@ export function searchArticles(articles: Article[], rawQuery: string): SearchMat
     if (titleLower === q) score += 120;
     else if (titleLower.includes(q)) score += 65;
 
-    if (article.isMainBiography) score += 20;
     if (excerptLower.includes(q)) score += 30;
     if (categoryHit) score += 18;
     if (bodyLower.includes(q)) score += 22;

@@ -3,35 +3,29 @@ import { Article } from '../types';
 import { articles } from '../data/articles';
 import { getTodayHistoryData, formatEventDate } from '../data/historyEvents';
 import { didYouKnowData, statsData } from '../data/stats';
-import { topicColumns } from '../data/columns';
 import { getTopLevelCategories, getArticlesInCategory } from '../data/categories';
 import { searchArticles } from '../utils/search';
-import { EditorialStanceSection } from './EditorialStanceSection';
 import { ArchiveTab } from './FactsAndTimelineView';
 import {
-  ArrowRight,
   ChevronDown,
   RefreshCw,
   Calendar,
   HelpCircle,
-  Shuffle,
   Search,
-  BookMarked,
   FolderTree,
   BarChart3,
   X,
   CornerDownLeft,
-  Scale,
-  Archive,
-  Layers,
+  Star,
 } from 'lucide-react';
 
 interface PortalHomeProps {
   onSelectArticle: (articleId: string) => void;
   onNavigateCategories: (category?: string) => void;
   onNavigateArchive: (tab?: ArchiveTab) => void;
-  onNavigateColumns: (columnId?: string) => void;
   onNavigateAbout?: () => void;
+  onNavigateGuide?: () => void;
+  onNavigateStyleGuide?: () => void;
   onRandomArticle: () => void;
   onSearch?: (query: string) => void;
 }
@@ -40,9 +34,9 @@ export function PortalHome({
   onSelectArticle,
   onNavigateCategories,
   onNavigateArchive,
-  onNavigateColumns,
   onNavigateAbout,
-  onRandomArticle,
+  onNavigateGuide,
+  onNavigateStyleGuide,
   onSearch,
 }: PortalHomeProps) {
   const [heroQuery, setHeroQuery] = useState('');
@@ -70,7 +64,7 @@ export function PortalHome({
   }, []);
 
   const danmakuRows = useMemo(() => {
-    if (articles.length === 0) return [];
+    if (articles.length < 6) return [];
     const rowCount = 7;
     const rows: Article[][] = Array.from({ length: rowCount }, () => []);
     articles.forEach((art, idx) => {
@@ -154,9 +148,11 @@ export function PortalHome({
     }
   };
 
+  const getLeafCategory = (cat: string) => cat.split('/').pop()?.trim() || cat;
+
   return (
     <div className="w-full">
-      {/* 1. First-Viewport Hero Search & Brand Lockup */}
+      {/* 1. First-Viewport Hero Search & Brand Lockup (Restored Previous Version) */}
       <section className="relative w-full min-h-[calc(100vh-4rem)] flex flex-col items-center justify-center py-10 px-4 sm:px-6">
         <div className="absolute inset-0 overflow-hidden">
           <div
@@ -367,7 +363,7 @@ export function PortalHome({
                             </div>
                           </div>
                           <span className="inline-flex items-center gap-1.5 text-[11px] text-neutral-400 shrink-0 font-mono tabular-nums mt-0.5">
-                            <span>{item.category} · {item.date}</span>
+                            <span>{getLeafCategory(item.category)} · {item.date}</span>
                             {isHighlighted && <CornerDownLeft className="w-3 h-3 text-blue-600 dark:text-sky-400" />}
                           </span>
                         </button>
@@ -385,426 +381,381 @@ export function PortalHome({
             )}
           </div>
 
-          {/* Google-style Action Buttons */}
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
-            <button
-              type="submit"
-              form="home-google-search-form"
-              className="px-4 py-2 text-xs sm:text-[13px] font-medium rounded-[4px] bg-[#f8f9fa] hover:bg-[#f8f9fa] text-[#3c4043] border border-[#f8f9fa] hover:border-[#dadce0] hover:shadow-[0_1px_1px_rgba(0,0,0,0.1)] dark:bg-[#303134] dark:text-[#e8eaed] dark:border-[#303134] dark:hover:border-[#5f6368] transition-all cursor-pointer whitespace-nowrap"
-            >
-              阿卡西搜尋
-            </button>
-            {articles.length > 0 ? (
-              <button
-                type="button"
-                onClick={onRandomArticle}
-                className="px-4 py-2 text-xs sm:text-[13px] font-medium rounded-[4px] bg-[#f8f9fa] hover:bg-[#f8f9fa] text-[#3c4043] border border-[#f8f9fa] hover:border-[#dadce0] hover:shadow-[0_1px_1px_rgba(0,0,0,0.1)] dark:bg-[#303134] dark:text-[#e8eaed] dark:border-[#303134] dark:hover:border-[#5f6368] transition-all cursor-pointer whitespace-nowrap"
-              >
-                手氣不錯
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={() => (onNavigateAbout ? onNavigateAbout() : scrollToSections())}
-                className="px-4 py-2 text-xs sm:text-[13px] font-medium rounded-[4px] bg-[#f8f9fa] hover:bg-[#f8f9fa] text-[#3c4043] border border-[#f8f9fa] hover:border-[#dadce0] hover:shadow-[0_1px_1px_rgba(0,0,0,0.1)] dark:bg-[#303134] dark:text-[#e8eaed] dark:border-[#303134] dark:hover:border-[#5f6368] transition-all cursor-pointer whitespace-nowrap"
-              >
-                了解編輯立場
-              </button>
-            )}
-          </div>
-
-          {/* Quick Links */}
-          <div className="relative isolate mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs text-neutral-600 dark:text-neutral-300 px-6 py-2.5 before:content-[''] before:pointer-events-none before:absolute before:-inset-x-6 before:-inset-y-3 before:-z-10 before:bg-[#fcfcfd]/70 dark:before:bg-[#101418]/70 before:backdrop-blur-xl before:[mask-image:radial-gradient(closest-side,black_48%,transparent_100%)]">
-            {onNavigateAbout && (
-              <>
-                <button
-                  onClick={onNavigateAbout}
-                  className="inline-flex items-center gap-1 font-medium text-blue-700 dark:text-sky-400 hover:underline transition-colors cursor-pointer whitespace-nowrap shrink-0"
-                >
-                  <Scale className="w-3.5 h-3.5" />
-                  <span>編輯立場</span>
-                </button>
-                <span aria-hidden="true">·</span>
-              </>
-            )}
-            <button
-              onClick={() => onNavigateCategories()}
-              className="inline-flex items-center gap-1 hover:text-neutral-950 dark:hover:text-white transition-colors cursor-pointer whitespace-nowrap shrink-0"
-            >
-              <FolderTree className="w-3.5 h-3.5" />
-              <span>維基分類</span>
-            </button>
-            <span aria-hidden="true">·</span>
-            <button
-              onClick={() => onNavigateColumns()}
-              className="inline-flex items-center gap-1 hover:text-neutral-950 dark:hover:text-white transition-colors cursor-pointer whitespace-nowrap shrink-0"
-            >
-              <BookMarked className="w-3.5 h-3.5" />
-              <span>專欄</span>
-            </button>
-            <span aria-hidden="true">·</span>
-            <button
-              onClick={() => onNavigateArchive('all')}
-              className="inline-flex items-center gap-1 hover:text-neutral-950 dark:hover:text-white transition-colors cursor-pointer whitespace-nowrap shrink-0"
-            >
-              <Layers className="w-3.5 h-3.5" />
-              <span>事實與時間軸</span>
-            </button>
-            {articles.length > 0 && (
-              <>
-                <span aria-hidden="true">·</span>
-                <button
-                  onClick={onRandomArticle}
-                  className="inline-flex items-center gap-1 hover:text-neutral-950 dark:hover:text-white transition-colors cursor-pointer whitespace-nowrap shrink-0"
-                >
-                  <Shuffle className="w-3.5 h-3.5" />
-                  <span>隨機條目</span>
-                </button>
-              </>
-            )}
-          </div>
+          {/* Scroll Down Indicator */}
+          <button
+            onClick={scrollToSections}
+            className="relative isolate z-20 mt-10 inline-flex flex-col items-center gap-1 text-xs text-neutral-600 dark:text-neutral-300 hover:text-neutral-950 dark:hover:text-white px-6 py-2 before:content-[''] before:pointer-events-none before:absolute before:-inset-x-6 before:-inset-y-3 before:-z-10 before:bg-[#fcfcfd]/65 dark:before:bg-[#101418]/65 before:backdrop-blur-xl before:[mask-image:radial-gradient(closest-side,black_45%,transparent_100%)] transition-colors cursor-pointer whitespace-nowrap"
+          >
+            <span>瀏覽百科首頁</span>
+            <ChevronDown className="w-4 h-4 hero-float-arrow" />
+          </button>
         </div>
-
-        {/* Scroll Down Indicator */}
-        <button
-          onClick={scrollToSections}
-          className="relative isolate z-20 mt-10 inline-flex flex-col items-center gap-1 text-xs text-neutral-600 dark:text-neutral-300 hover:text-neutral-950 dark:hover:text-white px-6 py-2 before:content-[''] before:pointer-events-none before:absolute before:-inset-x-6 before:-inset-y-3 before:-z-10 before:bg-[#fcfcfd]/65 dark:before:bg-[#101418]/65 before:backdrop-blur-xl before:[mask-image:radial-gradient(closest-side,black_45%,transparent_100%)] transition-colors cursor-pointer whitespace-nowrap"
-        >
-          <span>瀏覽編輯立場與百科索引</span>
-          <ChevronDown className="w-4 h-4 hero-float-arrow" />
-        </button>
       </section>
 
-      {/* 2. Below-the-Fold Sections */}
-      <div id="portal-sections" className="max-w-6xl mx-auto px-4 sm:px-6 scroll-mt-20 space-y-10 pb-12 pt-10">
-        {/* Core Editorial Stance Section */}
-        <EditorialStanceSection compact onNavigateAbout={onNavigateAbout} />
+      {/* 2. Below-the-Fold: Single-Color Clean Rounded-Rectangle Portal */}
+      <div
+        id="portal-sections"
+        className="max-w-6xl mx-auto px-4 sm:px-6 scroll-mt-20 space-y-5 pb-14 pt-6"
+      >
+        {/* Welcome Top Card (Single-color clean rounded rectangle) */}
+        <section
+          aria-label="阿卡西百科首頁歡迎橫幅"
+          className="bg-white dark:bg-[#14181d] border border-neutral-200 dark:border-neutral-800 rounded-2xl px-5 py-4 sm:px-6 sm:py-5 flex flex-col md:flex-row md:items-center justify-between gap-4"
+        >
+          <div className="space-y-1">
+            <h2 className="font-serif font-bold text-xl sm:text-2xl text-neutral-900 dark:text-neutral-50 tracking-tight">
+              歡迎來到阿卡西百科
+            </h2>
+            <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400">
+              自由、客觀、依事實與規範檢證的百科全書
+            </p>
+          </div>
 
-        {/* Unified Facts & Timeline Hub Entry + Wikipedia Category Preview */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left Column (7 cols): Unified Archive Hub Card (or Featured + DYK when populated) */}
-          <div className="lg:col-span-7 space-y-8">
-            {featuredArticle ? (
-              <section className="bg-white dark:bg-[#14181d] border border-neutral-200 dark:border-neutral-800 rounded-2xl p-5 sm:p-6 space-y-4">
-                <div className="flex items-center justify-between pb-3 border-b border-neutral-200 dark:border-neutral-800">
-                  <h2 className="font-serif font-bold text-base sm:text-lg text-neutral-900 dark:text-neutral-100">
-                    今日典範條目推薦
-                  </h2>
+          <div className="flex flex-col md:items-end gap-1.5 text-xs">
+            <div className="text-neutral-700 dark:text-neutral-200 font-medium tabular-nums">
+              現有 <span className="font-bold text-[#0645ad] dark:text-[#6b9eff]">{articles.length}</span> 篇條目 ·{' '}
+              <span className="font-bold">{topCategories.length}</span> 個頂層分類
+            </div>
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[#0645ad] dark:text-[#6b9eff]">
+              <button
+                onClick={() => onNavigateCategories()}
+                className="hover:underline cursor-pointer"
+              >
+                分類索引
+              </button>
+              <span className="text-neutral-300 dark:text-neutral-600">·</span>
+              <button
+                onClick={() => onNavigateArchive('all')}
+                className="hover:underline cursor-pointer"
+              >
+                事實與時間軸
+              </button>
+              {onNavigateGuide && (
+                <>
+                  <span className="text-neutral-300 dark:text-neutral-600">·</span>
+                  <button
+                    onClick={onNavigateGuide}
+                    className="hover:underline cursor-pointer"
+                  >
+                    如何增加條目
+                  </button>
+                </>
+              )}
+              {onNavigateStyleGuide && (
+                <>
+                  <span className="text-neutral-300 dark:text-neutral-600">·</span>
+                  <button
+                    onClick={onNavigateStyleGuide}
+                    className="hover:underline cursor-pointer"
+                  >
+                    格式手冊
+                  </button>
+                </>
+              )}
+            </div>
+          </div>
+        </section>
+
+        {/* Unified Single-Color Two-Column Portal Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          {/* Left Column (7 cols): Featured Article + Did You Know + Columns */}
+          <div className="lg:col-span-7 space-y-5">
+            {/* Box 1: Featured Article */}
+            <section className="bg-white dark:bg-[#14181d] border border-neutral-200 dark:border-neutral-800 rounded-2xl overflow-hidden">
+              <div className="px-5 py-3 border-b border-neutral-100 dark:border-neutral-800/80 flex items-center justify-between gap-2">
+                <h2 className="font-serif font-bold text-sm sm:text-base text-neutral-900 dark:text-neutral-100 flex items-center gap-2">
+                  <Star className="w-4 h-4 text-neutral-500 dark:text-neutral-400 shrink-0" />
+                  <span>特色條目</span>
+                </h2>
+                {articles.length > 1 && (
                   <button
                     onClick={handleShuffleFeatured}
-                    className="text-xs text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-200 flex items-center gap-1 px-2 py-1 rounded-md hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors cursor-pointer whitespace-nowrap shrink-0"
-                    title="更換另一篇條目"
+                    className="text-xs text-[#0645ad] dark:text-[#6b9eff] hover:underline flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0"
                   >
-                    <RefreshCw className="w-3.5 h-3.5" />
+                    <RefreshCw className="w-3 h-3" />
                     <span>換一篇</span>
                   </button>
-                </div>
+                )}
+              </div>
 
-                <div className="space-y-3">
-                  <div className="flex items-start gap-3">
-                    <span className="text-2xl sm:text-3xl p-2 rounded-xl bg-neutral-100 dark:bg-neutral-800 shrink-0">
-                      {featuredArticle.icon}
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-1.5 text-xs text-neutral-500 dark:text-neutral-400 font-mono tabular-nums">
-                        <button
-                          onClick={() => onNavigateCategories(featuredArticle.category)}
-                          className="hover:text-blue-700 dark:hover:text-blue-400 hover:underline cursor-pointer"
+              <div className="p-5 space-y-3 text-xs sm:text-sm text-neutral-800 dark:text-neutral-200 leading-relaxed">
+                {featuredArticle ? (
+                  <>
+                    <div className="flex items-start gap-3">
+                      <span className="text-2xl shrink-0 leading-none mt-0.5">
+                        {featuredArticle.icon}
+                      </span>
+                      <div className="min-w-0 flex-1 space-y-1">
+                        <h3
+                          onClick={() => onSelectArticle(featuredArticle.id)}
+                          className="font-serif font-bold text-base sm:text-lg text-[#0645ad] dark:text-[#6b9eff] hover:underline cursor-pointer"
                         >
-                          {featuredArticle.category}
-                        </button>
-                        <span aria-hidden="true">·</span>
-                        <span>{featuredArticle.date}</span>
-                        <span aria-hidden="true">·</span>
-                        <span>{featuredArticle.sources?.length || 0} 則來源</span>
+                          {featuredArticle.title}
+                        </h3>
+                        <div className="text-[11px] text-neutral-500 dark:text-neutral-400 font-mono tabular-nums flex flex-wrap items-center gap-1.5">
+                          <button
+                            onClick={() =>
+                              onNavigateCategories(getLeafCategory(featuredArticle.category))
+                            }
+                            className="text-[#0645ad] dark:text-[#6b9eff] hover:underline cursor-pointer"
+                          >
+                            {getLeafCategory(featuredArticle.category)}
+                          </button>
+                          <span>·</span>
+                          <span>{featuredArticle.date}</span>
+                          <span>·</span>
+                          <span>{featuredArticle.sources?.length || 0} 則來源</span>
+                        </div>
                       </div>
-                      <h3
+                    </div>
+
+                    <p className="text-neutral-700 dark:text-neutral-300 leading-relaxed">
+                      {featuredArticle.excerpt}
+                    </p>
+
+                    <div className="pt-2.5 border-t border-neutral-100 dark:border-neutral-800 flex items-center justify-end text-xs">
+                      <button
                         onClick={() => onSelectArticle(featuredArticle.id)}
-                        className="font-serif font-bold text-lg sm:text-xl text-neutral-900 dark:text-neutral-100 mt-1 hover:text-blue-700 dark:hover:text-blue-400 transition-colors cursor-pointer"
+                        className="font-medium text-[#0645ad] dark:text-[#6b9eff] hover:underline cursor-pointer"
                       >
-                        {featuredArticle.title}
-                      </h3>
+                        閱讀條目全文 »
+                      </button>
+                    </div>
+                  </>
+                ) : (
+                  <div className="space-y-2.5">
+                    <p className="text-neutral-500 dark:text-neutral-400">
+                      目前尚未收錄特色條目。可查閱編輯文件了解如何建立第一篇條目：
+                    </p>
+                    <div className="flex flex-wrap items-center gap-3 text-xs">
+                      {onNavigateGuide && (
+                        <button
+                          onClick={onNavigateGuide}
+                          className="font-medium text-[#0645ad] dark:text-[#6b9eff] hover:underline cursor-pointer"
+                        >
+                          如何增加條目 »
+                        </button>
+                      )}
+                      {onNavigateStyleGuide && (
+                        <button
+                          onClick={onNavigateStyleGuide}
+                          className="font-medium text-[#0645ad] dark:text-[#6b9eff] hover:underline cursor-pointer"
+                        >
+                          格式手冊 »
+                        </button>
+                      )}
                     </div>
                   </div>
-
-                  <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed line-clamp-4">
-                    {featuredArticle.excerpt}
-                  </p>
-
-                  <div className="pt-3 border-t border-neutral-100 dark:border-neutral-800/80 flex justify-end">
-                    <button
-                      onClick={() => onSelectArticle(featuredArticle.id)}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-600 text-white font-medium text-xs transition-colors cursor-pointer whitespace-nowrap shrink-0"
-                    >
-                      <span>閱讀條目全文</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                </div>
-              </section>
-            ) : (
-              <section className="bg-white dark:bg-[#14181d] border border-neutral-200 dark:border-neutral-800 rounded-2xl p-6 space-y-4">
-                <div className="flex items-center justify-between pb-3 border-b border-neutral-200 dark:border-neutral-800">
-                  <h2 className="font-serif font-bold text-base sm:text-lg text-neutral-900 dark:text-neutral-100 flex items-center gap-2">
-                    <Archive className="w-4 h-4 text-neutral-400 shrink-0" />
-                    <span>條目典藏狀態</span>
-                  </h2>
-                  <span className="text-xs font-mono tabular-nums text-neutral-500 dark:text-neutral-400">
-                    0 篇條目
-                  </span>
-                </div>
-                <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                  過往舊條目已全數清空。阿卡西百科將依循「真中立（守底線／按規範）」原則，依據可查證事實逐步建立全新條目與檔案。
-                </p>
-                <div className="pt-2 flex flex-wrap gap-2.5">
-                  <button
-                    onClick={() => onNavigateCategories()}
-                    className="px-3.5 py-1.5 rounded-lg border border-neutral-200 dark:border-neutral-700 text-xs font-medium text-neutral-700 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors cursor-pointer whitespace-nowrap"
-                  >
-                    瀏覽分類索引
-                  </button>
-                  {onNavigateAbout && (
-                    <button
-                      onClick={onNavigateAbout}
-                      className="px-3.5 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-600 text-white text-xs font-medium transition-colors cursor-pointer whitespace-nowrap"
-                    >
-                      閱讀完整立場宣言
-                    </button>
-                  )}
-                </div>
-              </section>
-            )}
-
-            {/* Unified Facts & Timeline Preview Card */}
-            <section className="bg-white dark:bg-[#14181d] border border-neutral-200 dark:border-neutral-800 rounded-2xl p-5 sm:p-6 space-y-4">
-              <div className="flex items-center justify-between pb-3 border-b border-neutral-200 dark:border-neutral-800">
-                <div className="flex items-center gap-2">
-                  <Layers className="w-4 h-4 text-neutral-400 shrink-0" />
-                  <h2 className="font-serif font-bold text-base sm:text-lg text-neutral-900 dark:text-neutral-100">
-                    事實檔案與時間軸總覽
-                  </h2>
-                </div>
-                <button
-                  onClick={() => onNavigateArchive('all')}
-                  className="text-xs text-blue-700 dark:text-blue-400 hover:underline cursor-pointer whitespace-nowrap shrink-0"
-                >
-                  開啟整合總覽 →
-                </button>
+                )}
               </div>
+            </section>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-                <button
-                  onClick={() => onNavigateArchive('history')}
-                  className="text-left p-3.5 rounded-xl border border-neutral-200 dark:border-neutral-800 hover:border-blue-400 dark:hover:border-blue-500 transition-colors cursor-pointer space-y-1"
-                >
-                  <div className="flex items-center justify-between text-neutral-500 dark:text-neutral-400">
-                    <span className="inline-flex items-center gap-1">
-                      <Calendar className="w-3.5 h-3.5" />
-                      歷史上的今天
-                    </span>
-                    <span className="font-mono tabular-nums">{todayHistory.events.length}</span>
-                  </div>
-                  <div className="font-serif font-semibold text-neutral-900 dark:text-neutral-100">
-                    全年事件與紀錄時間軸
-                  </div>
-                </button>
-
-                <button
-                  onClick={() => onNavigateArchive('dyk')}
-                  className="text-left p-3.5 rounded-xl border border-neutral-200 dark:border-neutral-800 hover:border-blue-400 dark:hover:border-blue-500 transition-colors cursor-pointer space-y-1"
-                >
-                  <div className="flex items-center justify-between text-neutral-500 dark:text-neutral-400">
-                    <span className="inline-flex items-center gap-1">
-                      <HelpCircle className="w-3.5 h-3.5" />
-                      你知道嗎？
-                    </span>
-                    <span className="font-mono tabular-nums">{didYouKnowData.length}</span>
-                  </div>
-                  <div className="font-serif font-semibold text-neutral-900 dark:text-neutral-100">
-                    精選事實與考證整理
-                  </div>
-                </button>
-
-                <button
-                  onClick={() => onNavigateArchive('numbers')}
-                  className="text-left p-3.5 rounded-xl border border-neutral-200 dark:border-neutral-800 hover:border-blue-400 dark:hover:border-blue-500 transition-colors cursor-pointer space-y-1"
-                >
-                  <div className="flex items-center justify-between text-neutral-500 dark:text-neutral-400">
-                    <span className="inline-flex items-center gap-1">
-                      <BarChart3 className="w-3.5 h-3.5" />
-                      關鍵數字檔案
-                    </span>
-                    <span className="font-mono tabular-nums">{statsData.length}</span>
-                  </div>
-                  <div className="font-serif font-semibold text-neutral-900 dark:text-neutral-100">
-                    量化指標與文獻數據
-                  </div>
-                </button>
-              </div>
-
-              {displayedDyk.length > 0 && (
-                <div className="pt-2 border-t border-neutral-100 dark:border-neutral-800/80 space-y-2.5">
-                  <div className="flex items-center justify-between text-xs text-neutral-500 dark:text-neutral-400">
-                    <span>精選事實摘要</span>
+            {/* Box 2: Did You Know */}
+            <section className="bg-white dark:bg-[#14181d] border border-neutral-200 dark:border-neutral-800 rounded-2xl overflow-hidden">
+              <div className="px-5 py-3 border-b border-neutral-100 dark:border-neutral-800/80 flex items-center justify-between gap-2">
+                <h2 className="font-serif font-bold text-sm sm:text-base text-neutral-900 dark:text-neutral-100 flex items-center gap-2">
+                  <HelpCircle className="w-4 h-4 text-neutral-500 dark:text-neutral-400 shrink-0" />
+                  <span>你知道嗎？</span>
+                </h2>
+                <div className="flex items-center gap-3 text-xs">
+                  {didYouKnowData.length > 1 && (
                     <button
                       onClick={() => setDykSeed((s) => s + 1)}
-                      className="inline-flex items-center gap-1 hover:text-neutral-900 dark:hover:text-neutral-200 cursor-pointer"
+                      className="text-[#0645ad] dark:text-[#6b9eff] hover:underline inline-flex items-center gap-1 cursor-pointer"
                     >
                       <RefreshCw className="w-3 h-3" />
                       <span>刷新</span>
                     </button>
-                  </div>
-                  <ul className="space-y-2">
-                    {displayedDyk.slice(0, 3).map((item, idx) => {
+                  )}
+                  <button
+                    onClick={() => onNavigateArchive('dyk')}
+                    className="text-[#0645ad] dark:text-[#6b9eff] hover:underline cursor-pointer whitespace-nowrap"
+                  >
+                    更多事實 »
+                  </button>
+                </div>
+              </div>
+
+              <div className="p-5 text-xs sm:text-sm text-neutral-800 dark:text-neutral-200 leading-relaxed">
+                {displayedDyk.length > 0 ? (
+                  <ul className="list-disc pl-5 space-y-2">
+                    {displayedDyk.map((item, idx) => {
                       const targetArt = articles.find((a) => a.id === item.articleId);
                       return (
-                        <li
-                          key={idx}
-                          className="text-xs text-neutral-700 dark:text-neutral-300 flex items-start gap-2 leading-relaxed"
-                        >
-                          <span className="text-neutral-400 shrink-0">•</span>
-                          <div className="flex-1">
-                            <span>{item.fact}</span>
-                            {targetArt && (
-                              <button
-                                onClick={() => onSelectArticle(targetArt.id)}
-                                className="ml-1.5 text-blue-700 dark:text-blue-400 hover:underline font-medium inline-flex items-center cursor-pointer"
-                              >
-                                詳見《{targetArt.title}》
-                              </button>
-                            )}
-                          </div>
+                        <li key={idx}>
+                          <span>{item.fact}</span>
+                          {targetArt && (
+                            <button
+                              onClick={() => onSelectArticle(targetArt.id)}
+                              className="ml-1.5 text-[#0645ad] dark:text-[#6b9eff] hover:underline font-medium cursor-pointer"
+                            >
+                              （詳見：{targetArt.title}）
+                            </button>
+                          )}
                         </li>
                       );
                     })}
                   </ul>
-                </div>
-              )}
-
-              {todayHistory.events.length > 0 && (
-                <div className="pt-2 border-t border-neutral-100 dark:border-neutral-800/80 space-y-2">
-                  <div className="text-xs text-neutral-500 dark:text-neutral-400 tabular-nums">
-                    歷史上的今天 ({todayMonth}月{todayDay}日)
-                  </div>
-                  <div className="divide-y divide-neutral-100 dark:divide-neutral-800">
-                    {todayHistory.events.slice(0, 2).map((evt, idx) => (
-                      <button
-                        key={idx}
-                        onClick={() => onSelectArticle(evt.articleId)}
-                        className="w-full text-left py-2 transition-colors cursor-pointer group block"
-                      >
-                        <div className="text-[11px] text-neutral-500 dark:text-neutral-400 font-mono tabular-nums">
-                          {formatEventDate(evt.date)} · {evt.category}
-                        </div>
-                        <div className="text-xs sm:text-sm font-serif font-medium text-neutral-900 dark:text-neutral-100 group-hover:text-blue-700 dark:group-hover:text-blue-400">
-                          {evt.title}
-                        </div>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
+                ) : (
+                  <p className="text-xs text-neutral-500 dark:text-neutral-400">
+                    目前尚無精選事實紀錄。
+                  </p>
+                )}
+              </div>
             </section>
           </div>
 
-          {/* Right Column (5 cols): Wikipedia Category Index + Columns */}
-          <div className="lg:col-span-5 space-y-8">
-            <section className="bg-white dark:bg-[#14181d] border border-neutral-200 dark:border-neutral-800 rounded-2xl p-5 sm:p-6 space-y-4">
-              <div className="flex items-center justify-between pb-3 border-b border-neutral-200 dark:border-neutral-800">
-                <div className="flex items-center gap-2">
-                  <FolderTree className="w-4 h-4 text-neutral-400 shrink-0" />
-                  <h2 className="font-serif font-bold text-base sm:text-lg text-neutral-900 dark:text-neutral-100">
-                    維基式分類索引
-                  </h2>
-                </div>
+          {/* Right Column (5 cols): On This Day + Key Numbers + Category Index */}
+          <div className="lg:col-span-5 space-y-5">
+            {/* Box 4: On This Day */}
+            <section className="bg-white dark:bg-[#14181d] border border-neutral-200 dark:border-neutral-800 rounded-2xl overflow-hidden">
+              <div className="px-5 py-3 border-b border-neutral-100 dark:border-neutral-800/80 flex items-center justify-between gap-2">
+                <h2 className="font-serif font-bold text-sm sm:text-base text-neutral-900 dark:text-neutral-100 flex items-center gap-2">
+                  <Calendar className="w-4 h-4 text-neutral-500 dark:text-neutral-400 shrink-0" />
+                  <span>歷史上的今天（{todayMonth}月{todayDay}日）</span>
+                </h2>
                 <button
-                  onClick={() => onNavigateCategories()}
-                  className="text-xs text-blue-700 dark:text-blue-400 hover:underline cursor-pointer whitespace-nowrap shrink-0"
+                  onClick={() => onNavigateArchive('history')}
+                  className="text-xs text-[#0645ad] dark:text-[#6b9eff] hover:underline cursor-pointer whitespace-nowrap"
                 >
-                  總分類樹 →
+                  時間軸 »
                 </button>
               </div>
 
-              {topCategories.length === 0 ? (
-                <div className="py-6 text-center space-y-1.5">
-                  <p className="text-xs sm:text-sm font-medium text-neutral-700 dark:text-neutral-300">
-                    目前尚無現存分類
+              <div className="p-5 space-y-2.5 text-xs sm:text-sm text-neutral-800 dark:text-neutral-200 leading-relaxed">
+                {todayHistory.note && (
+                  <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
+                    {todayHistory.note}
                   </p>
-                  <p className="text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed">
-                    分類索引只會動態顯示已有條目收錄的分類；待建立條目並標註分類後即會顯示於此。
+                )}
+                {todayHistory.events.length > 0 ? (
+                  <ul className="list-disc pl-5 space-y-2">
+                    {todayHistory.events.slice(0, 4).map((evt, idx) => (
+                      <li key={idx}>
+                        <span className="font-mono text-xs text-neutral-500 dark:text-neutral-400 mr-1.5">
+                          {formatEventDate(evt.date)}：
+                        </span>
+                        <span>{evt.title}</span>
+                        <button
+                          onClick={() => onSelectArticle(evt.articleId)}
+                          className="ml-1 text-[#0645ad] dark:text-[#6b9eff] hover:underline font-medium cursor-pointer"
+                        >
+                          [{evt.articleTitle}]
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="text-xs text-neutral-500 dark:text-neutral-400">
+                    目前尚未收錄歷史事件時間軸紀錄。
                   </p>
-                </div>
-              ) : (
-                <div className="divide-y divide-neutral-100 dark:divide-neutral-800">
-                  {topCategories.map((cat) => {
-                    const count = getArticlesInCategory(cat.name, articles, true).length;
-                    return (
+                )}
+              </div>
+            </section>
+
+            {/* Box 5: Key Numbers Archive */}
+            <section className="bg-white dark:bg-[#14181d] border border-neutral-200 dark:border-neutral-800 rounded-2xl overflow-hidden">
+              <div className="px-5 py-3 border-b border-neutral-100 dark:border-neutral-800/80 flex items-center justify-between gap-2">
+                <h2 className="font-serif font-bold text-sm sm:text-base text-neutral-900 dark:text-neutral-100 flex items-center gap-2">
+                  <BarChart3 className="w-4 h-4 text-neutral-500 dark:text-neutral-400 shrink-0" />
+                  <span>關鍵數字檔案</span>
+                </h2>
+                <button
+                  onClick={() => onNavigateArchive('numbers')}
+                  className="text-xs text-[#0645ad] dark:text-[#6b9eff] hover:underline cursor-pointer whitespace-nowrap"
+                >
+                  數據檔案 »
+                </button>
+              </div>
+
+              <div className="p-5 space-y-2.5">
+                {statsData.length > 0 ? (
+                  <div className="divide-y divide-neutral-100 dark:divide-neutral-800">
+                    {statsData.slice(0, 4).map((stat, idx) => (
                       <button
-                        key={cat.id}
-                        onClick={() => onNavigateCategories(cat.name)}
-                        className="w-full text-left py-2.5 first:pt-1 last:pb-1 flex items-center justify-between gap-3 group cursor-pointer"
+                        key={idx}
+                        onClick={() => onSelectArticle(stat.articleId)}
+                        className="w-full text-left py-2 first:pt-0 last:pb-0 flex items-baseline gap-3 group cursor-pointer"
                       >
-                        <div className="min-w-0">
-                          <div className="font-serif font-semibold text-xs sm:text-sm text-neutral-900 dark:text-neutral-100 group-hover:text-blue-700 dark:group-hover:text-blue-400 truncate">
-                            {cat.name}
+                        <span className="font-mono font-bold text-sm text-[#0645ad] dark:text-[#6b9eff] tabular-nums shrink-0">
+                          {stat.value}
+                        </span>
+                        <span className="text-xs text-neutral-700 dark:text-neutral-300 group-hover:underline leading-snug">
+                          {stat.label}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="text-xs text-neutral-500 dark:text-neutral-400">
+                    目前尚無關鍵數字檔案。
+                  </p>
+                )}
+              </div>
+            </section>
+
+            {/* Box 6: Category Directory */}
+            <section className="bg-white dark:bg-[#14181d] border border-neutral-200 dark:border-neutral-800 rounded-2xl overflow-hidden">
+              <div className="px-5 py-3 border-b border-neutral-100 dark:border-neutral-800/80 flex items-center justify-between gap-2">
+                <h2 className="font-serif font-bold text-sm sm:text-base text-neutral-900 dark:text-neutral-100 flex items-center gap-2">
+                  <FolderTree className="w-4 h-4 text-neutral-500 dark:text-neutral-400 shrink-0" />
+                  <span>百科分類索引</span>
+                </h2>
+                <button
+                  onClick={() => onNavigateCategories()}
+                  className="text-xs text-[#0645ad] dark:text-[#6b9eff] hover:underline cursor-pointer whitespace-nowrap"
+                >
+                  總分類樹 »
+                </button>
+              </div>
+
+              <div className="p-5">
+                {topCategories.length === 0 ? (
+                  <p className="text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed">
+                    目前尚無現存分類；分類索引僅顯示已有條目收錄之分類。
+                  </p>
+                ) : (
+                  <div className="divide-y divide-neutral-100 dark:divide-neutral-800 text-xs">
+                    {topCategories.map((cat) => {
+                      const count = getArticlesInCategory(cat.name, articles, true).length;
+                      return (
+                        <div
+                          key={cat.id}
+                          className="py-2.5 first:pt-0 last:pb-0 space-y-1"
+                        >
+                          <div className="flex items-baseline justify-between gap-2">
+                            <button
+                              onClick={() => onNavigateCategories(cat.name)}
+                              className="font-serif font-bold text-xs sm:text-sm text-[#0645ad] dark:text-[#6b9eff] hover:underline cursor-pointer text-left"
+                            >
+                              {cat.name}
+                            </button>
+                            <span className="font-mono text-[11px] tabular-nums text-neutral-500 dark:text-neutral-400 shrink-0">
+                              {count} 篇
+                            </span>
                           </div>
                           {cat.subcategories.length > 0 && (
-                            <div className="text-[11px] text-neutral-500 dark:text-neutral-400 truncate">
-                              {cat.subcategories.slice(0, 3).join(' · ')}
+                            <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] text-neutral-500 dark:text-neutral-400">
+                              {cat.subcategories.map((sub, sIdx) => (
+                                <React.Fragment key={sub}>
+                                  {sIdx > 0 && <span aria-hidden="true">·</span>}
+                                  <button
+                                    onClick={() => onNavigateCategories(sub)}
+                                    className="text-[#0645ad] dark:text-[#6b9eff] hover:underline cursor-pointer"
+                                  >
+                                    {sub}
+                                  </button>
+                                </React.Fragment>
+                              ))}
                             </div>
                           )}
                         </div>
-                        <span className="text-xs font-mono tabular-nums text-neutral-400 shrink-0">
-                          {count} 篇
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-            </section>
-
-            {topicColumns.length > 0 && (
-              <section className="bg-white dark:bg-[#14181d] border border-neutral-200 dark:border-neutral-800 rounded-2xl p-5 sm:p-6 space-y-4">
-                <div className="flex items-center justify-between pb-3 border-b border-neutral-200 dark:border-neutral-800">
-                  <div className="flex items-center gap-2">
-                    <BookMarked className="w-4 h-4 text-neutral-400 shrink-0" />
-                    <h2 className="font-serif font-bold text-base sm:text-lg text-neutral-900 dark:text-neutral-100">
-                      議題專欄特刊
-                    </h2>
+                      );
+                    })}
                   </div>
-                  <button
-                    onClick={() => onNavigateColumns()}
-                    className="text-xs text-blue-700 dark:text-blue-400 hover:underline cursor-pointer whitespace-nowrap shrink-0"
-                  >
-                    專欄全覽 →
-                  </button>
-                </div>
-
-                <div className="divide-y divide-neutral-100 dark:divide-neutral-800">
-                  {topicColumns.slice(0, 4).map((col) => (
-                    <button
-                      key={col.id}
-                      onClick={() => onNavigateColumns(col.id)}
-                      className="w-full text-left py-3 first:pt-1 last:pb-1 flex items-center justify-between gap-3 group cursor-pointer"
-                    >
-                      <div className="flex items-center gap-2.5 min-w-0">
-                        <span className="text-base shrink-0">{col.icon}</span>
-                        <div className="min-w-0">
-                          <div className="font-medium text-xs sm:text-sm text-neutral-900 dark:text-neutral-100 group-hover:text-blue-700 dark:group-hover:text-blue-400 truncate">
-                            {col.title}
-                          </div>
-                          <div className="text-[11px] text-neutral-500 dark:text-neutral-400 truncate tabular-nums">
-                            {col.articleIds.length} 篇條目 · {col.subtitle}
-                          </div>
-                        </div>
-                      </div>
-                      <ArrowRight className="w-3.5 h-3.5 text-neutral-300 group-hover:text-blue-700 dark:group-hover:text-blue-400 group-hover:translate-x-0.5 transition-all shrink-0" />
-                    </button>
-                  ))}
-                </div>
-              </section>
-            )}
+                )}
+              </div>
+            </section>
           </div>
         </div>
       </div>

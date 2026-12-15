@@ -1,19 +1,95 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Component, ReactNode } from 'react';
+import { onAuthStateChanged, User } from 'firebase/auth';
 import { Header } from './components/Header';
 import { Sidebar } from './components/Sidebar';
 import { PortalHome } from './components/PortalHome';
 import { ArticleView } from './components/ArticleView';
 import { CategoriesView } from './components/CategoriesView';
-import { ColumnsView } from './components/ColumnsView';
 import { FactsAndTimelineView, ArchiveTab } from './components/FactsAndTimelineView';
 import { SearchResultsView } from './components/SearchResultsView';
 import { AboutView } from './components/AboutView';
+import { DocsGuideView } from './components/DocsGuideView';
 import { Footer } from './components/Footer';
 import { articles } from './data/articles';
 import { ROOT_CATEGORY_NAME } from './data/categories';
 import { updateDocumentSeo } from './utils/seo';
+import { UserSettings, FontSizeSetting } from './types';
+import {
+  auth,
+  signInWithGoogle,
+  signOutAccount,
+  syncUserProfile,
+  fetchUserDisplaySettings,
+  saveUserDisplaySettings,
+} from './firebase';
 
-export const ARTICLE_ALIASES: Record<string, string> = {};
+class AppErrorBoundary extends Component<
+  { children: ReactNode },
+  { hasError: boolean; message: string }
+> {
+  constructor(props: { children: ReactNode }) {
+    super(props);
+    this.state = { hasError: false, message: '' };
+  }
+
+  static getDerivedStateFromError(error: Error) {
+    return { hasError: true, message: error.message };
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="min-h-screen flex items-center justify-center p-6 bg-[#fcfcfd] dark:bg-[#101418] text-neutral-900 dark:text-neutral-100">
+          <div className="max-w-md w-full p-6 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#14181d] space-y-3 text-center">
+            <h1 className="font-serif font-bold text-lg">頁面載入發生錯誤</h1>
+            <p className="text-xs text-neutral-500 dark:text-neutral-400 break-words">
+              {this.state.message || '請重新整理頁面再試一次。'}
+            </p>
+            <button
+              type="button"
+              onClick={() => window.location.reload()}
+              className="px-4 py-2 rounded-lg bg-neutral-900 dark:bg-neutral-100 text-white dark:text-neutral-900 text-xs font-medium cursor-pointer"
+            >
+              重新整理
+            </button>
+          </div>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
+const DEFAULT_SETTINGS: UserSettings = {
+  themeMode: 'system',
+  monochrome: false,
+  fontFamily: 'default',
+  fontSize: 'base',
+  lineHeight: 'normal',
+};
+
+const FONT_SIZE_MAP: Record<FontSizeSetting, string> = {
+  sm: '14px',
+  base: '16px',
+  lg: '18px',
+  xl: '20px',
+};
+
+export const ARTICLE_ALIASES: Record<string, string> = {
+  'shenpaoyang': 'shen-pao-yang',
+  'pumashen': 'shen-pao-yang',
+  '沈伯洋': 'shen-pao-yang',
+  '黑熊學院': 'kuma-academy',
+  '台灣民主實驗室': 'doublethink-lab',
+  '唐鳳': 'audrey-tang',
+  '全社會防衛韌性': 'whole-of-society-defense',
+  '二二八事件': 'february-28-incident',
+  '228': 'february-28-incident',
+  '假平衡與真中立': 'true-neutrality',
+  'false-balance': 'true-neutrality',
+  '野百合學運': 'wild-lily-movement',
+  '三月學運': 'wild-lily-movement',
+};
 
 function resolveArticleId(id: string): string {
   const key = id.trim();
@@ -25,29 +101,129 @@ export default function App() {
   const [currentRoute, setCurrentRoute] = useState<string>('home');
   const [archiveInitialTab, setArchiveInitialTab] = useState<ArchiveTab>('all');
   const [selectedArticleId, setSelectedArticleId] = useState<string>('');
-  const [selectedColumnId, setSelectedColumnId] = useState<string>('');
   const [selectedCategory, setSelectedCategory] = useState<string>(ROOT_CATEGORY_NAME);
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(false);
-  const [darkMode, setDarkMode] = useState<boolean>(() => {
+  const [user, setUser] = useState<User | null>(null);
+  const [authReady, setAuthReady] = useState<boolean>(false);
+  const [authLoading, setAuthLoading] = useState<boolean>(false);
+  const [authError, setAuthError] = useState<string | null>(null);
+  const [settings, setSettings] = useState<UserSettings>(() => {
     if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('akashic-theme');
-      if (saved) return saved === 'dark';
-      return window.matchMedia('(prefers-color-scheme: dark)').matches;
+      try {
+        const raw = localStorage.getItem('akashic-settings');
+        if (raw) {
+          return { ...DEFAULT_SETTINGS, ...JSON.parse(raw) };
+        }
+        const legacyTheme = localStorage.getItem('akashic-theme');
+        if (legacyTheme === 'dark' || legacyTheme === 'light') {
+          return { ...DEFAULT_SETTINGS, themeMode: legacyTheme };
+        }
+      } catch {
+        // ignore storage parse error
+      }
     }
-    return false;
+    return DEFAULT_SETTINGS;
   });
 
-  // Dark mode effect on <html> element
+  // Subscribe to Firebase Auth state and sync user profile + display preferences
   useEffect(() => {
-    if (darkMode) {
-      document.documentElement.classList.add('dark');
-      localStorage.setItem('akashic-theme', 'dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-      localStorage.setItem('akashic-theme', 'light');
+    const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
+      setUser(firebaseUser);
+      setAuthReady(true);
+      if (firebaseUser && firebaseUser.emailVerified) {
+        try {
+          await syncUserProfile(firebaseUser);
+          const remote = await fetchUserDisplaySettings(firebaseUser.uid);
+          if (remote) {
+            setSettings((prev) => ({ ...prev, ...remote }));
+          }
+        } catch (err) {
+          console.error('Failed to sync user settings:', err);
+        }
+      }
+    });
+    return () => unsubscribe();
+  }, []);
+
+  // Apply theme, monochrome, font family, font size, and line height to <html>
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    localStorage.setItem('akashic-settings', JSON.stringify(settings));
+
+    const root = document.documentElement;
+    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+    const applyTheme = () => {
+      const shouldBeDark =
+        settings.themeMode === 'dark' ||
+        (settings.themeMode === 'system' && mediaQuery.matches);
+      if (shouldBeDark) {
+        root.classList.add('dark');
+      } else {
+        root.classList.remove('dark');
+      }
+    };
+
+    applyTheme();
+    root.dataset.font = settings.fontFamily;
+    root.dataset.monochrome = String(settings.monochrome);
+    root.dataset.lineHeight = settings.lineHeight;
+    root.style.fontSize = FONT_SIZE_MAP[settings.fontSize] || '16px';
+
+    if (settings.themeMode === 'system') {
+      mediaQuery.addEventListener('change', applyTheme);
+      return () => mediaQuery.removeEventListener('change', applyTheme);
     }
-  }, [darkMode]);
+  }, [settings]);
+
+  const handleUpdateSettings = (partial: Partial<UserSettings>) => {
+    setSettings((prev) => {
+      const next = { ...prev, ...partial };
+      if (authReady && user?.uid && user.emailVerified) {
+        void saveUserDisplaySettings(user.uid, next).catch((err) => {
+          console.error('Failed to save display preferences:', err);
+        });
+      }
+      return next;
+    });
+  };
+
+  const handleResetSettings = () => {
+    setSettings(DEFAULT_SETTINGS);
+    if (authReady && user?.uid && user.emailVerified) {
+      void saveUserDisplaySettings(user.uid, DEFAULT_SETTINGS).catch((err) => {
+        console.error('Failed to reset display preferences:', err);
+      });
+    }
+  };
+
+  const handleSignIn = async () => {
+    setAuthError(null);
+    setAuthLoading(true);
+    try {
+      await signInWithGoogle();
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      if (!msg.includes('popup-closed-by-user')) {
+        setAuthError('登入失敗，請稍後再試或檢查彈出視窗權限。');
+      }
+    } finally {
+      setAuthLoading(false);
+    }
+  };
+
+  const handleSignOut = async () => {
+    setAuthError(null);
+    setAuthLoading(true);
+    try {
+      await signOutAccount();
+    } catch {
+      setAuthError('登出失敗，請稍後再試。');
+    } finally {
+      setAuthLoading(false);
+    }
+  };
 
   // Hash-based client router
   useEffect(() => {
@@ -95,27 +271,8 @@ export default function App() {
         setSelectedCategory(cat);
         setCurrentRoute('categories');
         updateDocumentSeo({
-          title: cat && cat !== ROOT_CATEGORY_NAME ? `Category:${cat} – 百科分類` : '維基式分類索引',
+          title: cat && cat !== ROOT_CATEGORY_NAME ? `分類：${cat} – 百科分類` : '維基式分類索引',
           description: '參考維基百科階層式分類體系建置之阿卡西百科分類樹與條目索引。',
-          type: 'website',
-        });
-        return;
-      }
-
-      // Columns route
-      if (hash === 'columns' || hash.startsWith('columns?') || hash.startsWith('columns/')) {
-        let colId = '';
-        if (hash.includes('?')) {
-          const params = new URLSearchParams(hash.substring(hash.indexOf('?') + 1));
-          colId = params.get('id') || params.get('column') || '';
-        } else if (hash.includes('/')) {
-          colId = hash.split('/')[1] || '';
-        }
-        setSelectedColumnId(colId);
-        setCurrentRoute('columns');
-        updateDocumentSeo({
-          title: '議題專欄特刊',
-          description: '以主題專欄模式彙整核心議題脈絡與關聯條目閱讀動線。',
           type: 'website',
         });
         return;
@@ -135,6 +292,33 @@ export default function App() {
           title: '編輯立場與關於',
           description:
             '認識阿卡西百科的核心立場：拒絕各打五十大板的假中立，堅持基於事實、客觀規範與不可跨越底線的真中立原則。',
+          type: 'website',
+        });
+        return;
+      }
+
+      // How to Add Article Guide
+      if (hash === 'guide' || hash === 'how-to-add' || hash.startsWith('guide?')) {
+        setCurrentRoute('guide');
+        updateDocumentSeo({
+          title: '如何增加條目',
+          description: '阿卡西百科條目撰寫、資訊框設定、階層分類標註與註冊教學指南。',
+          type: 'website',
+        });
+        return;
+      }
+
+      // Format Manual / Style Guide
+      if (
+        hash === 'style-guide' ||
+        hash === 'manual-of-style' ||
+        hash === 'style' ||
+        hash.startsWith('style-guide?')
+      ) {
+        setCurrentRoute('style-guide');
+        updateDocumentSeo({
+          title: '格式手冊',
+          description: '阿卡西百科格式手冊：真中立編寫原則、頁面結構、資訊框與 Markdown 語法規範。',
           type: 'website',
         });
         return;
@@ -260,9 +444,6 @@ export default function App() {
         cat && cat !== ROOT_CATEGORY_NAME
           ? `#categories?cat=${encodeURIComponent(cat)}`
           : '#categories';
-    } else if (route === 'columns') {
-      setCurrentRoute('columns');
-      window.location.hash = param ? `#columns?id=${param}` : '#columns';
     } else if (route === 'archive' || route === 'history' || route === 'dyk' || route === 'numbers') {
       const tab: ArchiveTab =
         route === 'dyk' ? 'dyk' : route === 'numbers' ? 'numbers' : (param as ArchiveTab) || 'all';
@@ -275,6 +456,12 @@ export default function App() {
     } else if (route === 'about') {
       setCurrentRoute('about');
       window.location.hash = '#about';
+    } else if (route === 'guide' || route === 'how-to-add') {
+      setCurrentRoute('guide');
+      window.location.hash = '#guide';
+    } else if (route === 'style-guide' || route === 'manual-of-style') {
+      setCurrentRoute('style-guide');
+      window.location.hash = '#style-guide';
     } else {
       setCurrentRoute('home');
       window.location.hash = '#/';
@@ -300,95 +487,104 @@ export default function App() {
   const selectedArticle = articles.find((a) => a.id === selectedArticleId) || articles[0];
 
   return (
-    <div className="min-h-screen bg-[#fcfcfd] dark:bg-[#101418] text-[#202122] dark:text-[#eaecf0] flex flex-col font-sans transition-colors">
-      {/* Header */}
-      <Header
-        currentRoute={currentRoute}
-        onNavigate={handleNavigate}
-        darkMode={darkMode}
-        onToggleDarkMode={() => setDarkMode((prev) => !prev)}
-        onSelectArticle={handleSelectArticle}
-        onOpenSidebar={() => setIsSidebarOpen(true)}
-        onRandomArticle={handleRandomArticle}
-        onSearch={handleSearch}
-      />
+    <AppErrorBoundary>
+      <div className="min-h-screen bg-[#fcfcfd] dark:bg-[#101418] text-[#202122] dark:text-[#eaecf0] flex flex-col font-sans transition-colors">
+        {/* Header */}
+        <Header
+          currentRoute={currentRoute}
+          onNavigate={handleNavigate}
+          onSelectArticle={handleSelectArticle}
+          onOpenSidebar={() => setIsSidebarOpen(true)}
+          onRandomArticle={handleRandomArticle}
+          onSearch={handleSearch}
+        />
 
-      {/* Sidebar Navigation Drawer */}
-      <Sidebar
-        isOpen={isSidebarOpen}
-        onClose={() => setIsSidebarOpen(false)}
-        currentRoute={currentRoute}
-        onNavigate={handleNavigate}
-        onSelectArticle={handleSelectArticle}
-        onRandomArticle={handleRandomArticle}
-      />
+        {/* Left Sidebar Navigation, Settings & Login Drawer */}
+        <Sidebar
+          isOpen={isSidebarOpen}
+          onClose={() => setIsSidebarOpen(false)}
+          currentRoute={currentRoute}
+          onNavigate={handleNavigate}
+          onSelectArticle={handleSelectArticle}
+          onRandomArticle={handleRandomArticle}
+          settings={settings}
+          onUpdateSettings={handleUpdateSettings}
+          onResetSettings={handleResetSettings}
+          user={user}
+          authReady={authReady}
+          authLoading={authLoading}
+          authError={authError}
+          onSignIn={handleSignIn}
+          onSignOut={handleSignOut}
+        />
 
-      {/* Main Content Router */}
-      <main className="flex-1 w-full">
-        {currentRoute === 'home' && (
-          <PortalHome
-            onSelectArticle={handleSelectArticle}
-            onNavigateCategories={(cat) => handleNavigate('categories', cat)}
-            onNavigateArchive={(tab) => handleNavigate('archive', tab)}
-            onNavigateColumns={(colId) => handleNavigate('columns', colId)}
-            onNavigateAbout={() => handleNavigate('about')}
-            onRandomArticle={handleRandomArticle}
-            onSearch={handleSearch}
-          />
-        )}
+        {/* Main Content Router */}
+        <main className="flex-1 w-full">
+          {currentRoute === 'home' && (
+            <PortalHome
+              onSelectArticle={handleSelectArticle}
+              onNavigateCategories={(cat) => handleNavigate('categories', cat)}
+              onNavigateArchive={(tab) => handleNavigate('archive', tab)}
+              onNavigateAbout={() => handleNavigate('about')}
+              onNavigateGuide={() => handleNavigate('guide')}
+              onNavigateStyleGuide={() => handleNavigate('style-guide')}
+              onRandomArticle={handleRandomArticle}
+              onSearch={handleSearch}
+            />
+          )}
 
-        {currentRoute === 'categories' && (
-          <CategoriesView
-            initialCategory={selectedCategory}
-            onSelectArticle={handleSelectArticle}
-            onSelectCategory={(cat) => handleNavigate('categories', cat)}
-            onNavigateHome={() => handleNavigate('home')}
-          />
-        )}
+          {currentRoute === 'categories' && (
+            <CategoriesView
+              initialCategory={selectedCategory}
+              onSelectArticle={handleSelectArticle}
+              onSelectCategory={(cat) => handleNavigate('categories', cat)}
+              onNavigateHome={() => handleNavigate('home')}
+            />
+          )}
 
-        {currentRoute === 'article' && (
-          <ArticleView
-            article={selectedArticle}
-            onSelectArticle={handleSelectArticle}
-            onNavigate={handleNavigate}
-          />
-        )}
+          {currentRoute === 'article' && (
+            <ArticleView
+              article={selectedArticle}
+              onSelectArticle={handleSelectArticle}
+              onNavigate={handleNavigate}
+            />
+          )}
 
-        {currentRoute === 'columns' && (
-          <ColumnsView
-            onSelectArticle={handleSelectArticle}
-            onNavigateHome={() => handleNavigate('home')}
-            initialColumnId={selectedColumnId}
-          />
-        )}
+          {currentRoute === 'archive' && (
+            <FactsAndTimelineView
+              initialTab={archiveInitialTab}
+              onSelectArticle={handleSelectArticle}
+              onNavigateHome={() => handleNavigate('home')}
+            />
+          )}
 
-        {currentRoute === 'archive' && (
-          <FactsAndTimelineView
-            initialTab={archiveInitialTab}
-            onSelectArticle={handleSelectArticle}
-            onNavigateHome={() => handleNavigate('home')}
-          />
-        )}
+          {currentRoute === 'search' && (
+            <SearchResultsView
+              initialQuery={searchQuery}
+              onSelectArticle={handleSelectArticle}
+              onNavigateHome={() => handleNavigate('home')}
+            />
+          )}
 
-        {currentRoute === 'search' && (
-          <SearchResultsView
-            initialQuery={searchQuery}
-            onSelectArticle={handleSelectArticle}
-            onNavigateHome={() => handleNavigate('home')}
-          />
-        )}
+          {currentRoute === 'about' && (
+            <AboutView
+              onNavigateHome={() => handleNavigate('home')}
+              onRandomArticle={handleRandomArticle}
+            />
+          )}
 
-        {currentRoute === 'about' && (
-          <AboutView
-            onNavigateHome={() => handleNavigate('home')}
-            onNavigateColumns={(colId) => handleNavigate('columns', colId)}
-            onRandomArticle={handleRandomArticle}
-          />
-        )}
-      </main>
+          {currentRoute === 'guide' && (
+            <DocsGuideView mode="how-to-add" onNavigate={handleNavigate} />
+          )}
 
-      {/* Footer */}
-      <Footer onNavigate={handleNavigate} />
-    </div>
+          {currentRoute === 'style-guide' && (
+            <DocsGuideView mode="style-guide" onNavigate={handleNavigate} />
+          )}
+        </main>
+
+        {/* Footer */}
+        <Footer onNavigate={handleNavigate} />
+      </div>
+    </AppErrorBoundary>
   );
 }

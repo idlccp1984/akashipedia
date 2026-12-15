@@ -1,7 +1,6 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { Article } from '../types';
 import { articles } from '../data/articles';
-import { topicColumns } from '../data/columns';
 import {
   MarkdownRenderer,
   extractTocHeadings,
@@ -31,8 +30,12 @@ export function ArticleView({
   const [tocOpen, setTocOpen] = useState(true);
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
+  const [bannerError, setBannerError] = useState(false);
+  const [infoboxImgError, setInfoboxImgError] = useState(false);
 
   useEffect(() => {
+    setBannerError(false);
+    setInfoboxImgError(false);
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       window.speechSynthesis.cancel();
       setIsSpeaking(false);
@@ -82,16 +85,6 @@ export function ArticleView({
     return [...direct, ...fromSameCategory, ...fromOther].slice(0, 4);
   }, [article]);
 
-  const matchingColumn = useMemo(
-    () =>
-      article
-        ? topicColumns.find(
-            (col) => col.id === article.columnId || col.articleIds.includes(article.id)
-          )
-        : undefined,
-    [article]
-  );
-
   if (!article) {
     return (
       <div className="max-w-3xl mx-auto px-4 sm:px-6 py-16 text-center space-y-4">
@@ -102,7 +95,7 @@ export function ArticleView({
         <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400">
           阿卡西百科目前尚未建立任何條目，您可先返回首頁或檢視編輯立場宣言。
         </p>
-        <div className="pt-2 flex justify-center gap-3">
+        <div className="pt-2 flex flex-wrap justify-center gap-3">
           <button
             onClick={() => onNavigate('home')}
             className="px-4 py-2 rounded-lg bg-neutral-900 dark:bg-neutral-100 text-white dark:text-neutral-900 text-xs font-medium cursor-pointer"
@@ -110,10 +103,16 @@ export function ArticleView({
             返回首頁
           </button>
           <button
-            onClick={() => onNavigate('about')}
+            onClick={() => onNavigate('guide')}
             className="px-4 py-2 rounded-lg border border-neutral-200 dark:border-neutral-700 text-neutral-700 dark:text-neutral-300 text-xs font-medium cursor-pointer"
           >
-            閱讀編輯立場
+            如何增加條目
+          </button>
+          <button
+            onClick={() => onNavigate('style-guide')}
+            className="px-4 py-2 rounded-lg border border-neutral-200 dark:border-neutral-700 text-neutral-700 dark:text-neutral-300 text-xs font-medium cursor-pointer"
+          >
+            閱讀格式手冊
           </button>
         </div>
       </div>
@@ -124,6 +123,9 @@ export function ArticleView({
     return text
       .replace(/\[\^?\d+\]/g, '')
       .replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g, '$2')
+      .replace(/::video\[([^\]]*)\]\([^)]+\)/g, '')
+      .replace(/@\[([^\]]*)\]\([^)]+\)/g, '')
+      .replace(/!\[([^\]]*)\]\([^)]+\)/g, '')
       .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
       .replace(/[*#`_~]/g, '')
       .replace(/>/g, '')
@@ -169,65 +171,106 @@ export function ArticleView({
     setIsPaused(false);
   };
 
+  const hasActiveBanner = Boolean(article.banner?.url) && !bannerError;
+
+  const speechButton = (overlay: boolean) => (
+    <button
+      onClick={toggleSpeech}
+      className={`w-9 h-9 rounded-full inline-flex items-center justify-center transition-colors cursor-pointer shrink-0 ${
+        isSpeaking
+          ? 'bg-emerald-700 text-white'
+          : overlay
+          ? 'bg-black/45 hover:bg-black/65 text-white backdrop-blur-xs border border-white/20'
+          : 'bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-800 dark:hover:bg-neutral-700 text-neutral-600 dark:text-neutral-300 border border-neutral-200/80 dark:border-neutral-700/80'
+      }`}
+      title={isSpeaking ? (isPaused ? '繼續朗讀條目' : '暫停朗讀條目') : '語音朗讀條目'}
+      aria-label={isSpeaking ? (isPaused ? '繼續朗讀條目' : '暫停朗讀條目') : '語音朗讀條目'}
+    >
+      {isSpeaking ? (
+        isPaused ? (
+          <Play className="w-3.5 h-3.5" />
+        ) : (
+          <Pause className="w-3.5 h-3.5" />
+        )
+      ) : (
+        <Volume2 className="w-4 h-4" />
+      )}
+    </button>
+  );
+
   return (
-    <article className="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+    <article className="w-full">
       {/* 1. Breadcrumbs */}
-      <nav aria-label="麵包屑導覽" className="flex items-center gap-1.5 text-xs text-neutral-500 dark:text-neutral-400 mb-5">
-        <button
-          onClick={() => onNavigate('home')}
-          className="hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors cursor-pointer inline-flex items-center gap-1 whitespace-nowrap shrink-0"
-        >
-          <ArrowLeft className="w-3.5 h-3.5" />
-          <span>首頁</span>
-        </button>
-        <ChevronRight className="w-3.5 h-3.5 text-neutral-400 shrink-0" />
-        <button
-          onClick={() => onNavigate('categories', article.category)}
-          className="hover:text-blue-700 dark:hover:text-blue-400 hover:underline transition-colors cursor-pointer whitespace-nowrap shrink-0"
-        >
-          {article.category}
-        </button>
-        <ChevronRight className="w-3.5 h-3.5 text-neutral-400 shrink-0" />
-        <span className="text-neutral-900 dark:text-neutral-100 font-medium truncate max-w-[220px] sm:max-w-sm">
-          {article.title}
-        </span>
-      </nav>
-
-      {/* 2. Article Title Header */}
-      <header className="border-b border-neutral-200 dark:border-neutral-800 pb-5 mb-6 space-y-2.5">
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400">
-            {article.isMainBiography && (
-              <span className="text-amber-700 dark:text-amber-400 font-medium">核心主條目</span>
-            )}
-          </div>
-
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-5 sm:pt-8 pb-3 sm:pb-4">
+        <nav aria-label="麵包屑導覽" className="flex items-center gap-1.5 text-xs text-neutral-500 dark:text-neutral-400">
           <button
-            onClick={toggleSpeech}
-            className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full inline-flex items-center justify-center transition-colors cursor-pointer shrink-0 ${
-              isSpeaking
-                ? 'bg-emerald-700 text-white'
-                : 'bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-800 dark:hover:bg-neutral-700 text-neutral-600 dark:text-neutral-300 border border-neutral-200/80 dark:border-neutral-700/80'
-            }`}
-            title={isSpeaking ? (isPaused ? '繼續朗讀條目' : '暫停朗讀條目') : '語音朗讀條目'}
-            aria-label={isSpeaking ? (isPaused ? '繼續朗讀條目' : '暫停朗讀條目') : '語音朗讀條目'}
+            onClick={() => onNavigate('home')}
+            className="hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors cursor-pointer inline-flex items-center gap-1 whitespace-nowrap shrink-0"
           >
-            {isSpeaking ? (
-              isPaused ? (
-                <Play className="w-3.5 h-3.5" />
-              ) : (
-                <Pause className="w-3.5 h-3.5" />
-              )
-            ) : (
-              <Volume2 className="w-4 h-4" />
-            )}
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>首頁</span>
           </button>
-        </div>
+          <ChevronRight className="w-3.5 h-3.5 text-neutral-400 shrink-0" />
+          <button
+            onClick={() => onNavigate('categories', article.category.split('/').pop() || article.category)}
+            className="hover:text-blue-700 dark:hover:text-blue-400 hover:underline transition-colors cursor-pointer whitespace-nowrap shrink-0"
+          >
+            {article.category.split('/').pop() || article.category}
+          </button>
+          <ChevronRight className="w-3.5 h-3.5 text-neutral-400 shrink-0" />
+          <span className="text-neutral-900 dark:text-neutral-100 font-medium truncate max-w-[220px] sm:max-w-sm">
+            {article.title}
+          </span>
+        </nav>
+      </div>
 
-        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-neutral-900 dark:text-neutral-50 tracking-tight leading-tight">
-          {article.title}
-        </h1>
-      </header>
+      {/* 2. Borderless Full-Width Top Banner (when available) OR Standard Title Header */}
+      {hasActiveBanner ? (
+        <header className="relative w-full h-[240px] sm:h-[290px] md:h-[340px] lg:h-[380px] xl:h-[410px] overflow-hidden bg-[#fcfcfd] dark:bg-[#101418] mb-1 sm:mb-2">
+          <img
+            src={article.banner!.url}
+            alt={article.banner!.alt || article.title}
+            referrerPolicy="no-referrer"
+            onError={() => setBannerError(true)}
+            className="w-full h-full object-cover object-center block"
+          />
+          {/* Legibility dark scrim behind title area */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent pointer-events-none"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-tr from-black/55 via-black/15 to-transparent pointer-events-none"
+          />
+          {/* Smooth gradient transition from banner into article background */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 bottom-0 h-20 sm:h-24 bg-gradient-to-t from-[#fcfcfd] via-[#fcfcfd]/80 to-transparent dark:from-[#101418] dark:via-[#101418]/80 pointer-events-none"
+          />
+          <div className="absolute inset-x-0 bottom-0 z-10">
+            <div className="max-w-4xl mx-auto px-4 sm:px-6 pb-16 sm:pb-20 pt-10 flex items-end justify-between gap-4">
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-white tracking-tight leading-tight drop-shadow-sm text-balance">
+                {article.title}
+              </h1>
+              {speechButton(true)}
+            </div>
+          </div>
+        </header>
+      ) : (
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-2">
+          <header className="border-b border-neutral-200 dark:border-neutral-800 pb-5 mb-6">
+            <div className="flex items-start justify-between gap-4">
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-neutral-900 dark:text-neutral-50 tracking-tight leading-tight text-balance">
+                {article.title}
+              </h1>
+              {speechButton(false)}
+            </div>
+          </header>
+        </div>
+      )}
+
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 pb-8 sm:pb-10">
 
       {/* 3. Lead Section */}
       <div className="font-serif text-base text-neutral-800 dark:text-neutral-200 leading-relaxed space-y-4">
@@ -237,7 +280,85 @@ export function ArticleView({
         />
       </div>
 
-      {/* 4. Table of Contents */}
+      {/* 4. Compact Two-Column Infobox (Wikipedia-style Factual Content Above Table of Contents) */}
+      {((article.infobox?.rows?.length ?? 0) > 0 || Boolean(article.infobox?.image)) && (() => {
+        const customTitle =
+          article.infobox?.title && article.infobox.title !== '基本資訊'
+            ? article.infobox.title
+            : undefined;
+        const subtitle = article.infobox?.subtitle;
+        return (
+          <aside
+            aria-label="條目資訊框"
+            className="my-6 pt-1 pb-2 font-sans"
+          >
+            {(customTitle || subtitle) ? (
+              <div className="flex items-baseline gap-2 pb-2 border-b border-neutral-200 dark:border-neutral-800 min-w-0">
+                {customTitle && (
+                  <h2 className="text-sm sm:text-base font-bold text-neutral-900 dark:text-neutral-100 truncate">
+                    {customTitle}
+                  </h2>
+                )}
+                {subtitle && (
+                  <span className="text-xs text-neutral-400 dark:text-neutral-500 truncate">
+                    {subtitle}
+                  </span>
+                )}
+              </div>
+            ) : (
+              <div className="border-t border-neutral-200 dark:border-neutral-800" />
+            )}
+
+          <div className="flex flex-col sm:flex-row sm:items-start gap-5 pt-1">
+            {(article.infobox?.rows?.length ?? 0) > 0 && (
+              <dl className="flex-1 min-w-0 grid grid-cols-1 md:grid-cols-2 gap-x-8">
+                {article.infobox?.rows.map((row, idx) => (
+                  <div
+                    key={`${row.label}-${idx}`}
+                    className="flex items-baseline gap-3 py-2 border-b border-dotted border-neutral-200 dark:border-neutral-800 text-[13px] leading-snug"
+                  >
+                    <dt className="w-24 sm:w-28 shrink-0 text-neutral-400 dark:text-neutral-500 font-normal truncate">
+                      {row.label}
+                    </dt>
+                    <dd className="flex-1 min-w-0 text-neutral-800 dark:text-neutral-200 break-words">
+                      {row.articleId ? (
+                        <button
+                          onClick={() => onSelectArticle(row.articleId!)}
+                          className="text-[#0645ad] dark:text-[#6b9eff] hover:underline cursor-pointer text-left"
+                        >
+                          {row.value}
+                        </button>
+                      ) : (
+                        row.value
+                      )}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+
+            {article.infobox?.image && !infoboxImgError && (
+              <figure className="sm:w-44 shrink-0 pt-2 text-center space-y-1.5">
+                <img
+                  src={article.infobox.image.url}
+                  alt={article.infobox.image.alt || article.infobox.title || article.title}
+                  referrerPolicy="no-referrer"
+                  onError={() => setInfoboxImgError(true)}
+                  className="mx-auto max-h-44 w-full object-cover rounded-lg border border-neutral-200/80 dark:border-neutral-800"
+                />
+                {article.infobox.image.caption && (
+                  <figcaption className="text-[11px] text-neutral-400 dark:text-neutral-500 leading-tight">
+                    {article.infobox.image.caption}
+                  </figcaption>
+                )}
+              </figure>
+            )}
+          </div>
+        </aside>
+        );
+      })()}
+
+      {/* 5. Table of Contents */}
       {headings.length > 0 && (
         <nav className="my-6 p-4 rounded-xl bg-neutral-50 dark:bg-[#14181d] border border-neutral-200 dark:border-neutral-800">
           <div className="flex items-center justify-between">
@@ -261,24 +382,36 @@ export function ArticleView({
                   style={{ paddingLeft: `${(h.level - 2) * 16}px` }}
                   className="leading-snug"
                 >
-                  <a
-                    href={`#${h.id}`}
-                    className="hover:text-blue-700 dark:hover:text-blue-400 hover:underline transition-colors inline-flex items-center gap-1.5"
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const target = document.getElementById(h.id);
+                      if (target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                      }
+                    }}
+                    className="hover:text-blue-700 dark:hover:text-blue-400 hover:underline transition-colors inline-flex items-center gap-1.5 text-left cursor-pointer"
                   >
                     <span className="font-mono text-neutral-400 text-[11px]">{i + 1}.</span>
                     <span>{h.text}</span>
-                  </a>
+                  </button>
                 </li>
               ))}
               {article.sources && article.sources.length > 0 && (
                 <li className="pt-1">
-                  <a
-                    href="#references"
-                    className="hover:text-blue-700 dark:hover:text-blue-400 hover:underline transition-colors inline-flex items-center gap-1.5"
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const target = document.getElementById('references');
+                      if (target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                      }
+                    }}
+                    className="hover:text-blue-700 dark:hover:text-blue-400 hover:underline transition-colors inline-flex items-center gap-1.5 text-left cursor-pointer"
                   >
                     <span className="font-mono text-neutral-400 text-[11px]">{headings.length + 1}.</span>
-                    <span>參考文獻與查證來源</span>
-                  </a>
+                    <span>參考資料</span>
+                  </button>
                 </li>
               )}
             </ol>
@@ -300,7 +433,7 @@ export function ArticleView({
       {article.sources && article.sources.length > 0 && (
         <section id="references" className="mt-12 pt-6 border-t border-neutral-200 dark:border-neutral-800">
           <h2 className="text-lg font-serif font-bold text-neutral-900 dark:text-neutral-100 mb-3 tabular-nums">
-            參考文獻與查證來源 ({article.sources.length})
+            參考資料 ({article.sources.length})
           </h2>
           <ol className="space-y-1.5 text-xs text-neutral-600 dark:text-neutral-400 font-sans list-decimal list-inside leading-relaxed">
             {article.sources.map((src, idx) => (
@@ -344,7 +477,44 @@ export function ArticleView({
         </section>
       )}
 
-      {/* 8. Related Articles */}
+      {/* 8. Category Box (Rounded Rectangle) */}
+      <div
+        aria-label="條目分類"
+        className="mt-8 px-4 py-3 border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#14181d] rounded-2xl text-[13px] font-sans flex flex-wrap items-center gap-y-1 text-[#202122] dark:text-neutral-300"
+      >
+        <button
+          onClick={() => onNavigate('categories')}
+          className="text-[#0645ad] dark:text-[#6b9eff] hover:underline cursor-pointer font-medium"
+          title="檢視全站分類索引"
+        >
+          分類
+        </button>
+        <span className="mr-1.5">：</span>
+        <ul className="inline-flex flex-wrap items-center m-0 p-0 list-none">
+          {[article.category, ...(article.categories || [])]
+            .map((raw) => raw.split('/').pop()?.trim() || raw.trim())
+            .filter((cat, idx, arr) => cat && arr.indexOf(cat) === idx)
+            .map((cat, idx) => (
+              <li
+                key={cat}
+                className={`inline-flex items-center ${
+                  idx > 0
+                    ? "before:content-['|'] before:mx-2 before:text-neutral-300 dark:before:text-neutral-600"
+                    : ''
+                }`}
+              >
+                <button
+                  onClick={() => onNavigate('categories', cat)}
+                  className="text-[#0645ad] dark:text-[#6b9eff] hover:underline cursor-pointer"
+                >
+                  {cat}
+                </button>
+              </li>
+            ))}
+        </ul>
+      </div>
+
+      {/* 9. Related Articles (Placed below Categories) */}
       {relatedArticles.length > 0 && (
         <section className="mt-8 pt-5 border-t border-neutral-200 dark:border-neutral-800">
           <h2 className="text-base font-serif font-bold text-neutral-900 dark:text-neutral-100 mb-3">
@@ -371,57 +541,7 @@ export function ArticleView({
           </div>
         </section>
       )}
-
-      {/* 9. Category Footer Box */}
-      <footer
-        aria-label="條目分類"
-        className="mt-10 px-3.5 py-2.5 border border-[#a2a9b1] dark:border-neutral-700 bg-[#f8f9fa] dark:bg-[#14181d] rounded-[2px] text-[13px] font-sans flex flex-wrap items-center gap-y-1 text-[#202122] dark:text-neutral-300"
-      >
-        <button
-          onClick={() => onNavigate('categories')}
-          className="text-[#3366cc] dark:text-[#6b9eff] hover:underline cursor-pointer"
-          title="檢視全站分類索引"
-        >
-          分類
-        </button>
-        <span className="mr-1.5">：</span>
-        <ul className="inline-flex flex-wrap items-center m-0 p-0 list-none">
-          {[article.category, ...(article.categories || [])]
-            .filter((cat, idx, arr) => cat && arr.indexOf(cat) === idx)
-            .map((cat, idx) => (
-              <li
-                key={cat}
-                className={`inline-flex items-center ${
-                  idx > 0
-                    ? "before:content-['|'] before:mx-2 before:text-[#a2a9b1] dark:before:text-neutral-600"
-                    : ''
-                }`}
-              >
-                <button
-                  onClick={() => onNavigate('categories', cat)}
-                  className="text-[#3366cc] dark:text-[#6b9eff] hover:underline cursor-pointer"
-                >
-                  {cat}
-                </button>
-              </li>
-            ))}
-          {matchingColumn && (
-            <li className="inline-flex items-center before:content-['|'] before:mx-2 before:text-[#a2a9b1] dark:before:text-neutral-600">
-              <button
-                onClick={() => onNavigate('columns', matchingColumn.id)}
-                className="text-[#3366cc] dark:text-[#6b9eff] hover:underline cursor-pointer"
-              >
-                {matchingColumn.title}
-              </button>
-            </li>
-          )}
-          {article.isMainBiography && (
-            <li className="inline-flex items-center before:content-['|'] before:mx-2 before:text-[#a2a9b1] dark:before:text-neutral-600">
-              <span className="text-neutral-600 dark:text-neutral-400">核心主條目</span>
-            </li>
-          )}
-        </ul>
-      </footer>
+      </div>
     </article>
   );
 }

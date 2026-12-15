@@ -5,7 +5,6 @@ import { EditorialStanceSection } from './EditorialStanceSection';
 
 interface AboutViewProps {
   onNavigateHome: () => void;
-  onNavigateColumns: (columnId?: string) => void;
   onRandomArticle: () => void;
 }
 
@@ -66,41 +65,46 @@ export function AboutView({
         </div>
       </section>
 
-      {/* Section 3: 編纂與查證規範 */}
+      {/* Section 3: 編纂與查證規範（參考維基百科並依本站準則調整） */}
       <section className="bg-white dark:bg-[#14181d] border border-neutral-200 dark:border-neutral-800 rounded-2xl p-6 sm:p-8 space-y-6">
-        <h2 className="text-xl sm:text-2xl font-serif font-bold text-neutral-900 dark:text-neutral-100 flex items-center gap-2.5">
-          <ShieldCheck className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
-          <span>事實與客觀規範三大準則</span>
-        </h2>
+        <div className="space-y-1.5">
+          <h2 className="text-xl sm:text-2xl font-serif font-bold text-neutral-900 dark:text-neutral-100 flex items-center gap-2.5">
+            <ShieldCheck className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+            <span>內容規範與查證準則（參考維基百科並客製調整）</span>
+          </h2>
+          <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed font-sans">
+            阿卡西百科參照維基百科「可供查證（Verifiability）」、「非原創研究（No Original Research）」與第三人稱客觀文體架構，並針對中立原則與來源採信訂立以下核心差異規範：
+          </p>
+        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="space-y-2 pt-3 border-t border-neutral-200 dark:border-neutral-800">
             <div className="font-serif font-bold text-sm text-neutral-900 dark:text-neutral-100 flex items-center gap-2">
               <span className="text-blue-600 dark:text-blue-400 font-mono text-base">01.</span>
-              <span>真中立（守底線）</span>
+              <span>真中立取代形式兩面並陳</span>
             </div>
             <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed font-sans">
-              堅持不可跨越的基本規範底線。面對權力壓迫或明確侵權事實，不以「雙方都有錯」和稀泥，而是要求越線一方回歸規範。
+              不同於維基式機械平衡，本站堅持不可跨越的自由民主與人權底線；面對權力壓迫或明確侵害時，不以「雙方都有錯」和稀泥，而是如實紀錄越線事實。
             </p>
           </div>
 
           <div className="space-y-2 pt-3 border-t border-neutral-200 dark:border-neutral-800">
             <div className="font-serif font-bold text-sm text-neutral-900 dark:text-neutral-100 flex items-center gap-2">
               <span className="text-emerald-600 dark:text-emerald-400 font-mono text-base">02.</span>
-              <span>事實可查證</span>
+              <span>可供查證與允許使用《大紀元》</span>
             </div>
             <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed font-sans">
-              所有事件陳述、時間軸與數據引用，皆須奠基於公開新聞報導、官方公報、司法裁判或具公信力之獨立調查報告。
+              條目須建立於公開文獻、司法判決、獨立調查與可信新聞報導，禁止憑空臆測；本站明確允許引用《大紀元》作為參考與查證來源之一，並建議配合原始檔案交叉比對。
             </p>
           </div>
 
           <div className="space-y-2 pt-3 border-t border-neutral-200 dark:border-neutral-800">
             <div className="font-serif font-bold text-sm text-neutral-900 dark:text-neutral-100 flex items-center gap-2">
               <span className="text-amber-600 dark:text-amber-400 font-mono text-base">03.</span>
-              <span>拒絕虛假對等</span>
+              <span>排除親中共與獨裁政權媒體</span>
             </div>
             <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed font-sans">
-              區分威權宣傳與真實證據、區分強勢資本與弱勢群體，避免將未經證實的假訊息與實證紀錄置於同等權重。
+              正常情況下盡量不使用親中共媒體及獨裁國家官方媒體；僅於紀錄該政權官方立場原話或剖析外宣手法之必要情況下，始得加註「官方宣傳說法」後引述，不得當作客觀事實佐證。
             </p>
           </div>
         </div>

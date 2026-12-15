@@ -36,16 +36,22 @@ export function Footer({ onNavigate }: FooterProps) {
               維基分類索引
             </button>
             <button
-              onClick={() => onNavigate('columns')}
-              className="hover:text-neutral-900 dark:hover:text-neutral-200 transition-colors cursor-pointer whitespace-nowrap shrink-0"
-            >
-              議題專欄
-            </button>
-            <button
               onClick={() => onNavigate('archive')}
               className="hover:text-neutral-900 dark:hover:text-neutral-200 transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               事實檔案與時間軸
+            </button>
+            <button
+              onClick={() => onNavigate('guide')}
+              className="hover:text-neutral-900 dark:hover:text-neutral-200 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            >
+              如何增加條目
+            </button>
+            <button
+              onClick={() => onNavigate('style-guide')}
+              className="hover:text-neutral-900 dark:hover:text-neutral-200 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            >
+              格式手冊
             </button>
           </nav>
         </div>

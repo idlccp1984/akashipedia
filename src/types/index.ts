@@ -18,6 +18,29 @@ export interface CategoryNode {
   subcategories: string[];
 }
 
+export interface InfoboxRow {
+  label: string;
+  value: string;
+  articleId?: string;
+}
+
+export interface ArticleInfobox {
+  title?: string;
+  subtitle?: string;
+  image?: {
+    url: string;
+    caption?: string;
+    alt?: string;
+  };
+  rows: InfoboxRow[];
+}
+
+export interface ArticleBanner {
+  url: string;
+  alt?: string;
+  caption?: string;
+}
+
 export interface Article {
   id: string;
   title: string;
@@ -30,8 +53,8 @@ export interface Article {
   externalLinks?: ExternalLink[];
   relatedIds: string[];
   icon: string;
-  columnId?: string;
-  isMainBiography?: boolean;
+  banner?: ArticleBanner;
+  infobox?: ArticleInfobox;
 }
 
 export interface HistoryEvent {
@@ -60,14 +83,16 @@ export interface DidYouKnowItem {
   category?: string;
 }
 
-export interface TopicColumn {
-  id: string;
-  title: string;
-  subtitle: string;
-  icon: string;
-  color: string;
-  badge: string;
-  lead: string;
-  coreQuestions: string[];
-  articleIds: string[];
+export type ThemeMode = 'light' | 'dark' | 'system';
+export type FontFamilySetting = 'default' | 'sans' | 'serif' | 'kai' | 'mono';
+export type FontSizeSetting = 'sm' | 'base' | 'lg' | 'xl';
+export type LineHeightSetting = 'compact' | 'normal' | 'relaxed';
+
+export interface UserSettings {
+  themeMode: ThemeMode;
+  monochrome: boolean;
+  fontFamily: FontFamilySetting;
+  fontSize: FontSizeSetting;
+  lineHeight: LineHeightSetting;
 }
+
