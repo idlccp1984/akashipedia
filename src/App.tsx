@@ -77,21 +77,7 @@ const FONT_SIZE_MAP: Record<FontSizeSetting, string> = {
   xl: '20px',
 };
 
-export const ARTICLE_ALIASES: Record<string, string> = {
-  'shenpaoyang': 'shen-pao-yang',
-  'pumashen': 'shen-pao-yang',
-  '沈伯洋': 'shen-pao-yang',
-  '黑熊學院': 'kuma-academy',
-  '台灣民主實驗室': 'doublethink-lab',
-  '唐鳳': 'audrey-tang',
-  '全社會防衛韌性': 'whole-of-society-defense',
-  '二二八事件': 'february-28-incident',
-  '228': 'february-28-incident',
-  '假平衡與真中立': 'true-neutrality',
-  'false-balance': 'true-neutrality',
-  '野百合學運': 'wild-lily-movement',
-  '三月學運': 'wild-lily-movement',
-};
+export const ARTICLE_ALIASES: Record<string, string> = {};
 
 function resolveArticleId(id: string): string {
   const key = id.trim();
@@ -592,3 +578,4 @@ export default function App() {
     </AppErrorBoundary>
   );
 }
+
