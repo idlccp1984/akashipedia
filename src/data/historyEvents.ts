@@ -13,6 +13,8 @@ export const allHistoryEvents: HistoryEvent[] = [
   { date: '2024-12-06', monthDay: '12-06', year: 2024, month: 12, day: 6, title: '統戰紀錄片上集發布', articleId: 'ba-jiong', articleTitle: '八炯', category: '政治' },
   { date: '2019-12-14', monthDay: '12-14', year: 2019, month: 12, day: 14, title: '波特王與蔡英文合拍影片', articleId: 'bo-te-wang', articleTitle: '波特王', category: '媒體' },
   { date: '2025-11-13', monthDay: '11-13', year: 2025, month: 11, day: 13, title: '泉州公安懸賞通告八炯閩南狼', articleId: 'min-nan-lang', articleTitle: '閩南狼', category: '政治' },
+  { date: '1986-09-28', monthDay: '09-28', year: 1986, month: 9, day: 28, title: '民主進步黨創黨', articleId: 'democratic-progressive-party', articleTitle: '民主進步黨', category: '政治' },
+  { date: '2024-05-20', monthDay: '05-20', year: 2024, month: 5, day: 20, title: '賴清德就任總統', articleId: 'lai-ching-te', articleTitle: '賴清德', category: '政治' },
 ];
 
 export function formatEventDate(dateStr: string): string {

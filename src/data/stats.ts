@@ -13,6 +13,8 @@ export const statsData: StatItem[] = [
   { value: '131K', label: 'TAIDE模型上下文長度', articleId: 'taide', category: '科技', detail: 'Llama3.1-TAIDE-LX-8B於2025年2月11日釋出。' },
   { value: '130萬', label: '八炯頻道訂閱數', articleId: 'ba-jiong', category: '媒體' },
   { value: '485', label: '波特王刪除合作影片數', articleId: 'bo-te-wang', category: '媒體', detail: '2024年9月2日刪除與中國公司的合作影片。' },
+  { value: '40.05%', label: '賴清德2024年總統選舉得票率', articleId: 'lai-ching-te', category: '選舉' },
+  { value: '54', label: '國立臺灣大學QS全球排名', articleId: 'national-taiwan-university', category: '教育', detail: '2027 QS世界大學排名，2026年6月公布。' },
 ];
 
 export const didYouKnowData: DidYouKnowItem[] = [
@@ -27,4 +29,7 @@ export const didYouKnowData: DidYouKnowItem[] = [
   { articleId: 'ba-jiong', fact: '八炯本名溫子渝，太魯閣族，2024年12月與閩南狼合作發布中國統戰紀錄片上下集。', category: '媒體' },
   { articleId: 'bo-te-wang', fact: '波特王2019年12月與蔡英文合拍影片後，遭中國公司解約，微博帳號密碼被改。', category: '媒體' },
   { articleId: 'min-nan-lang', fact: '閩南狼陳柏源13歲赴少林寺習武，後在中國發展饒舌事業，2024年揭露統戰招攬手法。', category: '媒體' },
+  { articleId: 'democratic-progressive-party', fact: '民主進步黨1986年在台北圓山大飯店創黨，首任主席為江鵬堅。', category: '政治' },
+  { articleId: 'kuomintang', fact: '中國國民黨前身為興中會和同盟會，1919年改名為中國國民黨。', category: '政治' },
+  { articleId: 'kuma-academy', fact: '黑熊學院開設民防課程，課程內容包含基礎救護和防災避難。', category: '社會' },
 ];

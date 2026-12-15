@@ -487,21 +487,35 @@ export function ArticleView({
                     isHighlighted ? 'bg-sky-50 dark:bg-sky-950/40 ring-1 ring-sky-300/60 dark:ring-sky-700/60' : ''
                   }`}
                 >
-                  <button
-                    type="button"
-                    data-cite-backlink="true"
-                    onClick={() => {
-                      const backTarget = document.querySelector(`[data-cite-ref="${refNum}"]`);
+                  {(() => {
+                    const occurrences = (article.markdown.match(new RegExp(`\\[\\^${refNum}\\]`, 'g')) || []).length;
+                    const jumpTo = (nth: number) => {
+                      const targets = document.querySelectorAll(`[data-cite-ref="${refNum}"]`);
+                      const backTarget = targets[Math.min(nth, targets.length - 1)];
                       if (backTarget) {
                         backTarget.scrollIntoView({ behavior: 'smooth', block: 'center' });
                       }
-                    }}
-                    className="text-neutral-600 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-neutral-100 hover:underline font-bold mx-1 cursor-pointer transition-colors"
-                    title={`回到第 ${refNum} 處腳註`}
-                    aria-label={`回到第 ${refNum} 處腳註`}
-                  >
-                    ^
-                  </button>
+                    };
+                    if (occurrences <= 1) {
+                      return (
+                        <button type="button" data-cite-backlink="true" onClick={() => jumpTo(0)}
+                          className="text-neutral-600 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-neutral-100 hover:underline font-bold mx-1 cursor-pointer transition-colors"
+                          title="回到正文引用處" aria-label="回到正文引用處">^</button>
+                      );
+                    }
+                    return (
+                      <span className="mx-1 font-bold">
+                        <button type="button" onClick={() => jumpTo(0)} className="hover:underline cursor-pointer" title="回到第一處引用" aria-label="回到第一處引用">^</button>
+                        {Array.from({ length: occurrences }, (_, i) => (
+                          <button key={i} type="button" onClick={() => jumpTo(i)}
+                            className="text-[#0645ad] dark:text-[#6b9eff] hover:underline cursor-pointer mx-0.5"
+                            title={`回到第 ${i + 1} 處引用`} aria-label={`回到第 ${i + 1} 處引用`}>
+                            {String.fromCharCode(97 + i)}
+                          </button>
+                        ))}
+                      </span>
+                    );
+                  })()}
                   {isInternalRoute ? (
                     <button
                       type="button"
