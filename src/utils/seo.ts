@@ -11,7 +11,7 @@ export function updateDocumentSeo({
   title,
   description,
   url,
-  image = '/og-preview.jpg',
+  image = 'https://idlccp1984.github.io/akashipedia/IMG_0203.jpeg',
   type = 'website',
   publishedTime,
 }: SeoOptions) {
@@ -83,3 +83,4 @@ export function updateDocumentSeo({
 
   jsonLdScript.textContent = JSON.stringify(structuredData);
 }
+
