@@ -10,6 +10,9 @@ export const allHistoryEvents: HistoryEvent[] = [
   { date: '2023-04-01', monthDay: '04-01', year: 2023, month: 4, day: 1, title: 'TAIDE計畫啟動', articleId: 'taide', articleTitle: 'TAIDE', category: '科技' },
   { date: '1987-07-15', monthDay: '07-15', year: 1987, month: 7, day: 15, title: '台灣解除戒嚴', articleId: 'taiwan', articleTitle: '台灣', category: '歷史' },
   { date: '1996-03-23', monthDay: '03-23', year: 1996, month: 3, day: 23, title: '首屆總統直選', articleId: 'taiwan', articleTitle: '台灣', category: '歷史' },
+  { date: '2024-12-06', monthDay: '12-06', year: 2024, month: 12, day: 6, title: '統戰紀錄片上集發布', articleId: 'ba-jiong', articleTitle: '八炯', category: '政治' },
+  { date: '2019-12-14', monthDay: '12-14', year: 2019, month: 12, day: 14, title: '波特王與蔡英文合拍影片', articleId: 'bo-te-wang', articleTitle: '波特王', category: '媒體' },
+  { date: '2025-11-13', monthDay: '11-13', year: 2025, month: 11, day: 13, title: '泉州公安懸賞通告八炯閩南狼', articleId: 'min-nan-lang', articleTitle: '閩南狼', category: '政治' },
 ];
 
 export function formatEventDate(dateStr: string): string {

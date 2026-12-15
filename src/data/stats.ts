@@ -11,6 +11,8 @@ export const statsData: StatItem[] = [
   { value: '1,120,555', label: '李四川2026年得票', articleId: 'lee-szu-chuan', category: '選舉', detail: '得票率51.21%，當選新北市市長。' },
   { value: '1,055,630', label: '蘇巧慧2026年得票', articleId: 'su-chiao-hui', category: '選舉', detail: '得票率48.25%，為民進黨新北市長選舉得票新高。' },
   { value: '131K', label: 'TAIDE模型上下文長度', articleId: 'taide', category: '科技', detail: 'Llama3.1-TAIDE-LX-8B於2025年2月11日釋出。' },
+  { value: '130萬', label: '八炯頻道訂閱數', articleId: 'ba-jiong', category: '媒體' },
+  { value: '485', label: '波特王刪除合作影片數', articleId: 'bo-te-wang', category: '媒體', detail: '2024年9月2日刪除與中國公司的合作影片。' },
 ];
 
 export const didYouKnowData: DidYouKnowItem[] = [
@@ -22,4 +24,7 @@ export const didYouKnowData: DidYouKnowItem[] = [
   { articleId: 'si-guang-yang', fact: '佀廣洋2026年7月13日宣布放棄中國國民黨桃園市議員提名，後以無黨籍參選。', category: '選舉' },
   { articleId: 'taiwan', fact: '台灣本島南北長394公里，東西最寬144公里，面積36,197平方公里。', category: '地理' },
   { articleId: 'lee-szu-chuan', fact: '李四川2026年以1,120,555票當選新北市市長，預定12月25日就任。', category: '選舉' },
+  { articleId: 'ba-jiong', fact: '八炯本名溫子渝，太魯閣族，2024年12月與閩南狼合作發布中國統戰紀錄片上下集。', category: '媒體' },
+  { articleId: 'bo-te-wang', fact: '波特王2019年12月與蔡英文合拍影片後，遭中國公司解約，微博帳號密碼被改。', category: '媒體' },
+  { articleId: 'min-nan-lang', fact: '閩南狼陳柏源13歲赴少林寺習武，後在中國發展饒舌事業，2024年揭露統戰招攬手法。', category: '媒體' },
 ];

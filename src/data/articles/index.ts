@@ -10,6 +10,9 @@ import { chiangWanAnArticle } from './chiang-wan-an';
 import { shenPaoYangArticle } from './shen-pao-yang';
 import { suChiaoHuiArticle } from './su-chiao-hui';
 import { leeSzuChuanArticle } from './lee-szu-chuan';
+import { baJiongArticle } from './ba-jiong';
+import { boTeWangArticle } from './bo-te-wang';
+import { minNanLangArticle } from './min-nan-lang';
 
 export const articles: Article[] = [
   taiwanArticle,
@@ -23,4 +26,7 @@ export const articles: Article[] = [
   suChiaoHuiArticle,
   leeSzuChuanArticle,
   wangFeiArticle,
+  baJiongArticle,
+  boTeWangArticle,
+  minNanLangArticle,
 ];
