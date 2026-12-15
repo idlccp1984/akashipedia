@@ -15,6 +15,8 @@ export const statsData: StatItem[] = [
   { value: '485', label: '波特王刪除合作影片數', articleId: 'bo-te-wang', category: '媒體', detail: '2024年9月2日刪除與中國公司的合作影片。' },
   { value: '40.05%', label: '賴清德2024年總統選舉得票率', articleId: 'lai-ching-te', category: '選舉' },
   { value: '54', label: '國立臺灣大學QS全球排名', articleId: 'national-taiwan-university', category: '教育', detail: '2027 QS世界大學排名，2026年6月公布。' },
+  { value: '5兆', label: '輝達市值（美元）', articleId: 'nvidia', category: '科技' },
+  { value: '113', label: '立法委員席次', articleId: 'legislative-yuan', category: '政治' },
 ];
 
 export const didYouKnowData: DidYouKnowItem[] = [
@@ -32,4 +34,6 @@ export const didYouKnowData: DidYouKnowItem[] = [
   { articleId: 'democratic-progressive-party', fact: '民主進步黨1986年在台北圓山大飯店創黨，首任主席為江鵬堅。', category: '政治' },
   { articleId: 'kuomintang', fact: '中國國民黨前身為興中會和同盟會，1919年改名為中國國民黨。', category: '政治' },
   { articleId: 'kuma-academy', fact: '黑熊學院開設民防課程，課程內容包含基礎救護和防災避難。', category: '社會' },
+  { articleId: 'han-kuo-yu', fact: '韓國瑜2020年遭罷免高雄市市長，2024年當選立法院院長。', category: '政治' },
+  { articleId: 'national-cultural-memory-bank', fact: '國家文化記憶庫2020年10月17日上線，收錄逾270萬筆文化資料。', category: '文化' },
 ];
