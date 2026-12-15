@@ -7,6 +7,10 @@ export const wangFeiArticle: Article = {
   date: '2026-12-16',
   icon: '🗳️',
   excerpt: '王妃天崩開局穿越整頓霸凌者佀廣洋是臺灣候任桃園市議員，原名王寶淇，2026年以無黨籍身分在桃園市第一選舉區拿下最高票當選。',
+  banner: {
+    url: 'https://raw.githubusercontent.com/idlccp1984/akashipedia/main/docs/IMG_0205.jpeg',
+    alt: '王妃天崩開局穿越整頓霸凌者佀廣洋形象照',
+  },
   infobox: {
     title: '王妃天崩開局穿越整頓霸凌者佀廣洋',
     subtitle: '候任桃園市議員',
