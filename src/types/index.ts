@@ -1,6 +1,12 @@
 export interface NewsSource {
   title: string;
   url: string;
+  author?: string; // 作者
+  date?: string; // 發布日期 YYYY-MM-DD
+  accessDate?: string; // 閱讀（查閱）日期 YYYY-MM-DD
+  publisher?: string; // 出版社、報社或網站名
+  archiveUrl?: string; // 存檔網址
+  archiveDate?: string; // 存檔日期 YYYY-MM-DD
 }
 
 export interface ExternalLink {
@@ -97,4 +103,5 @@ export interface UserSettings {
   hideFootnotes: boolean;
   plainLinks: boolean;
 }
+
 

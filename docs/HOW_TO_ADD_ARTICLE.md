@@ -78,8 +78,14 @@ export const myTopicArticle: Article = {
 
   sources: [
     {
-      title: '來源標題（機構名稱／媒體／公報與發布日期）',
+      title: '來源標題',
       url: 'https://example.org/verified-report',
+      author: '作者姓名', // 選填
+      date: '2026-12-16', // 發布日期 YYYY-MM-DD
+      accessDate: '2026-12-16', // 閱讀（查閱）日期 YYYY-MM-DD
+      publisher: '出版社、報社或網站名',
+      // archiveUrl: 'https://web.archive.org/...', // 選填：存檔網址
+      // archiveDate: '2026-12-16', // 選填：存檔日期
     },
   ],
 
@@ -131,6 +137,7 @@ export const articles: Article[] = [
 - [ ] 條目生成後已做 AI 腔檢查：正文沒有「某媒體報導……」包裝無爭議事實、沒有羅列報導證明關注度、沒有把編輯者分析歸因給來源、沒有「在社群媒體相當活躍」等空句。
 - [ ] 已逐項通過 [`CORE_PRINCIPLES.md`](./CORE_PRINCIPLES.md) 的稽核清單，包含事實查證、來源分級、摘要句子不可變性、評價實名歸屬、詞彙禁令、單一名詞章節標題和導言鏡像對稱。
 - [ ] 已執行 `npm run lint` 與 `npm run build` 確認零錯誤。
+
 
 
 

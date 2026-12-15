@@ -508,7 +508,7 @@ export function ArticleView({
                       onClick={() => onNavigate(src.url.replace(/^#\/?/, ''))}
                       className="text-[#0645ad] dark:text-[#6b9eff] hover:underline inline-flex items-center gap-1 cursor-pointer text-left"
                     >
-                      <span>{src.title}</span>
+                      <span>{src.author ? `${src.author}. ` : ''}{src.title}{src.publisher ? `. ${src.publisher}` : ''}{src.date ? `, ${src.date}` : ''}{src.accessDate ? `. 查閱日期 ${src.accessDate}` : ''}</span>
                     </button>
                   ) : (
                     <a
@@ -517,7 +517,7 @@ export function ArticleView({
                       rel="noopener noreferrer"
                       className="text-[#0645ad] dark:text-[#6b9eff] hover:underline inline-flex items-center gap-1"
                     >
-                      <span>{src.title}</span>
+                      <span>{src.author ? `${src.author}. ` : ''}{src.title}{src.publisher ? `. ${src.publisher}` : ''}{src.date ? `, ${src.date}` : ''}{src.accessDate ? `. 查閱日期 ${src.accessDate}` : ''}</span>
                       <ExternalLink className="w-3 h-3 text-neutral-400 shrink-0" />
                     </a>
                   )}
@@ -620,3 +620,4 @@ export function ArticleView({
     </article>
   );
 }
+
