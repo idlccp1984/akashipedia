@@ -26,7 +26,7 @@ export const taiwanArticle: Article = {
       { label: '最高峰', value: '玉山（3,952公尺）' },
     ],
   },
-  markdown: `**台灣**是位於[[east-asia|東亞]]的民主共和國，正式名稱為[[republic-of-china|中華民國]]。台灣本島位於太平洋西側，北鄰[[japan|日本]]，南鄰[[philippines|菲律賓]]，首都為[[taipei|臺北市]]，人口約2,340萬人。[[taiwan-md|Taiwan.md]]、[[taihu|臺鵠]]、[[taide|TAIDE]]等在地知識計畫在2020年代相繼出現，處理繁體中文語料和台灣人文資料的保存問題。
+  markdown: `**台灣**是位於[[east-asia|東亞]]的民主共和國，正式名稱為[[republic-of-china|中華民國]]。台灣本島位於太平洋西側，北鄰[[japan|日本]]，南鄰[[philippines|菲律賓]]，首都為[[taipei|臺北市]]，人口約2,340萬人。
 
 ## 地理
 

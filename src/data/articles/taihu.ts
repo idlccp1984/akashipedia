@@ -23,7 +23,7 @@ export const taihuArticle: Article = {
       { label: '網站', value: 'taihu.ntu.edu.tw' },
     ],
   },
-  markdown: `**臺鵠**是[[taiwan|台灣]]人文知識探勘系統，英文簡稱TAIHU。[[national-taiwan-university|國立臺灣大學]]領軍的跨校團隊歷時約三年開發，2026年12月9日正式發布。系統用[[natural-language|自然語言]]回答台灣人文問題，回答逐句標示[[historical-sources|史料]]出處。臺鵠和[[taide|TAIDE]]同屬台灣在地語料建設計畫，[[taiwan-md|Taiwan.md]]處理公開知識庫，臺鵠處理典藏史料檢索。
+  markdown: `**臺鵠**是[[taiwan|台灣]]人文知識探勘系統，英文簡稱TAIHU。[[national-taiwan-university|國立臺灣大學]]領軍的跨校團隊歷時約三年開發，2026年12月9日正式發布。系統用[[natural-language|自然語言]]回答台灣人文問題，回答逐句標示[[historical-sources|史料]]出處。
 
 ## 背景
 
