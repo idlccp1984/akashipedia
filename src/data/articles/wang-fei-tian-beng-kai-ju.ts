@@ -11,9 +11,9 @@ export const wangFeiArticle: Article = {
     title: '王妃天崩開局穿越整頓霸凌者佀廣洋',
     subtitle: '候任桃園市議員',
     image: {
-      url: 'https://raw.githubusercontent.com/idlccp1984/akashipedia/main/docs/IMG_0208.jpeg',
-      alt: '王妃天崩開局穿越整頓霸凌者佀廣洋2026年9月身穿古裝前往桃園市選舉委員會登記參選市議員',
-      caption: '2026年9月，王妃身穿古裝前往桃園市選舉委員會登記參選市議員。',
+      url: 'https://raw.githubusercontent.com/idlccp1984/akashipedia/main/docs/IMG_0205.jpeg',
+      alt: '王妃天崩開局穿越整頓霸凌者佀廣洋形象照',
+      caption: '王妃天崩開局穿越整頓霸凌者佀廣洋形象照。',
     },
     rows: [
       { label: '原名', value: '王寶淇' },
@@ -51,11 +51,17 @@ export const wangFeiArticle: Article = {
 
 2026年9月4日，王寶淇身穿古裝前往桃園市選舉委員會，登記參選桃園市第一選舉區市議員。登記姓名為「王妃天崩開局穿越整頓霸凌者佀廣洋」，全長16字[^7]。小商人針對佀廣洋的霸凌爭議，派出前JKF女郎改名登記參選；佀廣洋回應表示，每個人都有參選的權利，他予以尊重[^7]。
 
+![2026年9月，王妃身穿古裝前往桃園市選舉委員會登記參選市議員。](https://raw.githubusercontent.com/idlccp1984/akashipedia/main/docs/IMG_0208.jpeg)
+
 王妃在登記後受訪表示，改名象徵穿越回來糾正世襲，參選不募款、不開設政治獻金專戶，選舉補助款將全數捐給流浪動物團體，政見宣傳規劃採用短劇形式[^7]。她說明改名受到AI短劇啟發，古裝扮相呼應名字中的「穿越」二字，並向五年前「鮭魚之亂」按規範改名的群體致意[^8]。
+
+![2026年桃園市議員第一選舉區，王妃與佀廣洋競選看板同框。](https://raw.githubusercontent.com/idlccp1984/akashipedia/main/docs/IMG_0206.jpeg)
 
 ### 政見
 
 王妃在選舉公報的經歷欄自稱「網路女菩薩」，政見寫成八個章節，章名採用穿越劇語氣[^9]。八章政見內容包含育兒津貼加碼對齊六都最高標準、戶政單位設立尋親專線、爭取桃園聘請百位女優擔任觀光大使、支持本島博弈修法和航空城博弈特區、打造友善寵物城市並加重虐待動物處罰、質問議員考試作弊的監督資格、兵役科徹查體檢流程、反對霸凌[^9][^10]。
+
+![2026年桃園市議員第一選舉區12號候選人王妃選舉公報版面。](https://raw.githubusercontent.com/idlccp1984/akashipedia/main/docs/IMG_0207.jpeg)
 
 八章政見逐章對應佀廣洋先前引發的爭議，包含世襲、尋親、簽賭、考試作弊、兵役和霸凌等主題；第八章以「當霸凌成為事實，反抗就是義務」作結[^10]。
 
