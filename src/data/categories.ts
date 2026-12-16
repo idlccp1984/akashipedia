@@ -9,6 +9,32 @@ export const ROOT_CATEGORY_NAME = '總分類';
  * 若條目使用「母分類/子分類」或指定多層分類，將自動建立對應的階層關係；
  * 若後續需要自訂階層或分類說明，可在此擴充對應設定。
  */
+
+/**
+ * 由資訊框自動衍生的分類按鈕（比照維基百科「1995年出生」「2018年建立」式分類）：
+ * 出生年份 → 「出生年份/YYYY年出生」；成立年份 → 「建立年份/YYYY年建立」。
+ */
+export function getDerivedCategories(article: Article): string[] {
+  const derived: string[] = [];
+  for (const row of article.infobox?.rows || []) {
+    const yearMatch = row.value.trim().match(/^(\d{4})年/);
+    if (!yearMatch) continue;
+    const year = yearMatch[1];
+    if (row.label.includes('出生')) {
+      derived.push(`出生年份/${year}年出生`);
+    } else if (['成立', '創立', '建立', '設立', '創黨', '創辦', '創校'].some((k) => row.label.includes(k))) {
+      derived.push(`建立年份/${year}年建立`);
+    }
+  }
+  return Array.from(new Set(derived));
+}
+
+export function getArticleCategoryPaths(article: Article): string[] {
+  return [article.category, ...(article.categories || []), ...getDerivedCategories(article)]
+    .map((c) => c.trim())
+    .filter(Boolean);
+}
+
 function buildExistingCategoryNodes(sourceArticles: Article[]): CategoryNode[] {
   if (sourceArticles.length === 0) {
     return [];
@@ -46,9 +72,7 @@ function buildExistingCategoryNodes(sourceArticles: Article[]): CategoryNode[] {
   };
 
   for (const art of sourceArticles) {
-    const rawCats = [art.category, ...(art.categories || [])]
-      .map((c) => c.trim())
-      .filter(Boolean);
+    const rawCats = getArticleCategoryPaths(art);
 
     for (const raw of rawCats) {
       if (raw.includes('/')) {
@@ -151,7 +175,7 @@ export function getArticlesInCategory(
     : new Set([categoryName]);
 
   return allArticles.filter((art) => {
-    const artCats = [art.category, ...(art.categories || [])]
+    const artCats = getArticleCategoryPaths(art)
       .flatMap((c) => c.split('/').map((s) => s.trim()))
       .filter(Boolean);
     return artCats.some((c) => allowed.has(c));

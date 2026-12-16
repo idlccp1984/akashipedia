@@ -6,7 +6,6 @@ import {
   Layers,
   FolderTree,
   ChevronRight,
-  ChevronDown,
   Info,
   Shuffle,
   Sun,
@@ -27,10 +26,7 @@ import {
   Link2Off,
 } from 'lucide-react';
 import { articles } from '../data/articles';
-import {
-  getTopLevelCategories,
-  getArticlesInCategory,
-} from '../data/categories';
+import { getTopLevelCategories } from '../data/categories';
 import {
   UserSettings,
   ThemeMode,
@@ -74,7 +70,6 @@ export function Sidebar({
   onSignIn,
   onSignOut,
 }: SidebarProps) {
-  const [expandedCategory, setExpandedCategory] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<'nav' | 'settings'>('nav');
 
   useEffect(() => {
@@ -359,102 +354,6 @@ export function Sidebar({
                   </nav>
                 </div>
 
-                <div>
-                  <div className="text-[11px] font-semibold text-neutral-400 px-2 mb-2 flex items-center justify-between tabular-nums">
-                    <span>現存分類速覽 ({topCategories.length})</span>
-                    <button
-                      onClick={() => {
-                        onNavigate('categories');
-                        onClose();
-                      }}
-                      className="text-blue-700 dark:text-blue-400 hover:underline cursor-pointer"
-                    >
-                      總分類 →
-                    </button>
-                  </div>
-
-                  {topCategories.length === 0 ? (
-                    <div className="px-3 py-3 rounded-xl border border-neutral-200 dark:border-neutral-800/80 text-[11px] text-neutral-500 dark:text-neutral-400">
-                      目前尚無任何現存分類（新增條目並標註分類後即會自動索引顯示）。
-                    </div>
-                  ) : (
-                    <div className="space-y-1.5">
-                      {topCategories.map((catNode) => {
-                        const isExpanded = expandedCategory === catNode.name;
-                        const catArticles = getArticlesInCategory(catNode.name, articles, true);
-                        return (
-                          <div
-                            key={catNode.id}
-                            className="rounded-xl border border-neutral-200 dark:border-neutral-800/80 overflow-hidden"
-                          >
-                            <button
-                              onClick={() =>
-                                setExpandedCategory(isExpanded ? null : catNode.name)
-                              }
-                              className="w-full text-left px-3 py-2 text-xs flex items-center justify-between bg-neutral-50 dark:bg-neutral-800/40 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors cursor-pointer"
-                            >
-                              <div className="flex items-center gap-2 font-medium text-neutral-800 dark:text-neutral-200">
-                                <span>{catNode.name}</span>
-                                <span className="text-[11px] text-neutral-400 font-mono tabular-nums">
-                                  ({catArticles.length})
-                                </span>
-                              </div>
-                              {isExpanded ? (
-                                <ChevronDown className="w-3.5 h-3.5 text-neutral-400" />
-                              ) : (
-                                <ChevronRight className="w-3.5 h-3.5 text-neutral-400" />
-                              )}
-                            </button>
-
-                            {isExpanded && (
-                              <div className="px-2 py-1.5 bg-white dark:bg-[#12161b] space-y-0.5 max-h-56 overflow-y-auto">
-                                <button
-                                  onClick={() => {
-                                    onNavigate('categories', catNode.name);
-                                    onClose();
-                                  }}
-                                  className="w-full text-left px-2 py-1.5 rounded text-[11px] font-medium text-blue-700 dark:text-blue-400 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors cursor-pointer"
-                                >
-                                  瀏覽「{catNode.name}」分類頁 →
-                                </button>
-
-                                {catNode.subcategories.map((subName) => (
-                                  <button
-                                    key={subName}
-                                    onClick={() => {
-                                      onNavigate('categories', subName);
-                                      onClose();
-                                    }}
-                                    className="w-full text-left px-2 py-1 rounded text-xs text-neutral-600 dark:text-neutral-300 hover:text-blue-700 dark:hover:text-blue-400 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors flex items-center justify-between cursor-pointer"
-                                  >
-                                    <span className="truncate">└ {subName}</span>
-                                    <span className="text-[10px] font-mono tabular-nums text-neutral-400">
-                                      {getArticlesInCategory(subName, articles, true).length}
-                                    </span>
-                                  </button>
-                                ))}
-
-                                {catArticles.map((art) => (
-                                  <button
-                                    key={art.id}
-                                    onClick={() => {
-                                      onSelectArticle(art.id);
-                                      onClose();
-                                    }}
-                                    className="w-full text-left px-2 py-1.5 rounded text-xs text-neutral-600 dark:text-neutral-300 hover:text-blue-700 dark:hover:text-blue-400 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors flex items-center gap-2 cursor-pointer"
-                                  >
-                                    <span className="text-xs shrink-0">{art.icon}</span>
-                                    <span className="truncate">{art.title}</span>
-                                  </button>
-                                ))}
-                              </div>
-                            )}
-                          </div>
-                        );
-                      })}
-                    </div>
-                  )}
-                </div>
               </>
             ) : (
               /* Display Settings Tab inside Left Sidebar */

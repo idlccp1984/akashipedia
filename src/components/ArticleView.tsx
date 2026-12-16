@@ -1,6 +1,7 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { Article } from '../types';
 import { articles } from '../data/articles';
+import { getDerivedCategories, getArticlesInCategory } from '../data/categories';
 import {
   MarkdownRenderer,
   extractTocHeadings,
@@ -404,6 +405,30 @@ export function ArticleView({
                 </figure>
               )}
             </div>
+
+            {getDerivedCategories(article).length > 0 && (
+              <ul aria-label="資訊框分類按鈕" className="mt-4 flex flex-wrap gap-2 m-0 p-0 list-none">
+                {getDerivedCategories(article).map((path) => {
+                  const leaf = path.split('/').pop() || path;
+                  return (
+                    <li key={path}>
+                      <button
+                        onClick={() => onNavigate('categories', leaf)}
+                        title={`檢視分類：${path.replace('/', ' / ')}`}
+                        className="group inline-flex items-center gap-1 rounded-full bg-neutral-100 dark:bg-neutral-800/80 hover:bg-neutral-900 dark:hover:bg-neutral-100 px-3.5 py-1.5 text-[13px] leading-none shadow-xs hover:shadow-sm hover:-translate-y-px active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/60 transition-all cursor-pointer"
+                      >
+                        <span className="font-medium text-neutral-800 dark:text-neutral-100 group-hover:text-white dark:group-hover:text-neutral-900">
+                          {leaf}
+                        </span>
+                        <span className="ml-1 rounded-full bg-neutral-200/80 dark:bg-neutral-700/80 group-hover:bg-neutral-700 dark:group-hover:bg-neutral-200 px-1.5 py-px text-[10px] font-mono tabular-nums text-neutral-500 dark:text-neutral-400 group-hover:text-neutral-200 dark:group-hover:text-neutral-600 transition-colors">
+                          {getArticlesInCategory(leaf, articles, true).length}
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
           </aside>
         );
       })()}
@@ -608,7 +633,7 @@ export function ArticleView({
                   <button
                     onClick={() => onNavigate('categories', leaf)}
                     title={`檢視分類：${parts.join(' / ')}`}
-                    className="group inline-flex items-center gap-1 rounded-full bg-neutral-100 dark:bg-neutral-800/80 hover:bg-neutral-900 dark:hover:bg-neutral-100 px-3.5 py-1.5 text-[13px] leading-none transition-colors cursor-pointer"
+                    className="group inline-flex items-center gap-1 rounded-full bg-neutral-100 dark:bg-neutral-800/80 hover:bg-neutral-900 dark:hover:bg-neutral-100 px-3.5 py-1.5 text-[13px] leading-none shadow-xs hover:shadow-sm hover:-translate-y-px active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/60 transition-all cursor-pointer"
                   >
                     {parts.map((part, partIdx) => (
                       <span key={partIdx} className="inline-flex items-center gap-1">
@@ -626,6 +651,9 @@ export function ArticleView({
                         </span>
                       </span>
                     ))}
+                    <span className="ml-1 rounded-full bg-neutral-200/80 dark:bg-neutral-700/80 group-hover:bg-neutral-700 dark:group-hover:bg-neutral-200 px-1.5 py-px text-[10px] font-mono tabular-nums text-neutral-500 dark:text-neutral-400 group-hover:text-neutral-200 dark:group-hover:text-neutral-600 transition-colors">
+                      {getArticlesInCategory(leaf, articles, true).length}
+                    </span>
                   </button>
                 </li>
               );

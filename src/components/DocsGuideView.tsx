@@ -276,7 +276,7 @@ export function DocsGuideView({ mode, onNavigate }: DocsGuideViewProps) {
               </button>
             </div>
             <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">
-              完成後系統會自動更新全站條目數、左側邊欄分類速覽、首頁特色條目、維基分類樹以及標題／內文搜尋索引；Repo 內亦附有完整版說明文件{' '}
+              完成後系統會自動更新全站條目數、首頁特色條目、維基分類樹以及標題／內文搜尋索引；Repo 內亦附有完整版說明文件{' '}
               <code className="px-1.5 py-0.5 rounded bg-neutral-100 dark:bg-neutral-800 font-mono">
                 docs/HOW_TO_ADD_ARTICLE.md
               </code>
