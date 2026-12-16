@@ -285,10 +285,19 @@ export function ArticleView({
           {/* Legibility dark scrim behind title area */}
           <div
             aria-hidden="true"
-            className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/70 via-black/25 to-transparent pointer-events-none"
+            className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent pointer-events-none"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-tr from-black/55 via-black/15 to-transparent pointer-events-none"
+          />
+          {/* Smooth gradient transition from banner into article background */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 bottom-0 h-20 sm:h-24 bg-gradient-to-t from-[#fcfcfd] via-[#fcfcfd]/80 to-transparent dark:from-[#101418] dark:via-[#101418]/80 pointer-events-none"
           />
           <div className="absolute inset-x-0 bottom-0 z-10">
-            <div className="max-w-4xl mx-auto px-4 sm:px-6 pb-5 sm:pb-6 pt-10 flex items-end justify-between gap-4">
+            <div className="max-w-4xl mx-auto px-4 sm:px-6 pb-16 sm:pb-20 pt-10 flex items-end justify-between gap-4">
               <h1 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-white tracking-tight leading-tight drop-shadow-sm text-balance">
                 {article.title}
               </h1>
@@ -400,7 +409,7 @@ export function ArticleView({
 
       {/* 5. Table of Contents */}
       {numberedHeadings.length > 0 && (
-        <nav className="my-6">
+        <nav className="my-6 p-4 rounded-xl bg-neutral-50 dark:bg-[#14181d] border border-neutral-200 dark:border-neutral-800">
           <div className="flex items-center justify-between">
             <button
               onClick={() => setTocOpen(!tocOpen)}
@@ -577,7 +586,7 @@ export function ArticleView({
       {/* 8. Category Box (Rounded Rectangle) */}
       <div
         aria-label="條目分類"
-        className="mt-8 text-[13px] font-sans flex flex-wrap items-center gap-y-1 text-[#202122] dark:text-neutral-300"
+        className="mt-8 px-4 py-3 border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#14181d] rounded-2xl text-[13px] font-sans flex flex-wrap items-center gap-y-1 text-[#202122] dark:text-neutral-300"
       >
         <button
           onClick={() => onNavigate('categories')}
@@ -622,7 +631,7 @@ export function ArticleView({
               <button
                 key={rel.id}
                 onClick={() => onSelectArticle(rel.id)}
-                className="text-left py-2 transition-colors group cursor-pointer"
+                className="text-left p-3.5 rounded-xl border border-neutral-200 dark:border-neutral-800 hover:border-neutral-400 dark:hover:border-neutral-600 bg-white dark:bg-[#14181d] transition-colors group cursor-pointer"
               >
                 <div className="flex items-center gap-2 mb-1">
                   <span className="text-base shrink-0">{rel.icon}</span>

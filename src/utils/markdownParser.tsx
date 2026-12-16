@@ -94,7 +94,7 @@ function EmbeddedVideoFigure({ caption, url }: { caption: string; url: string })
 
   if (source.kind === 'external') {
     return (
-      <div className="my-6 flex items-center justify-between gap-3">
+      <div className="my-6 p-4 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-[#14181d] flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 min-w-0">
           <Film className="w-4 h-4 text-neutral-500 shrink-0" />
           <span className="text-xs sm:text-sm font-sans text-neutral-700 dark:text-neutral-300 truncate">
@@ -115,7 +115,7 @@ function EmbeddedVideoFigure({ caption, url }: { caption: string; url: string })
   }
 
   return (
-    <figure className="my-6">
+    <figure className="my-6 rounded-2xl overflow-hidden border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#14181d] shadow-xs">
       <div className="relative w-full aspect-video bg-neutral-950">
         {source.kind === 'iframe' ? (
           <iframe
@@ -140,7 +140,7 @@ function EmbeddedVideoFigure({ caption, url }: { caption: string; url: string })
         )}
       </div>
       {caption && (
-        <figcaption className="pt-2 text-center text-xs text-neutral-500 dark:text-neutral-400 font-sans flex items-center justify-center gap-1.5">
+        <figcaption className="px-3.5 py-2.5 text-center text-xs text-neutral-500 dark:text-neutral-400 bg-neutral-50 dark:bg-[#14181d] border-t border-neutral-200 dark:border-neutral-800 font-sans flex items-center justify-center gap-1.5">
           <Film className="w-3.5 h-3.5 text-neutral-400 shrink-0" />
           <span>{caption}</span>
         </figcaption>
@@ -490,7 +490,7 @@ export function MarkdownRenderer({
       elements.push(
         <blockquote
           key={`quote-${index++}`}
-          className="my-5 px-4 italic text-neutral-700 dark:text-neutral-300"
+          className="my-5 px-4 py-3 border-y border-neutral-200 dark:border-neutral-800 italic text-neutral-700 dark:text-neutral-300 bg-neutral-50/50 dark:bg-neutral-900/40"
         >
           {inBlockquote.map((q, i) => (
             <p key={i} className={i > 0 ? 'mt-2' : ''}>
@@ -522,7 +522,7 @@ export function MarkdownRenderer({
       elements.push(
         <div
           key={`table-${index++}`}
-          className="my-6 overflow-x-auto"
+          className="my-6 overflow-x-auto rounded-2xl border border-neutral-200/90 dark:border-neutral-800 bg-white dark:bg-[#14181d] shadow-[0_1px_3px_rgba(0,0,0,0.03)]"
         >
           <table className="w-full min-w-[520px] sm:min-w-full font-sans text-[13px] sm:text-sm leading-relaxed border-collapse tabular-nums">
             <thead className="bg-neutral-100/90 dark:bg-neutral-800/75 text-neutral-900 dark:text-neutral-100 border-b border-neutral-200 dark:border-neutral-700/80">
