@@ -654,15 +654,13 @@ export function PortalHome({
                   <ul className="list-disc pl-5 space-y-2">
                     {todayHistory.events.slice(0, 4).map((evt, idx) => (
                       <li key={idx}>
-                        <span className="font-mono text-xs text-neutral-500 dark:text-neutral-400 mr-1.5">
-                          {formatEventDate(evt.date)}：
-                        </span>
+                        <span className="font-bold mr-1.5">{evt.year}年：</span>
                         <span>{evt.title}</span>
                         <button
                           onClick={() => onSelectArticle(evt.articleId)}
                           className="ml-1 text-[#0645ad] dark:text-[#6b9eff] hover:underline font-medium cursor-pointer"
                         >
-                          [{evt.articleTitle}]
+                          {evt.articleTitle}
                         </button>
                       </li>
                     ))}
