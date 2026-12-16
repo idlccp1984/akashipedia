@@ -28,11 +28,11 @@ export const maYingJeouArticle: Article = {
 
 ### 出生
 
-馬英九1950年7月13日出生於香港，祖籍湖南省衡山縣，一歲多隨家人來臺定居[^1][^3]。總統府歷任總統頁面記載馬英九香港出生，任期為2008年5月20日至2016年5月20日[^1]。
+馬英九1950年7月13日出生於香港，祖籍湖南省衡山縣，一歲多隨家人來臺定居[^1][^3]。[[presidential-office|總統府]]歷任總統頁面記載馬英九香港出生，任期為2008年5月20日至2016年5月20日[^1]。
 
 ### 學歷
 
-馬英九取得[[national-taiwan-university|國立臺灣大學]]法律學系學士學位，赴美國取得紐約大學法學碩士學位，再取得[[harvard-university|哈佛大學]]法學博士學位[^1]。馬英九1981年學成歸國，進入總統府任職[^1]。
+馬英九取得[[national-taiwan-university|國立臺灣大學]]法律學系學士學位，赴[[united-states|美國]]取得紐約大學法學碩士學位，再取得[[harvard-university|哈佛大學]]法學博士學位[^1]。馬英九1981年學成歸國，進入總統府任職[^1]。
 
 ## 經歷
 
@@ -60,7 +60,7 @@ export const maYingJeouArticle: Article = {
 
 ### 兩岸
 
-馬英九政府以「九二共識、一中各表」為兩岸協商基礎，馬英九2015年5月14日說明「一中」指中華民國，表述不涉及兩個中國、一中一臺、臺灣獨立[^5]。馬英九提出「不統、不獨、不武」現狀主張，內容為任內不與中國大陸協商統一、不支持法理臺獨、反對使用武力解決臺海問題[^6]。兩岸制度化協商恢復後，雙方簽署多項協議，馬英九2012年說明前4年簽署18項協議、達成2項共識[^12]。
+馬英九政府以「九二共識、一中各表」為兩岸協商基礎，馬英九2015年5月14日說明「一中」指中華民國，表述不涉及兩個[[china|中國]]、一中一臺、臺灣獨立[^5]。馬英九提出「不統、不獨、不武」現狀主張，內容為任內不與中國大陸協商統一、不支持法理臺獨、反對使用武力解決臺海問題[^6]。兩岸制度化協商恢復後，雙方簽署多項協議，馬英九2012年說明前4年簽署18項協議、達成2項共識[^12]。
 
 ### 經貿
 
@@ -140,7 +140,7 @@ export const maYingJeouArticle: Article = {
 馬英九1998年得票766,377票，2002年得票873,102票，兩次臺北市市長選舉均勝選[^4]。馬英九2008年得票7,659,014票，2012年得票6,891,139票，兩次總統選舉均勝選[^2][^3]。`,
   sources: [
     { title: '第12~13任 馬總統英九先生', url: 'https://www.president.gov.tw/Page/88', publisher: '中華民國總統府', accessDate: '2026-12-16' },
-    { title: '第12任總統副總統選舉', url: 'https://db.cec.gov.tw/ElecTable/Election/ElecTickets?dataType=tickets&typeId=ELC&subjectId=P0&legisId=00&themeId=54deeba50d3cc135f45018059c0cb062&dataLevel=N&prvCode=00&cityCode=000&areaCode=00&deptCode=000&liCode=0000', publisher: '中央選舉委員會', accessDate: '2026-12-16' },
+    { title: '第12任總統副總統選舉', url: 'https://db.cec.gov.tw/ElecTable/Election/ElecTickets?dataType=tickets&typeId=ELC&subjectId=P0&legisId=00&themeId=54deeba50d3cc135f45018059c0cb062&dataLevel=N&prvCode=00&cityCode=000&areaCode=00&deptCode=000&liCode=0000', publisher: '[[central-election-commission|中央選舉委員會]]', accessDate: '2026-12-16' },
     { title: '公告第13任總統、副總統選舉當選人名單', url: 'https://gazette.nat.gov.tw/EG_FileManager/eguploadpub/eg018017/ch02/type3/gov15/num3/Eg.pdf', publisher: '行政院公報', date: '2012-01-31', accessDate: '2026-12-16' },
     { title: '總統立委選舉歷史數據解析 政黨版圖變動一次看', url: 'https://www.cna.com.tw/news/aipl/202401055002.aspx?topic=4359', publisher: '中央社', date: '2024-01-05', accessDate: '2026-12-16' },
     { title: '總統出席「兩岸關係回顧與展望」國際研討會', url: 'https://www.president.gov.tw/NEWS/19445', publisher: '中華民國總統府', date: '2015-05-14', accessDate: '2026-12-16' },

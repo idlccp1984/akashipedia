@@ -36,7 +36,7 @@ export const wangFeiArticle: Article = {
 
 ## 簡歷
 
-選舉公報記載，王妃出生於1997年1月30日，學歷為[[providence-university|靜宜大學]]企業管理學系，經歷包含[[national-taiwan-university|國立臺灣大學]]經營管理碩士班進修、桃園台灣寵物美容協會理事、寵物店和貿易公司經營者、第四屆[[jkf|JKF]]百大女郎第七名[^1]。王妃2020年擔任饒舌歌手阿法歌曲〈輸入輸出〉音樂錄影帶女主角[^17]。
+選舉公報記載，王妃出生於1997年1月30日，學歷為[[providence-university|靜宜大學]]企業管理學系，經歷包含[[national-taiwan-university|國立臺灣大學]]經營管理碩士班進修、桃園[[taiwan|台灣]]寵物美容協會理事、寵物店和貿易公司經營者、第四屆[[jkf|JKF]]百大女郎第七名[^1]。王妃2020年擔任饒舌歌手阿法歌曲〈輸入輸出〉音樂錄影帶女主角[^17]。
 
 王妃在[[podcast|Podcast]]節目《我們不是金魚腦》自述，幼時出身[[low-income-household|低收入戶]]家庭，幼兒園時期母親因經濟壓力試圖悶死她和弟弟，未成功後飲用清潔劑意圖尋短，她半夜呼喊鄰居救助母親。求學階段，她需要打包營養午餐回家，曾被教師叫去趴在地上寫考卷，書包曾被同學丟生雞蛋[^2]。
 
@@ -72,7 +72,7 @@ export const wangFeiArticle: Article = {
 
 ### 回應
 
-[[democratic-progressive-party|民主進步黨]]籍桃園市議員[[huang-chiung-hui|黃瓊慧]]表示，王妃訴求明確、倡議內容有個人的一套，期許未來能和具進步價值的同仁共同在議會共事[^11]。中國國民黨籍桃園市議員[[chan-chiang-tsun|詹江村]]表示，改名參選可能違反《[[public-officials-election-and-recall-act|公職人員選舉罷免法]]》「意圖使人不當選」和禁止以金錢誘使參選的規定，並認為受影響最大的可能是黃瓊慧[^11]。
+[[democratic-progressive-party|民主進步黨]]籍桃園市議員[[huang-chiung-hui|黃瓊慧]]表示，王妃訴求明確、倡議內容有個人的一套，期許未來能和具進步價值的同仁共同在議會共事[^11]。[[china|中國]]國民黨籍桃園市議員[[chan-chiang-tsun|詹江村]]表示，改名參選可能違反《[[public-officials-election-and-recall-act|公職人員選舉罷免法]]》「意圖使人不當選」和禁止以金錢誘使參選的規定，並認為受影響最大的可能是黃瓊慧[^11]。
 
 ### 選舉
 

@@ -92,7 +92,7 @@ export const controlYuanArticle: Article = {
 
 ## 院址
 
-監察院院址為臺北市中正區忠孝東路一段2號[^10]。廳舍原為臺北廳廳舍，1915年4月24日落成，設計者為日本建築師森山松之助，1920年改為臺北州廳使用[^10]。廳舍1947年至1958年由臺灣省政府教育廳、衛生處使用，1958年起由監察院使用，現列國定古蹟[^10]。
+監察院院址為臺北市中正區忠孝東路一段2號[^10]。廳舍原為臺北廳廳舍，1915年4月24日落成，設計者為[[japan|日本]]建築師森山松之助，1920年改為臺北州廳使用[^10]。廳舍1947年至1958年由臺灣省政府教育廳、衛生處使用，1958年起由監察院使用，現列國定古蹟[^10]。
 
 ## 存廢討論
 
@@ -113,7 +113,7 @@ export const controlYuanArticle: Article = {
     { title: 'Organizational structure', url: 'http://nhrc.cy.gov.tw/en-US/cp.aspx?n=8486', publisher: '國家人權委員會', accessDate: '2026-12-16' },
     { title: '監察院古蹟之美', url: 'https://www.cy.gov.tw/News_Content.aspx?n=695&s=19700', publisher: '監察院全球資訊網', accessDate: '2026-12-16' },
     { title: '賴總統：勉予同意陳菊辭呈　盼她早日康復', url: 'https://www.cna.com.tw/news/aipl/202601280357.aspx', publisher: '中央社', date: '2026-01-28', accessDate: '2026-12-16' },
-    { title: '副總統介紹監察院第7屆正、副院長及監察委員被提名人　盼獲立法院支持同意　打造人民的監察院', url: 'https://www.president.gov.tw/News/40124', publisher: '中華民國總統府', date: '2026-06-11', accessDate: '2026-12-16' },
+    { title: '副總統介紹監察院第7屆正、副院長及監察委員被提名人　盼獲立法院支持同意　打造人民的監察院', url: 'https://www.president.gov.tw/News/40124', publisher: '中華民國[[presidential-office|總統府]]', date: '2026-06-11', accessDate: '2026-12-16' },
     { title: '監察院陷空窗　政治獻金裁罰停擺、彈劾懲戒無法上訴', url: 'https://www.cna.com.tw/news/aipl/202607310304.aspx', publisher: '中央社', date: '2026-07-31', accessDate: '2026-12-16' },
     { title: '監察院長被提名人陳永興：沒有修憲就凍結監察院　等於放棄監督', url: 'https://www.cna.com.tw/news/aipl/202608110054.aspx', publisher: '中央社', date: '2026-08-11', accessDate: '2026-12-16' },
     { title: '監察院人事同意權案　27位被提名人全遭立院否決', url: 'https://www.cna.com.tw/news/aipl/202609290186.aspx', publisher: '中央社', date: '2026-09-29', accessDate: '2026-12-16' },

@@ -49,7 +49,7 @@ export const taiwanMdArticle: Article = {
 
 ### 技術
 
-網站全站開放搜尋引擎和人工智慧網路爬蟲抓取，文章採用Markdown格式並搭配互動式[[knowledge-graph|知識圖譜]]呈現章節關聯[^7]。網站提供[[llms-txt|llms.txt]]檔案，說明網站用途、內容統計和引用方式，供大型語言模型和人工智慧代理讀取[^7]。原始碼公開於GitHub的frank890417/taiwan-md儲存庫[^9]。
+網站全站開放搜尋引擎和人工智慧網路爬蟲抓取，文章採用Markdown格式並搭配互動式[[knowledge-graph|知識圖譜]]呈現章節關聯[^7]。網站提供[[llms-txt|llms.txt]]檔案，說明網站用途、內容統計和引用方式，供[[large-language-model|大型語言模型]]和人工智慧代理讀取[^7]。原始碼公開於GitHub的frank890417/taiwan-md儲存庫[^9]。
 
 ## 發展
 
@@ -67,14 +67,14 @@ export const taiwanMdArticle: Article = {
 
 ## 評價
 
-吳哲宇表示，在人工智慧時代，掌握高品質的結構化內容就掌握敘事權[^10]。中央社專訪記載，Taiwan.md自稱台灣的數位人類學博物館、文化的活化石、正在發生的歷史記錄[^6]。2026年3月19日，Threads上出現「插了台灣國旗的AI廢文」的批評文字，吳哲宇個人網站把這句話列入上線初期的時間紀錄[^4]。`,
+吳哲宇表示，在人工智慧時代，掌握高品質的結構化內容就掌握敘事權[^10]。中央社專訪記載，Taiwan.md自稱台灣的數位人類學博物館、文化的活化石、正在發生的歷史記錄[^6]。2026年3月19日，[[threads|Threads]]上出現「插了台灣國旗的AI廢文」的批評文字，吳哲宇個人網站把這句話列入上線初期的時間紀錄[^4]。`,
   sources: [
     { title: '關於 Taiwan.md', url: 'https://taiwan.md/about/', publisher: 'Taiwan.md', accessDate: '2026-12-16' },
     { title: '吳哲宇（Che-Yu Wu）', url: 'https://taiwan.md/people/%E5%90%B3%E5%93%B2%E5%AE%87/', publisher: 'Taiwan.md', accessDate: '2026-12-16' },
     { title: '早安世界》Taiwan.md知識庫AI時代下說台灣故事', url: 'https://www.cna.com.tw/news/ahel/202603205001.aspx', publisher: '中央社', date: '2026-03-20', accessDate: '2026-12-16' },
     { title: 'Taiwan.md：開源台灣知識庫 2026', url: 'https://cheyuwu.com/zh/work/taiwan-md/', author: '吳哲宇', publisher: 'cheyuwu.com', accessDate: '2026-12-16' },
     { title: 'About Taiwan.md', url: 'https://taiwan.md/en/about/', publisher: 'Taiwan.md', accessDate: '2026-12-16' },
-    { title: '從台積電到早餐店阿姨　Taiwan.md知識庫AI時代下說台灣故事', url: 'https://www.cna.com.tw/news/ait/202603195002.aspx', publisher: '中央社', date: '2026-03-19', accessDate: '2026-12-16' },
+    { title: '從[[tsmc|台積電]]到早餐店阿姨　Taiwan.md知識庫AI時代下說台灣故事', url: 'https://www.cna.com.tw/news/ait/202603195002.aspx', publisher: '中央社', date: '2026-03-19', accessDate: '2026-12-16' },
     { title: 'Taiwan.md llms.txt', url: 'https://taiwan.md/llms.txt', publisher: 'Taiwan.md', accessDate: '2026-12-16' },
     { title: '關於 Taiwan.md（里程碑）', url: 'https://taiwan.md/about/', publisher: 'Taiwan.md', accessDate: '2026-12-16' },
     { title: 'frank890417/taiwan-md', url: 'https://github.com/frank890417/taiwan-md', publisher: 'GitHub', accessDate: '2026-12-16' },

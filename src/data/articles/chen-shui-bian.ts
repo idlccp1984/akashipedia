@@ -37,7 +37,7 @@ export const chenShuiBianArticle: Article = {
 
 ## 立法委員
 
-1989年，陳水扁當選第一屆增額立法委員，1990年2月1日就任，擔任民主進步黨立法院黨團幹事長[^1][^2]。立法委員任內，陳水扁參與推動廢除刑法第100條、軍政軍令一元化等立法工作，長期監督國防事務[^1][^2]。
+1989年，陳水扁當選第一屆增額立法委員，1990年2月1日就任，擔任民主進步黨[[legislative-yuan|立法院]]黨團幹事長[^1][^2]。立法委員任內，陳水扁參與推動廢除刑法第100條、軍政軍令一元化等立法工作，長期監督國防事務[^1][^2]。
 
 1992年，陳水扁連任第二屆立法委員，選區為臺北市第一選舉區[^1]。1994年陳水扁當選臺北市市長，辭去立法委員職務轉任市長[^2]。
 
@@ -45,15 +45,15 @@ export const chenShuiBianArticle: Article = {
 
 1994年[[taipei|臺北市]]市長首次直接民選，陳水扁以61萬5,090票、得票率43.67%當選，擊敗[[kuomintang|中國國民黨]]黃大洲、新黨趙少康，成為首位民主進步黨籍臺北市市長[^4][^6]。陳水扁市長任期為1994年12月25日至1998年12月25日，任內推動便民服務革新、加速捷運建設、推動城市外交[^1]。
 
-1996年3月28日，[[taipei-metro|臺北捷運]]木柵線正式通車營運，陳水扁主持通車典禮，搭乘首班列車前往動物園站[^5]。木柵線是台灣第一條捷運路線，通車前市政府成立捷運體檢委員會檢視工程安全[^5]。
+1996年3月28日，[[taipei-metro|臺北捷運]]木柵線正式通車營運，陳水扁主持通車典禮，搭乘首班列車前往動物園站[^5]。木柵線是[[taiwan|台灣]]第一條捷運路線，通車前市政府成立捷運體檢委員會檢視工程安全[^5]。
 
-1998年陳水扁競選連任臺北市市長，獲得68萬8,072票、得票率45.91%，敗給獲得76萬6,377票、得票率51.13%的馬英九[^6]。陳水扁卸任市長後投入總統選舉，成為民主進步黨總統候選人[^2]。
+1998年陳水扁競選連任臺北市市長，獲得68萬8,072票、得票率45.91%，敗給獲得76萬6,377票、得票率51.13%的[[ma-ying-jeou|馬英九]][^6]。陳水扁卸任市長後投入總統選舉，成為民主進步黨總統候選人[^2]。
 
 ## 總統
 
 2000年3月18日總統選舉，陳水扁搭配呂秀蓮參選，獲得497萬7,697票、得票率39.30%，擊敗宋楚瑜、連戰當選第10任總統[^7]。2000年5月20日，陳水扁宣誓就職，發表就職演說，宣示台灣人民用民主選票完成歷史性的政黨輪替[^8]。
 
-就職演說中，陳水扁提出「四不一沒有」，保證不宣布獨立、不更改國號、不推動兩國論入憲、不推動改變現狀的統獨公投，沒有廢除國統綱領、國統會的問題[^9]。2002年8月3日，陳水扁透過視訊會議向世界台灣同鄉會年會致詞，提出「一邊一國」，主張台灣、中國一邊一國[^9]。
+就職演說中，陳水扁提出「四不一沒有」，保證不宣布獨立、不更改國號、不推動兩國論入憲、不推動改變現狀的統獨公投，沒有廢除國統綱領、國統會的問題[^9]。2002年8月3日，陳水扁透過視訊會議向世界台灣同鄉會年會致詞，提出「一邊一國」，主張台灣、[[china|中國]]一邊一國[^9]。
 
 2004年3月19日，陳水扁、呂秀蓮在臺南市掃街拜票時遭槍擊受輕傷，事件稱為319槍擊案[^11]。2004年3月20日總統選舉，陳水扁、呂秀蓮獲得647萬1,970票、得票率50.11%，以2萬9,518票差距擊敗連戰、宋楚瑜連任第11任總統[^10]。
 
@@ -77,7 +77,7 @@ export const chenShuiBianArticle: Article = {
 
 ## 選舉紀錄
 
-陳水扁主要選舉結果如下，總統選舉票數依中央選舉委員會資料，臺北市市長選舉票數依歷屆選舉結果整理[^6][^7][^19]。
+陳水扁主要選舉結果如下，總統選舉票數依[[central-election-commission|中央選舉委員會]]資料，臺北市市長選舉票數依歷屆選舉結果整理[^6][^7][^19]。
 
 | 年份 | 選舉 | 結果 |
 | --- | --- | --- |
@@ -90,25 +90,25 @@ export const chenShuiBianArticle: Article = {
 | 2004 | 總統選舉 | 647萬1,970票，得票率50.11%，連任 |
 `,
   sources: [
-    { title: '第10~11任 陳總統水扁先生', url: 'https://www.president.gov.tw/Page/87', publisher: '中華民國總統府', accessDate: '2026-12-16' },
+    { title: '第10~11任 陳總統水扁先生', url: 'https://www.president.gov.tw/Page/87', publisher: '中華民國[[presidential-office|總統府]]', accessDate: '2026-12-16' },
     { title: '陳水扁總統文物', url: 'https://ahonline.drnh.gov.tw/docs/zong/010.pdf', publisher: '國史館', accessDate: '2026-12-16' },
-    { title: '總統接受日本「共同通信社」專訪', url: 'https://www.president.gov.tw/NEWS/11445', publisher: '中華民國總統府', date: '2007-07-12', accessDate: '2026-12-16' },
+    { title: '總統接受[[japan|日本]]「共同通信社」專訪', url: 'https://www.president.gov.tw/NEWS/11445', publisher: '中華民國總統府', date: '2007-07-12', accessDate: '2026-12-16' },
     { title: '藍白分是一時？陳水扁預言「終歸會合」 籲民進黨靠自己', url: 'https://udn.com/news/story/124652/9729273?from=udn-catebreaknews_ch2', publisher: '聯合新聞網', accessDate: '2026-12-16' },
     { title: '名家現場／沒有馬特拉，我們自己拉—北捷三十年', url: 'https://www.ftnn.com.tw/news/528949', publisher: 'FTNN新聞網', accessDate: '2026-12-16' },
-    { title: '洋流帶起綠營氣勢　最強母雞沈伯洋雖敗猶榮', url: 'https://www.cna.com.tw/news/aipl/202611280186.aspx', publisher: '中央社', accessDate: '2026-12-16' },
+    { title: '洋流帶起綠營氣勢　最強母雞[[shen-pao-yang|沈伯洋]]雖敗猶榮', url: 'https://www.cna.com.tw/news/aipl/202611280186.aspx', publisher: '中央社', accessDate: '2026-12-16' },
     { title: '選舉資料庫', url: 'https://db.cec.gov.tw/Visual/President?dataLevel=N&legisId=00&typeId=ELC&subjectId=P0&themeId=bc69efc4ab84479137e749aac2078116', publisher: '中央選舉委員會', accessDate: '2026-12-16' },
     { title: '中華民國第十任總統、副總統就職慶祝大會', url: 'https://www.president.gov.tw/NEWS/6742', publisher: '中華民國總統府', date: '2000-05-20', accessDate: '2026-12-16' },
     { title: '不只九二共識 兩岸喊話這些名詞你都知道嗎', url: 'https://www.cna.com.tw/news/firstnews/201901025006.aspx', publisher: '中央社', date: '2019-01-02', accessDate: '2026-12-16' },
     { title: 'Campaign Special (Results ) - Chen overcomes the odds', url: 'https://www.taipeitimes.com/News/taiwan/archives/2004/03/21/2003107188', publisher: 'Taipei Times', date: '2004-03-21', accessDate: '2026-12-16' },
-    { title: '呂秀蓮提319疑點 侯友宜：若有新事證可重查', url: 'https://www.cna.com.tw/news/aipl/201803100137.aspx', publisher: '中央社', date: '2018-03-10', accessDate: '2026-12-16' },
+    { title: '呂秀蓮提319疑點 [[hou-yu-ih|侯友宜]]：若有新事證可重查', url: 'https://www.cna.com.tw/news/aipl/201803100137.aspx', publisher: '中央社', date: '2018-03-10', accessDate: '2026-12-16' },
     { title: '施明德從對抗威權到倒扁 永遠站執政者對立面', author: '林敬殷', url: 'https://www.cna.com.tw/news/aipl/202401150026.aspx', publisher: '中央社', date: '2024-01-15', accessDate: '2026-12-16' },
     { title: '國務機要費等案偵審大事記', author: '劉世怡', url: 'https://www.cna.com.tw/news/asoc/202207150056.aspx', publisher: '中央社', date: '2022-07-15', accessDate: '2026-12-16' },
-    { title: '101年度矚上重更二字第2號陳水扁等貪汙案件新聞稿', url: 'https://www.judicial.gov.tw/tw/cp-1888-678407-0d63c-1.html', publisher: '司法院', accessDate: '2026-12-16' },
+    { title: '101年度矚上重更二字第2號陳水扁等貪汙案件新聞稿', url: 'https://www.judicial.gov.tw/tw/cp-1888-678407-0d63c-1.html', publisher: '[[judicial-yuan|司法院]]', accessDate: '2026-12-16' },
     { title: '國民政府遷台後(2015.1.6～2015.12.31)-檢察制度世紀回顧', url: 'https://www.tph.moj.gov.tw/4421/4543/4549/29379/', publisher: '臺灣高等檢察署', accessDate: '2026-12-16' },
     { title: '陳水扁隨時可能猝死  獲准保外就醫', author: '蔡沛琪', url: 'https://www.cna.com.tw:443/news/asoc/201501050165.aspx', publisher: '中央社', date: '2015-01-05', accessDate: '2026-12-16' },
     { title: '一邊一國立委選舉失利 陳水扁宣布從此退出政壇', author: '葉素萍、陳朝福', url: 'https://www.cna.com.tw/news/firstnews/202001120044.aspx', publisher: '中央社', date: '2020-01-12', accessDate: '2026-12-16' },
     { title: '因應律師法 法務部廢止陳水扁等24人律師證書', author: '蕭博文', url: 'https://www.cna.com.tw/news/asoc/202112180024.aspx', publisher: '中央社', date: '2021-12-18', accessDate: '2026-12-16' },
-    { title: '統計年鑑 一般政務', url: 'https://ws.dgbas.gov.tw/win/dgbas03/ca/yearbook/data/pdf/ch16.pdf', publisher: '行政院主計總處', accessDate: '2026-12-16' },
+    { title: '統計年鑑 一般政務', url: 'https://ws.dgbas.gov.tw/win/dgbas03/ca/yearbook/data/pdf/ch16.pdf', publisher: '[[executive-yuan|行政院]]主計總處', accessDate: '2026-12-16' },
     { title: '陳水扁4件定讞弊案「有望特赦」免刑　仍有4案停止審理中', url: 'https://www.ettoday.net/amp/amp_news.php7?news_id=2739432', publisher: 'ETtoday新聞雲', accessDate: '2026-12-16' },
   ],
   relatedIds: [],

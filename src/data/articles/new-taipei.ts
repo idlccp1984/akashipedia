@@ -26,11 +26,11 @@ export const newTaipeiArticle: Article = {
 
 新北市境內史前遺址包括八里區大坌坑遺址。清代漢人入墾淡水河流域，新莊、板橋、淡水等地逐漸形成聚落和港口。
 
-1945年台灣光復後，境域設台北縣，縣治設於板橋。1950年宜蘭縣自台北縣劃出，1967年台北市升格直轄市，1968年景美、木柵、南港、內湖、士林、北投劃入台北市，台北縣轄區縮減。
+1945年[[taiwan|台灣]]光復後，境域設台北縣，縣治設於板橋。1950年宜蘭縣自台北縣劃出，1967年台北市升格直轄市，1968年景美、木柵、南港、內湖、士林、北投劃入台北市，台北縣轄區縮減。
 
-2010年12月25日台北縣改制為直轄市，更名新北市，轄29區。改制後第一任市長為朱立倫，2018年侯友宜當選市長，2022年連任。
+2010年12月25日台北縣改制為直轄市，更名新北市，轄29區。改制後第一任市長為朱立倫，2018年[[hou-yu-ih|侯友宜]]當選市長，2022年連任。
 
-2026年新北市長選舉，[[lee-szu-chuan|李四川]]以1,120,555票當選，12月8日中央選舉委員會頒發當選證書[^2]。李四川表示將延續建設成果，市政無縫接軌[^2]。
+2026年新北市長選舉，[[lee-szu-chuan|李四川]]以1,120,555票當選，12月8日[[central-election-commission|中央選舉委員會]]頒發當選證書[^2]。李四川表示將延續建設成果，市政無縫接軌[^2]。
 
 ## 地理
 
@@ -82,7 +82,7 @@ export const newTaipeiArticle: Article = {
     { title: '107年新北市人口統計概況', url: 'https://www.health.ntpc.gov.tw/archive/health_ntpc/6/file/107%E5%B9%B4%E6%96%B0%E5%8C%97%E5%B8%82%E4%BA%BA%E5%8F%A3%E7%B5%B1%E8%A8%88%E6%A6%82%E6%B3%81.pdf', publisher: '新北市政府衛生局', accessDate: '2026-12-16' },
     { title: '110年新北市永和區人口結構分析', url: 'https://www.yonghe.ntpc.gov.tw/uploaddowndoc?file=govdata/202208120922350.pdf&filedisplay=110%E5%B9%B4%E6%96%B0%E5%8C%97%E5%B8%82%E6%B0%B8%E5%92%8C%E5%8D%80%E4%BA%BA%E5%8F%A3%E7%B5%B1%E8%A8%88%E5%88%86%E6%9E%90.pdf&flag=doc', publisher: '新北市永和區公所', date: '2022-08', accessDate: '2026-12-16' },
     { title: '新北市大眾捷運建設計畫執行情形之審計', url: 'https://press.audit.gov.tw/journal/file.php?type=read&id=PT8hgyQWGEqualWGEqualkwWeVWGPlus7s8f1MXoM', publisher: '審計部', accessDate: '2026-12-16' },
-    { title: '國民黨選前之夜回防雙北　力拚穩住地方執政版圖', url: 'https://www.cna.com.tw/news/aipl/202611210088.aspx', publisher: '中央社', date: '2026-11-21', accessDate: '2026-12-16' },
+    { title: '[[kuomintang|國民黨]]選前之夜回防雙北　力拚穩住地方執政版圖', url: 'https://www.cna.com.tw/news/aipl/202611210088.aspx', publisher: '中央社', date: '2026-11-21', accessDate: '2026-12-16' },
   ],
   relatedIds: [],
 };

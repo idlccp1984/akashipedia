@@ -66,7 +66,7 @@ export const presidentialOfficeArticle: Article = {
 
 ## 建築
 
-總統府廳舍前身為日本時代的臺灣總督府，位於臺北市中正區，地址為重慶南路一段122號[^4][^5]。總督府新廳舍1912年6月動工，1915年6月主體建築完成並舉行上棟典禮，1919年3月全部完竣，工程費約280萬日圓[^4]。
+總統府廳舍前身為[[japan|日本]]時代的臺灣總督府，位於臺北市中正區，地址為重慶南路一段122號[^4][^5]。總督府新廳舍1912年6月動工，1915年6月主體建築完成並舉行上棟典禮，1919年3月全部完竣，工程費約280萬日圓[^4]。
 
 ### 設計
 
@@ -84,11 +84,11 @@ export const presidentialOfficeArticle: Article = {
 
 ## 現況
 
-2024年5月20日，[[lai-ching-te|賴清德]]和蕭美琴在總統府大禮堂宣誓就職，成為中華民國第16任總統和副總統，賴清德從立法院院長韓國瑜手中接受中華民國之璽、榮典之璽、總統之印和總統之章[^11][^13]。卸任總統[[tsai-ing-wen|蔡英文]]在典禮結束後離開總統府，結束8年任期[^11][^13]。總統府簡介記載，賴清德2024年5月宣誓就任第16任總統[^16]。
+2024年5月20日，[[lai-ching-te|賴清德]]和[[hsiao-bi-khim|蕭美琴]]在總統府大禮堂宣誓就職，成為中華民國第16任總統和副總統，賴清德從立法院院長[[han-kuo-yu|韓國瑜]]手中接受中華民國之璽、榮典之璽、總統之印和總統之章[^11][^13]。卸任總統[[tsai-ing-wen|蔡英文]]在典禮結束後離開總統府，結束8年任期[^11][^13]。總統府簡介記載，賴清德2024年5月宣誓就任第16任總統[^16]。
 
 2024年5月20日，賴清德簽署就任後第一份人事命令，任命潘孟安為總統府秘書長，並主持潘孟安宣誓典禮，副總統蕭美琴在場觀禮[^12]。2026年5月20日賴清德發表執政兩周年談話時，副總統蕭美琴、總統府秘書長潘孟安、副秘書長何志偉和鄭俊昇在場陪同[^15]。`,
   sources: [
-    { title: '中華民國成立與孫中山任臨時大總統', url: 'https://chiculture.org.hk/tc/photo-story/2158', publisher: '中國文化研究院', accessDate: '2026-12-16' },
+    { title: '中華民國成立與孫中山任臨時大總統', url: 'https://chiculture.org.hk/tc/photo-story/2158', publisher: '[[china|中國]]文化研究院', accessDate: '2026-12-16' },
     { title: '第1~5任 蔣總統中正先生', url: 'https://www.president.gov.tw/Page/83', publisher: '中華民國總統府', accessDate: '2026-12-16' },
     { title: '中華民國總統府組織法', url: 'https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0010012', publisher: '全國法規資料庫', accessDate: '2026-12-16' },
     { title: '建築沿革', url: 'https://www.president.gov.tw/Page/89', publisher: '中華民國總統府', accessDate: '2026-12-16' },
@@ -99,7 +99,7 @@ export const presidentialOfficeArticle: Article = {
     { title: '國家安全會議組織法', url: 'https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0010021', publisher: '全國法規資料庫', accessDate: '2026-12-16' },
     { title: '參觀時間', url: 'https://www.president.gov.tw/Page/6', publisher: '中華民國總統府', accessDate: '2026-12-16' },
     { title: '中華民國第16任總統副總統宣誓就職典禮', url: 'https://www.president.gov.tw/NEWS/28424', publisher: '中華民國總統府', date: '2024-05-20', accessDate: '2026-12-16' },
-    { title: '總統主持行政院院長暨總統府、國家安全會議秘書長與行政院副院長暨行政院、考試院各部會首長及國史館長宣誓典禮', url: 'https://www.president.gov.tw/NEWS/28425', publisher: '中華民國總統府', date: '2024-05-20', accessDate: '2026-12-16' },
+    { title: '總統主持行政院院長暨總統府、國家安全會議秘書長與行政院副院長暨行政院、[[examination-yuan|考試院]]各部會首長及國史館長宣誓典禮', url: 'https://www.president.gov.tw/NEWS/28425', publisher: '中華民國總統府', date: '2024-05-20', accessDate: '2026-12-16' },
     { title: '賴清德蕭美琴宣誓就任正副總統 韓國瑜授予國璽', url: 'https://www.cna.com.tw/news/aipl/202405200022.aspx', author: '陳俊華、吳昇鴻', publisher: '中央社', date: '2024-05-20', accessDate: '2026-12-16' },
     { title: 'Chieh Shou Hall Renamed Presidential Building', url: 'https://english.president.gov.tw/NEWS/2234', publisher: '中華民國總統府', date: '2006-03-25', accessDate: '2026-12-16' },
     { title: '總統發表執政兩周年談話', url: 'https://www.president.gov.tw/NEWS/40060', publisher: '中華民國總統府', date: '2026-05-20', accessDate: '2026-12-16' },

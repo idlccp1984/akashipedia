@@ -68,17 +68,17 @@ export const taiwanArticle: Article = {
 
 ### 外交
 
-2024年諾魯斷交後，中華民國邦交國降為12個[^11][^12]。史瓦帝尼是台灣在非洲唯一的邦交國，巴拉圭是台灣在南美洲唯一的邦交國[^11]。外交部次長陳明祺表示，宏都拉斯新政府希望台灣先稍安勿躁，美國等國家在協助台宏復交[^11]。
+2024年諾魯斷交後，中華民國邦交國降為12個[^11][^12]。史瓦帝尼是台灣在非洲唯一的邦交國，巴拉圭是台灣在南美洲唯一的邦交國[^11]。外交部次長陳明祺表示，宏都拉斯新政府希望台灣先稍安勿躁，[[united-states|美國]]等國家在協助台宏復交[^11]。
 
 ## 經濟
 
 ### 總體
 
-貨幣為[[new-taiwan-dollar|新臺幣]][^1]。行政院主計總處公布，2025年經濟成長率概估為8.63%，人均國內生產毛額為39,477美元[^13]。2025年第四季商品出口值為1,881億美元，人工智慧需求帶動電子零組件和資通訊產品出口成長[^13]。
+貨幣為[[new-taiwan-dollar|新臺幣]][^1]。行政院主計總處公布，2025年經濟成長率概估為8.63%，人均國內生產毛額為39,477美元[^13]。2025年第四季商品出口值為1,881億美元，[[artificial-intelligence|人工智慧]]需求帶動電子零組件和資通訊產品出口成長[^13]。
 
 ### 半導體
 
-[[tsmc|台積電]]2022年在臺南科學園區舉行3奈米量產暨擴廠典禮，經濟部稱3奈米為全球最先進半導體製程[^14]。經濟部推估，2030年台灣仍掌握台積電約85%的先進製程產能，2036年比例維持在80%左右[^15]。
+[[tsmc|台積電]]2022年在臺南科學園區舉行3奈米量產暨擴廠典禮，經濟部稱3奈米為全球最先進[[semiconductor|半導體]]製程[^14]。經濟部推估，2030年台灣仍掌握台積電約85%的先進製程產能，2036年比例維持在80%左右[^15]。
 
 ## 人口
 
@@ -97,9 +97,9 @@ export const taiwanArticle: Article = {
     { title: '玉山國家公園計畫第2次通盤檢討計畫書（山岳水系）', url: 'https://www.ysnp.gov.tw/UploadPlugin?file=ynCIooBCZVJClS8V7zpoVsCxC%2BmRsYsBz81bE1NTc%2BYkpctV59Peg2ceBW5JcrWuEY3svBYqL64NhsBGSNX7xw%3D%3D&Caption=%E7%8E%89%E5%B1%B1%E5%9C%8B%E5%AE%B6%E5%85%AC%E5%9C%92%E8%A8%88%E7%95%AB%E7%AC%AC2%E6%AC%A1%E9%80%9A%E7%9B%A4%E6%AA%A2%E8%A8%8E%E8%A8%8E%E8%A8%88%E7%95%AB%E6%9B%B8', publisher: '玉山國家公園管理處', date: '2004-09', accessDate: '2026-12-16' },
     { title: '縣市合併改制與地方制度法修法公聽會內政部報告', url: 'https://lis.ly.gov.tw/pubhearc/ttsbooki?N138823:0144-0204:_self', publisher: '立法院', date: '2022-01-14', accessDate: '2026-12-16' },
     { title: '從福爾摩沙到現代：台灣被誰佔領過？', url: 'https://uptogo.com.tw/%e6%ad%b7%e5%8f%b2/%e5%8f%b0%e7%81%a3%e6%ad%b7%e5%8f%b2/%e5%8f%b0%e7%81%a3%e8%a2%ab%e8%aa%b0%e4%bd%94%e9%a0%98%e9%81%8e%ef%bc%9f/', publisher: 'UpToGo', accessDate: '2026-12-16' },
-    { title: '副總統出席「國家認同之文化論述學術研討會」', url: 'https://www.president.gov.tw/NEWS/10494', publisher: '中華民國總統府', date: '2006-06-10', accessDate: '2026-12-16' },
+    { title: '副總統出席「國家認同之文化論述學術研討會」', url: 'https://www.president.gov.tw/NEWS/10494', publisher: '中華民國[[presidential-office|總統府]]', date: '2006-06-10', accessDate: '2026-12-16' },
     { title: '中央政府-政府組織-中華民國簡介', url: 'https://www.president.gov.tw/Page/105', publisher: '中華民國總統府', accessDate: '2026-12-16' },
-    { title: '台北市長選舉投票率72.14%　蔣萬安78萬1665票當選', url: 'https://www.cna.com.tw/news/aipl/202611280237.aspx', author: '楊淑閔', publisher: '中央社', date: '2026-11-28', accessDate: '2026-12-16' },
+    { title: '台北市長選舉投票率72.14%　[[chiang-wan-an|蔣萬安]]78萬1665票當選', url: 'https://www.cna.com.tw/news/aipl/202611280237.aspx', author: '楊淑閔', publisher: '中央社', date: '2026-11-28', accessDate: '2026-12-16' },
     { title: '賴清德出訪史瓦帝尼受阻！台灣守得住「非洲唯一」邦交國嗎？', url: 'https://www.cw.com.tw/article/5140733', publisher: '天下雜誌', date: '2026', accessDate: '2026-12-16' },
     { title: '邦交國大酋長辭世！享壽81歲　外交部證實', url: 'https://news.tvbs.com.tw/politics/4006149', publisher: 'TVBS新聞網', date: '2026-08-12', accessDate: '2026-12-16' },
     { title: '主計總處：台灣去年GDP成長率 概估8.63％', url: 'https://news.m.pchome.com.tw/finance/nownews/20260130/index-76976425042601207003.html', publisher: 'NOWnews今日新聞', date: '2026-01-30', accessDate: '2026-12-16' },

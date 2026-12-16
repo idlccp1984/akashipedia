@@ -28,13 +28,13 @@ export const largeLanguageModelArticle: Article = {
 
 2013年，托馬斯·米科洛夫等人提出word2vec方法，用淺層[[neural-network|神經網路]]從16億個詞的資料集學習詞向量，訓練時間不到一天，詞向量能呈現詞彙間的語義關係[^1]。詞嵌入把詞彙轉換成連續向量，成為後續神經語言模型的基礎組件[^1]。
 
-2017年，Google研究人員發表〈Attention Is All You Need〉，提出完全依賴注意力機制的[[transformer|Transformer]]架構，捨棄遞迴和卷積運算，訓練平行化程度大幅提高[^2]。Transformer在WMT 2014英德翻譯任務取得28.4 BLEU分數，英法翻譯任務取得41.0 BLEU分數[^2]。
+2017年，[[google|Google]]研究人員發表〈Attention Is All You Need〉，提出完全依賴注意力機制的[[transformer|Transformer]]架構，捨棄遞迴和卷積運算，訓練平行化程度大幅提高[^2]。Transformer在WMT 2014英德翻譯任務取得28.4 BLEU分數，英法翻譯任務取得41.0 BLEU分數[^2]。
 
 ### 預訓練模型
 
-2018年，Google發布BERT，採用僅編碼器的Transformer，以遮罩語言模型目標進行雙向預訓練，BERT-Base含1.1億個參數，BERT-Large含3.4億個參數[^3]。BERT預訓練語料包含BooksCorpus和英文維基百科文本，合計約33億個詞[^3]。
+2018年，Google發布BERT，採用僅編碼器的Transformer，以遮罩語言模型目標進行雙向預訓練，BERT-Base含1.1億個參數，BERT-Large含3.4億個參數[^3]。BERT預訓練語料包含BooksCorpus和英文[[wikipedia|維基百科]]文本，合計約33億個詞[^3]。
 
-2019年，OpenAI發布GPT-2，最大版本含15億個參數，以40GB網路文本組成的WebText資料集訓練，目標為預測下一個詞[^4]。GPT-2未經任務專屬訓練便能執行閱讀理解、翻譯、摘要和問答，呈現零樣本任務遷移能力[^4]。
+2019年，[[openai|OpenAI]]發布GPT-2，最大版本含15億個參數，以40GB網路文本組成的WebText資料集訓練，目標為預測下一個詞[^4]。GPT-2未經任務專屬訓練便能執行閱讀理解、翻譯、摘要和問答，呈現零樣本任務遷移能力[^4]。
 
 2020年，OpenAI發表GPT-3，參數量達1,750億個，是當時最大非稀疏語言模型的10倍，訓練文本約3,000億個詞元[^6]。GPT-3在少樣本設定下執行翻譯、問答和完形填空等任務，提示中的任務說明和範例取代參數更新[^6]。
 
@@ -42,7 +42,7 @@ export const largeLanguageModelArticle: Article = {
 
 2022年11月30日，OpenAI發布[[chatgpt|ChatGPT]]研究預覽版，模型由GPT-3.5系列微調而成，採用人類回饋強化學習訓練對話行為[^17]。2023年3月，OpenAI發表GPT-4，模型接受影像和文本輸入並產生文本輸出，參數量和訓練細節未公開[^14]。
 
-2023年2月，Meta發布LLaMA系列，參數量介於70億至650億個，全部以公開資料集訓練，模型權重開放給研究社群[^13]。LLaMA-13B在多數基準上超過1,750億參數的GPT-3，LLaMA-65B表現接近Chinchilla-70B和PaLM-540B[^13]。
+2023年2月，[[meta-platforms|Meta]]發布LLaMA系列，參數量介於70億至650億個，全部以公開資料集訓練，模型權重開放給研究社群[^13]。LLaMA-13B在多數基準上超過1,750億參數的GPT-3，LLaMA-65B表現接近Chinchilla-70B和PaLM-540B[^13]。
 
 2025年1月，DeepSeek發布DeepSeek-R1，模型總參數量6,710億個，每個詞元啟用370億個參數，採用混合專家架構[^16]。DeepSeek-R1以強化學習訓練推理能力，獎勵訊號來自答案正確性檢查，推理表現接近OpenAI o1[^16]。
 

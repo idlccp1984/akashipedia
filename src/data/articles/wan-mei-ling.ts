@@ -29,7 +29,7 @@ export const wanMeiLingArticle: Article = {
 
 ### 學歷
 
-[[legislative-yuan|立法院]]委員資料列出萬美玲的學歷為[[national-chengchi-university|國立政治大學]]行政管理碩士、美國明尼蘇達州立曼徹普立敦大學[^1]。萬美玲另有廣州暨南大學國際關係研究所碩士學歷[^2]。
+[[legislative-yuan|立法院]]委員資料列出萬美玲的學歷為[[national-chengchi-university|國立政治大學]]行政管理碩士、[[united-states|美國]]明尼蘇達州立曼徹普立敦大學[^1]。萬美玲另有廣州暨南大學國際關係研究所碩士學歷[^2]。
 
 ### 社團
 
@@ -47,9 +47,9 @@ export const wanMeiLingArticle: Article = {
 
 ## 立法委員
 
-2020年立法委員選舉，萬美玲代表中國國民黨參選桃園市第四選舉區，以102,763票、得票率49.11%擊敗尋求連任的[[democratic-progressive-party|民主進步黨]]籍立法委員[[cheng-pao-ching|鄭寶清]]，鄭寶清獲得97,316票[^6]。萬美玲2020年2月1日就任第10屆立法委員，選區涵蓋桃園區多數里別[^6][^8]。
+2020年立法委員選舉，萬美玲代表[[china|中國]]國民黨參選桃園市第四選舉區，以102,763票、得票率49.11%擊敗尋求連任的[[democratic-progressive-party|民主進步黨]]籍立法委員[[cheng-pao-ching|鄭寶清]]，鄭寶清獲得97,316票[^6]。萬美玲2020年2月1日就任第10屆立法委員，選區涵蓋桃園區多數里別[^6][^8]。
 
-2024年立法委員選舉，萬美玲以119,430票、得票率55.46%連任，擊敗民主進步黨候選人[[fan-kang-hsiang|范綱祥]]，范綱祥獲得83,183票[^8]。中央選舉委員會公告第11屆立法委員當選人名單，桃園市第4選舉區當選人為萬美玲，得票119,430票[^7]。
+2024年立法委員選舉，萬美玲以119,430票、得票率55.46%連任，擊敗民主進步黨候選人[[fan-kang-hsiang|范綱祥]]，范綱祥獲得83,183票[^8]。[[central-election-commission|中央選舉委員會]]公告第11屆立法委員當選人名單，桃園市第4選舉區當選人為萬美玲，得票119,430票[^7]。
 
 萬美玲在立法院長期參加[[education-and-culture-committee|教育及文化委員會]]，第11屆第2會期擔任召集委員，第11屆第5會期轉至交通委員會[^1][^10]。萬美玲曾任中國國民黨立法院黨團書記長，2024年2月列名第11屆第1會期黨團副書記長八人名單[^2][^9]。
 
@@ -107,14 +107,14 @@ export const wanMeiLingArticle: Article = {
 選舉紀錄顯示萬美玲2018年以全市最高票連任市議員，2020年、2024年兩度贏得桃園市第四選舉區立法委員選舉[^4][^6][^8]。`,
   sources: [
     { title: '立法院全球資訊網－Wan, Mei-Ling', url: 'https://www.ly.gov.tw/Pages/List.aspx?nodeid=55263', publisher: '立法院', accessDate: '2026-12-16' },
-    { title: '萬美玲：賴清德態度硬　不看好陸生陸客來台', url: 'https://www.ly.gov.tw/Pages/Detail.aspx?nodeid=54529&pid=240904', publisher: '立法院', accessDate: '2026-12-16' },
+    { title: '萬美玲：[[lai-ching-te|賴清德]]態度硬　不看好陸生陸客來台', url: 'https://www.ly.gov.tw/Pages/Detail.aspx?nodeid=54529&pid=240904', publisher: '立法院', accessDate: '2026-12-16' },
     { title: '親民黨九十一年鄉鎮市長、縣市議員選舉當選名單', url: 'https://www.pfp.org.tw/TW/News/ugC_News_Detail.asp?hidNewsCatID=4&hidNewsID=113', publisher: '親民黨中央黨部', date: '2002-01-26', accessDate: '2026-12-16' },
     { title: '《桃園》顏值有加分？議員選將朱珍瑤、萬美玲拿高票', url: 'https://news.ltn.com.tw/news/local/paper/1249689', author: '李容萍', publisher: '自由時報', date: '2018-11-27', accessDate: '2026-12-16' },
     { title: '鄭寶清連任保衛戰　最高票議員萬美玲盼收復失土', url: 'https://www.cna.com.tw/news/aipl/201911100022.aspx', publisher: '中央社', date: '2019-11-10', accessDate: '2026-12-16' },
     { title: '藍桃園戰將萬美玲拉下鄭寶清：要更能跟年輕人對話', url: 'https://www.chinatimes.com/realtimenews/20200112001361-260407', publisher: '中時新聞網', date: '2020-01-12', accessDate: '2026-12-16' },
-    { title: '中央選舉委員會公告第11屆立法委員選舉當選人名單', url: 'https://gazette.nat.gov.tw/EG_FileManager/eguploadpub/eg030015/ch02/type3/gov15/num4/Eg.pdf', publisher: '行政院公報', date: '2024-01-22', accessDate: '2026-12-16' },
+    { title: '中央選舉委員會公告第11屆立法委員選舉當選人名單', url: 'https://gazette.nat.gov.tw/EG_FileManager/eguploadpub/eg030015/ch02/type3/gov15/num4/Eg.pdf', publisher: '[[executive-yuan|行政院]]公報', date: '2024-01-22', accessDate: '2026-12-16' },
     { title: '桃園市立委綠營全軍覆沒　藍營6席「全壘打」', url: 'https://news.ltn.com.tw/amp/news/Taoyuan/breakingnews/4551687', publisher: '自由時報', date: '2024-01-13', accessDate: '2026-12-16' },
-    { title: '國民黨團公布副書記長　王鴻薇徐巧芯等5女立委入列', url: 'https://www.cna.com.tw/news/aipl/202402260035.aspx', author: '王承中', publisher: '中央社', date: '2024-02-26', accessDate: '2026-12-16' },
+    { title: '國民黨團公布副書記長　王鴻薇[[hsu-chiao-hsin|徐巧芯]]等5女立委入列', url: 'https://www.cna.com.tw/news/aipl/202402260035.aspx', author: '王承中', publisher: '中央社', date: '2024-02-26', accessDate: '2026-12-16' },
     { title: '萬美玲立法委員評鑑資料', url: 'https://ccw.org.tw/assess/46/legislator/398', publisher: '公民監督國會聯盟', accessDate: '2026-12-16' },
     { title: '國民黨宣布新人事　連勝武任KMT Studio召集人', url: 'https://www.cna.com.tw/news/aipl/202512030206.aspx', publisher: '中央社', date: '2025-12-03', accessDate: '2026-12-16' },
     { title: '出任國民黨副祕書長兼婦女部主任　萬美玲：打造最溫暖的女力平台', url: 'https://news.ltn.com.tw/news/politics/breakingnews/5266816', author: '鄭淑婷、林欣漢', publisher: '自由時報', date: '2025-12-03', accessDate: '2026-12-16' },

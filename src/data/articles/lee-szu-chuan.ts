@@ -27,7 +27,7 @@ export const leeSzuChuanArticle: Article = {
 
 ### 早年
 
-李四川出生於[[pingtung-county|屏東縣]]琉球鄉漁村，父親出海捕魚維生，家中七個小孩由母親撫養長大[^10]。李四川國中畢業後到台灣本島就讀岡山農工電工科，靠學習水電配線、寒暑假打工籌學費，考取工業配電證照[^11]。
+李四川出生於[[pingtung-county|屏東縣]]琉球鄉漁村，父親出海捕魚維生，家中七個小孩由母親撫養長大[^10]。李四川國中畢業後到[[taiwan|台灣]]本島就讀岡山農工電工科，靠學習水電配線、寒暑假打工籌學費，考取工業配電證照[^11]。
 
 ## 副市長
 
@@ -45,20 +45,20 @@ export const leeSzuChuanArticle: Article = {
 
 ### 結果
 
-2026年11月28日新北市市長選舉，李四川得票112萬555票，得票率51.21%，擊敗民進黨[[su-chiao-hui|蘇巧慧]]的105萬5,630票、48.25%[^9]。新任縣市首長任期4年，預計12月25日就職[^9]。2026年11月2日，蔣萬安和李四川合體造勢，蔣萬安表示李四川在公館圓環拆除工程每天在現場監督協調，北市府把60天工期縮短至17天[^15]。
+2026年11月28日新北市市長選舉，李四川得票112萬555票，得票率51.21%，擊敗[[democratic-progressive-party|民進黨]][[su-chiao-hui|蘇巧慧]]的105萬5,630票、48.25%[^9]。新任縣市首長任期4年，預計12月25日就職[^9]。2026年11月2日，蔣萬安和李四川合體造勢，蔣萬安表示李四川在公館圓環拆除工程每天在現場監督協調，北市府把60天工期縮短至17天[^15]。
 
 ## 選舉紀錄
 
 | 年度 | 選舉 | 政黨 | 得票數 | 得票率 | 結果 |
 | --- | --- | --- | --- | --- | --- |
-| 2026 | 新北市市長 | 中國國民黨 | 1,120,555 | 51.21% | 當選 |`,
+| 2026 | 新北市市長 | [[china|中國]]國民黨 | 1,120,555 | 51.21% | 當選 |`,
   sources: [
     { title: '新北李四川宣布當選》副市長專業戶站上第一線', url: 'https://www.cw.com.tw/article/5143656', publisher: '天下雜誌', accessDate: '2026-12-16' },
     { title: '工地主任變北市副市長，連綠營都說他沒色彩', url: 'https://www.cw.com.tw/article/5124206', publisher: '天下雜誌', accessDate: '2026-12-16' },
     { title: '從工地走向市長選戰　李四川的硬派人生', url: 'https://news.cts.com.tw/cna/local/202611/202611163101459.html', publisher: '華視新聞網', date: '2026-11-16', accessDate: '2026-12-16' },
     { title: '李四川表態參選新北市長　2月底辭台北市副市長', url: 'https://www.cna.com.tw/news/aipl/202602110206.aspx', publisher: '中央社', date: '2026-02-11', accessDate: '2026-12-16' },
     { title: '國民黨提名李四川選新北市長　宜蘭縣推吳宗憲、翁壽良選嘉義市', url: 'https://www.cna.com.tw/news/aipl/202603110228.aspx?topic=3398', publisher: '中央社', date: '2026-03-11', accessDate: '2026-12-16' },
-    { title: '侯友宜固樁+新北藍白合+雙北連線　3力量匯流促李四川驚險逆轉勝', url: 'https://www.ettoday.net/news/20261128/3276035.htm', publisher: 'ETtoday新聞雲', date: '2026-11-28', accessDate: '2026-12-16' },
+    { title: '[[hou-yu-ih|侯友宜]]固樁+新北藍白合+雙北連線　3力量匯流促李四川驚險逆轉勝', url: 'https://www.ettoday.net/news/20261128/3276035.htm', publisher: 'ETtoday新聞雲', date: '2026-11-28', accessDate: '2026-12-16' },
     { title: '李四川發表軌道建設「123」　打造30分鐘雙北核心生活圈', url: 'https://news.tvbs.com.tw/politics/4006060', publisher: 'TVBS新聞網', date: '2026-08-12', accessDate: '2026-12-16' },
     { title: '2026新北市長政見比較》李四川、蘇巧慧交通、都更、福利政策一次看', url: 'https://www.businessweekly.com.tw/focus/blog/3023603', publisher: '商業周刊', accessDate: '2026-12-16' },
     { title: '2026新北市長選舉開票結果出爐！李四川勝選', url: 'https://news.tvbs.com.tw/politics/4055063', publisher: 'TVBS新聞網', date: '2026-11-28', accessDate: '2026-12-16' },

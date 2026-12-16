@@ -53,4 +53,8 @@ export const didYouKnowData: DidYouKnowItem[] = [
   { articleId: 'taoyuan-city-council', fact: '桃園市議會第四屆議員65席，2026年選舉藍綠均未過半，民眾黨首度進入議會。', category: '政治' },
   { articleId: 'tsmc', fact: '台積電1987年成立，2奈米製程於2025年第4季量產。', category: '科技' },
   { articleId: 'openai', fact: 'OpenAI 2015年創辦，2025年10月重組為公益公司。', category: '科技' },
+  { articleId: 'yasaihime', fact: '菜姬是台灣大嘴鳥虛擬YouTuber，2021年2月1日初配信，2026年轉回個人勢。', category: '文化' },
+  { articleId: 'thinking-taiwan', fact: '想想論壇2012年8月5日上線，2025年10月改版重啟。', category: '媒體' },
+  { articleId: 'threads', fact: 'Threads上線5天註冊破1億，台灣使用者暱稱它為「脆」。', category: '科技' },
+  { articleId: 'wikipedia', fact: '維基百科2026年1月公布逾6,500萬條目、300多種語言。', category: '科技' },
 ];

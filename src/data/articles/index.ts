@@ -75,6 +75,58 @@ import { taoyuanCityCouncilArticle } from './taoyuan-city-council';
 import { tsmcArticle } from './tsmc';
 import { openaiArticle } from './openai';
 
+import { yasaihimeArticle } from './yasaihime';
+
+import { audreyTangArticle } from './audrey-tang';
+
+import { jensenHuangArticle } from './jensen-huang';
+
+import { morrisChangArticle } from './morris-chang';
+
+import { koWenJeArticle } from './ko-wen-je';
+
+import { houYuIhArticle } from './hou-yu-ih';
+
+import { luShiowYenArticle } from './lu-shiow-yen';
+
+import { chenChiMaiArticle } from './chen-chi-mai';
+
+import { hsiaoBiKhimArticle } from './hsiao-bi-khim';
+
+import { choJungTaiArticle } from './cho-jung-tai';
+
+import { chengLiWunArticle } from './cheng-li-wun';
+
+import { virtualYoutuberArticle } from './virtual-youtuber';
+
+import { thinkingTaiwanArticle } from './thinking-taiwan';
+
+import { threadsArticle } from './threads';
+
+import { facebookArticle } from './facebook';
+
+import { instagramArticle } from './instagram';
+
+import { metaPlatformsArticle } from './meta-platforms';
+
+import { chinaArticle } from './china';
+
+import { unitedStatesArticle } from './united-states';
+
+import { japanArticle } from './japan';
+
+import { googleArticle } from './google';
+
+import { appleArticle } from './apple';
+
+import { microsoftArticle } from './microsoft';
+
+import { wikipediaArticle } from './wikipedia';
+
+import { chatgptArticle } from './chatgpt';
+
+import { semiconductorArticle } from './semiconductor';
+
 export const articles: Article[] = [
   taiwanArticle,
   taiwanMdArticle,
@@ -126,4 +178,30 @@ export const articles: Article[] = [
   taoyuanCityCouncilArticle,
   tsmcArticle,
   openaiArticle,
+  yasaihimeArticle,
+  audreyTangArticle,
+  jensenHuangArticle,
+  morrisChangArticle,
+  koWenJeArticle,
+  houYuIhArticle,
+  luShiowYenArticle,
+  chenChiMaiArticle,
+  hsiaoBiKhimArticle,
+  choJungTaiArticle,
+  chengLiWunArticle,
+  virtualYoutuberArticle,
+  thinkingTaiwanArticle,
+  threadsArticle,
+  facebookArticle,
+  instagramArticle,
+  metaPlatformsArticle,
+  chinaArticle,
+  unitedStatesArticle,
+  japanArticle,
+  googleArticle,
+  appleArticle,
+  microsoftArticle,
+  wikipediaArticle,
+  chatgptArticle,
+  semiconductorArticle,
 ];
