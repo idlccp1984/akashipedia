@@ -16,7 +16,7 @@ export function updateDocumentSeo({
   type = 'website',
   publishedTime,
 }: SeoOptions) {
-  const baseTitle = '阿卡西百科';
+  const baseTitle = '阿卡西百科（測試版）';
   const fullTitle = title ? `${title} – ${baseTitle}` : `${baseTitle} – 基於事實與客觀底線的自由民主百科全書`;
   const metaDesc =
     description ||

@@ -11,7 +11,7 @@ export function Footer({ onNavigate }: FooterProps) {
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <span className="font-serif font-bold text-neutral-900 dark:text-neutral-100 text-sm whitespace-nowrap shrink-0">
-              阿卡西百科
+              阿卡西百科<span className="ml-1.5 align-middle rounded-full bg-amber-100 dark:bg-amber-500/15 px-1.5 py-0.5 font-sans text-[10px] font-semibold leading-none text-amber-800 dark:text-amber-300">測試版</span>
             </span>
             <span className="text-xs text-neutral-400">· 收錄多元內容與自由民主價值觀的線上百科</span>
           </div>
@@ -57,6 +57,9 @@ export function Footer({ onNavigate }: FooterProps) {
         </div>
 
         <div className="pt-4 border-t border-neutral-100 dark:border-neutral-800 text-[11px] text-neutral-400 space-y-1">
+          <p>
+            本站目前為測試版本，條目內容持續修訂與查證中。
+          </p>
           <p>
             文字內容遵循知識共享 署名-相同方式共享 4.0 協議 (CC BY-SA 4.0)；所有引用之新聞與文獻來源版權歸原機構所有。
           </p>

@@ -266,7 +266,7 @@ export function PortalHome({
             </svg>
             <div className="text-left">
               <h1 className="text-2xl sm:text-3xl font-serif font-bold text-neutral-900 dark:text-neutral-50 tracking-tight leading-none">
-                阿卡西百科
+                阿卡西百科<span className="ml-1.5 align-middle rounded-full bg-amber-100 dark:bg-amber-500/15 px-1.5 py-0.5 font-sans text-[10px] font-semibold leading-none text-amber-800 dark:text-amber-300">測試版</span>
               </h1>
               <p className="text-xs text-neutral-600 dark:text-neutral-300 mt-1.5 tabular-nums tracking-wide">
                 基於事實與客觀底線的自由民主百科 · {articles.length} 篇條目

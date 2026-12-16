@@ -67,7 +67,7 @@ export function Header({
             }}
             className="text-lg font-serif font-bold tracking-tight text-neutral-900 dark:text-neutral-50 hover:text-blue-700 dark:hover:text-blue-400 transition-colors whitespace-nowrap shrink-0"
           >
-            阿卡西百科
+            阿卡西百科<span className="ml-1.5 align-middle rounded-full bg-amber-100 dark:bg-amber-500/15 px-1.5 py-0.5 font-sans text-[10px] font-semibold leading-none text-amber-800 dark:text-amber-300">測試版</span>
           </a>
         </div>
 
