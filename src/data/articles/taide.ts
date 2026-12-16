@@ -70,7 +70,7 @@ TAIDE模型可部署於政府機關和企業的內部系統，資料不外流至
     { title: 'TAIDE 模型釋出', url: 'https://taide.tw/index/model', publisher: '國家實驗研究院', accessDate: '2026-12-16' },
     { title: '吳政忠：台版AI TAIDE 7B商用版 4月中旬開源', url: 'https://www.thenewslens.com/article/200465', publisher: '關鍵評論網', date: '2024-03-25', accessDate: '2026-12-16' },
     { title: 'TAIDE 計畫介紹', url: 'https://taide.tw/index/intro', publisher: '國家實驗研究院', accessDate: '2026-12-16' },
-    { title: '台版[[chatgpt|ChatGPT]] TAIDE開源2週下載逾6千次 拚台客語資料訓練', url: 'https://www.rti.org.tw/news?uid=3&pid=58707', publisher: '中央廣播電臺', date: '2024-05-03', accessDate: '2026-12-16' },
+    { title: '台版ChatGPT TAIDE開源2週下載逾6千次 拚台客語資料訓練', url: 'https://www.rti.org.tw/news?uid=3&pid=58707', publisher: '中央廣播電臺', date: '2024-05-03', accessDate: '2026-12-16' },
     { title: '台版ChatGPT「TAIDE」開源2週下載逾6千次！國研院：拚台、客語資料訓練', url: 'http://www.fountmedia.io/article/221586', author: '張璦', publisher: '放言', date: '2024-05-03', accessDate: '2026-12-16' },
     { title: 'TAIDE LX-7B 模型卡', url: 'https://huggingface.co/taide/TAIDE-LX-7B', publisher: 'Hugging Face', accessDate: '2026-12-16' },
     { title: 'Llama3-TAIDE-LX-8B 模型卡', url: 'https://huggingface.co/taide/Llama3-TAIDE-LX-8B', publisher: 'Hugging Face', accessDate: '2026-12-16' },

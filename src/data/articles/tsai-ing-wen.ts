@@ -142,7 +142,7 @@ export const tsaiIngWenArticle: Article = {
   sources: [
     { title: '現階段政府兩岸政策：和平善意 以民為先', url: 'http://ws.mac.gov.tw/001/Upload/OldFile/public/MMO/RPIR/book604.pdf', publisher: '行政院大陸委員會', date: '2016-11', accessDate: '2026-12-16' },
     { title: '蔡總統817萬票連任設下小英障礙 創多項紀錄', url: 'https://www.cna.com.tw/news/firstnews/202001120016.aspx', publisher: '中央社', date: '2020-01-12', accessDate: '2026-12-16' },
-    { title: '第14任總統副總統選舉', url: 'https://db.cec.gov.tw/ElecTable/Election/ElecTickets?dataType=tickets&typeId=ELC&subjectId=P0&legisId=00&themeId=61b4dda0ebac3332203ef3729a9a0ada&dataLevel=N&prvCode=00&cityCode=000&areaCode=00&deptCode=000&liCode=0000', publisher: '[[central-election-commission|中央選舉委員會]]', accessDate: '2026-12-16' },
+    { title: '第14任總統副總統選舉', url: 'https://db.cec.gov.tw/ElecTable/Election/ElecTickets?dataType=tickets&typeId=ELC&subjectId=P0&legisId=00&themeId=61b4dda0ebac3332203ef3729a9a0ada&dataLevel=N&prvCode=00&cityCode=000&areaCode=00&deptCode=000&liCode=0000', publisher: '中央選舉委員會', accessDate: '2026-12-16' },
     { title: '從太陽花到2020年台灣大選：時代結構、政治軸線與民粹起落', url: 'https://www.cuhk.edu.hk/ics/21c/media/articles/c177-202001021.pdf', publisher: '二十一世紀', date: '2020-02', accessDate: '2026-12-16' },
     { title: '蔡英文執政三周年做了那些？十大政績一起回顧', url: 'https://www.setn.com/news/543524', publisher: '三立新聞網', date: '2019-05-20', accessDate: '2026-12-16' },
     { title: '小英8年／扛壓力推亞洲首部同婚專法 寫歷史樹立新里程碑', url: 'https://www.ettoday.net/news/20240517/2736546.htm', publisher: 'ETtoday新聞雲', date: '2024-05-17', accessDate: '2026-12-16' },

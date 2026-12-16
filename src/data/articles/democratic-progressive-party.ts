@@ -72,7 +72,7 @@ export const democraticProgressivePartyArticle: Article = {
     { title: '九合一選舉歷史數據圖解 政黨版圖變動一次看', url: 'https://www.cna.com.tw/news/aipl/202211185002.aspx', publisher: '中央社', date: '2022-11-18', accessDate: '2026-12-16' },
     { title: '賴清德就職成台灣首位醫師總統 寫下3個第一紀錄', url: 'https://www.cna.com.tw/news/aipl/202405200046.aspx', publisher: '中央社', date: '2024-05-20', accessDate: '2026-12-16' },
     { title: '賴蕭配當選破8年政黨輪替魔咒 國會席次三黨不過半', author: '陳俊華', url: 'https://www.cna.com.tw/news/aipl/202401140007.aspx', publisher: '中央社', date: '2024-01-14', accessDate: '2026-12-16' },
-    { title: '立法院三黨不過半 [[kuomintang|國民黨]]52席民進黨51席民眾黨8席', author: '王揚宇、陳俊華', url: 'https://www.cna.com.tw/news/aipl/202401130361.aspx', publisher: '中央社', date: '2024-01-13', accessDate: '2026-12-16' },
+    { title: '立法院三黨不過半 國民黨52席民進黨51席民眾黨8席', author: '王揚宇、陳俊華', url: 'https://www.cna.com.tw/news/aipl/202401130361.aspx', publisher: '中央社', date: '2024-01-13', accessDate: '2026-12-16' },
     { title: '施明德從對抗威權到倒扁 永遠站執政者對立面', url: 'https://www.cna.com.tw/news/aipl/202401150026.aspx', publisher: '中央社', date: '2024-01-15', accessDate: '2026-12-16' },
     { title: '賴清德勝選、國會三黨不過半 2024選舉結果一次看', url: 'https://www.cna.com.tw/news/aipl/202401135011.aspx', publisher: '中央社', date: '2024-01-13', accessDate: '2026-12-16' },
   ],

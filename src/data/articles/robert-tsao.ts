@@ -95,7 +95,7 @@ export const robertTsaoArticle: Article = {
   sources: [
     { title: 'Tsao, Robert H. C. (Shin-Chen) oral history', url: 'https://www.computerhistory.org/collections/catalog/102746012/', author: 'Ling-Fei Lin', publisher: 'Computer History Museum', date: '2011-02-17', accessDate: '2026-12-16' },
     { title: '99年傑出校友事略工商類－曹興誠先生', url: 'https://sec.ntu.edu.tw/epaper/article.asp?num=1027&sn=9868', publisher: '國立臺灣大學', accessDate: '2026-12-16' },
-    { title: '[[semiconductor|半導體]]競逐30年 張忠謀曹興誠同台握手破冰', url: 'https://www.cna.com.tw/news/firstnews/202012155004.aspx', author: '張建中', publisher: '中央社', date: '2020-12-15', accessDate: '2026-12-16' },
+    { title: '半導體競逐30年 張忠謀曹興誠同台握手破冰', url: 'https://www.cna.com.tw/news/firstnews/202012155004.aspx', author: '張建中', publisher: '中央社', date: '2020-12-15', accessDate: '2026-12-16' },
     { title: '聯電曹興誠悔不當初的西進路 「如果能重來...我希望沒有到大陸設廠」', url: 'https://www.wealth.com.tw/articles/88e632c5-fcc9-4400-a303-4a9704aca908', author: '林宏達', publisher: '財訊雙週刊', date: '2020-02-05', accessDate: '2026-12-16' },
     { title: '和艦案更一審 曹興誠無罪', url: 'https://www.ctee.com.tw/news/20100915700082-439901', publisher: '工商時報', date: '2010-09-15', accessDate: '2026-12-16' },
     { title: '再丟震撼彈 曹興誠將辭聯電董座', url: 'https://news.ltn.com.tw/news/focus/paper/50679', author: '梁世煌', publisher: '自由時報', date: '2005-12-30', accessDate: '2026-12-16' },

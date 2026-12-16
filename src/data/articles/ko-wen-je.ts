@@ -116,7 +116,7 @@ export const koWenJeArticle: Article = {
 
 柯文哲辯護律師鄭深元評價一審判決時表示，收到判決書後研議上訴理由，案件進入二審重新審理，判決確定前柯文哲不會入監執行[^14]。台北地方檢察署評價一審判決時表示，判決未認定1,500萬元賄款部分存在違誤，量刑基礎有過輕之虞，將依法提起上訴請求加重刑度[^15]。`,
   sources: [
-    { title: '2024民眾黨總統候選人柯文哲文宣及菜瓜布', url: 'https://tcmb.culture.tw/zh-tw/detail?id=2218065&indexCode=Culture_Object', publisher: '[[national-cultural-memory-bank|國家文化記憶庫]]', accessDate: '2026-12-17' },
+    { title: '2024民眾黨總統候選人柯文哲文宣及菜瓜布', url: 'https://tcmb.culture.tw/zh-tw/detail?id=2218065&indexCode=Culture_Object', publisher: '國家文化記憶庫', accessDate: '2026-12-17' },
     { title: '柯文哲的台灣筆記', url: 'https://pad.cite.com.tw/book?id=97549', author: '柯文哲', publisher: '城邦讀書花園', date: '2023-10-05', accessDate: '2026-12-17' },
     { title: '北市長之戰 柯文哲85萬大贏連24萬票', url: 'https://newtalk.tw/news/view/2014-11-29/54247', publisher: 'Newtalk新聞', date: '2014-11-29', accessDate: '2026-12-17' },
     { title: '柯文哲當選記者會說分明：綠營棄保？沒有！選總統？本來就沒有！', url: 'https://archive.news.rti.org.tw/news/view/id/2003279', publisher: '中央廣播電臺', date: '2018-11-25', accessDate: '2026-12-17' },

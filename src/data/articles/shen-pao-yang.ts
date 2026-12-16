@@ -69,10 +69,10 @@ export const shenPaoYangArticle: Article = {
   sources: [
     { title: '沈伯洋專訪／從楊過到黑熊 如何踏上政治最前線', url: 'https://www.businesstoday.com.tw/article/category/183027/post/202608260070/', publisher: '今周刊', date: '2026-08-26', accessDate: '2026-12-16' },
     { title: '沈伯洋：他研究中國認知戰，後來被中國公安立案偵查', url: 'https://taiwan.md/people/%E6%B2%88%E4%BC%AF%E6%B4%8B/', publisher: 'Taiwan.md', accessDate: '2026-12-16' },
-    { title: '切割？曹興誠稱「罵蔣邪靈和沈無關」 [[hsu-chiao-hsin|徐巧芯]]：曹沈關係非說切就切', url: 'https://www.ettoday.net/news/20261117/3273756.htm', publisher: 'ETtoday新聞雲', date: '2026-11-17', accessDate: '2026-12-16' },
+    { title: '切割？曹興誠稱「罵蔣邪靈和沈無關」 徐巧芯：曹沈關係非說切就切', url: 'https://www.ettoday.net/news/20261117/3273756.htm', publisher: 'ETtoday新聞雲', date: '2026-11-17', accessDate: '2026-12-16' },
     { title: '曝認識沈伯洋因贊助黑熊學院 曹興誠突切割：我罵蔣萬安跟沈無關', url: 'https://www.ettoday.net/news/20261117/3273406.htm', publisher: 'ETtoday新聞雲', date: '2026-11-17', accessDate: '2026-12-16' },
     { title: '民進黨不分區立委名單出爐：林月琴列第1，沈伯洋第2', url: 'https://www.thenewslens.com/article/194712', publisher: '關鍵評論網', date: '2023-11-15', accessDate: '2026-12-16' },
-    { title: '分析／收復6縣市！[[lai-ching-te|賴清德]]派奇兵掀全台洋流熱', url: 'https://news.tvbs.com.tw/politics/4055136', publisher: 'TVBS新聞網', accessDate: '2026-12-16' },
+    { title: '分析／收復6縣市！賴清德派奇兵掀全台洋流熱', url: 'https://news.tvbs.com.tw/politics/4055136', publisher: 'TVBS新聞網', accessDate: '2026-12-16' },
     { title: '沈伯洋首次參選市長直逼民進黨天花板 圖解洋流如何改變台北藍綠版圖', url: 'https://www.cna.com.tw/news/aipl/202611305003.aspx', publisher: '中央社', date: '2026-11-30', accessDate: '2026-12-16' },
     { title: '沈伯洋稱敗選非航道終點 賴清德讚奇妙光榮旅程', url: 'https://www.cna.com.tw/news/aipl/202611280170.aspx', publisher: '中央社', date: '2026-11-28', accessDate: '2026-12-16' },
     { title: '重慶公安局「立案偵查」 沈伯洋：台灣人沒在怕', url: 'https://www.cna.com.tw/news/aipl/202510280086.aspx', publisher: '中央社', date: '2025-10-28', accessDate: '2026-12-16' },

@@ -74,7 +74,7 @@ export const taiwanMdArticle: Article = {
     { title: '早安世界》Taiwan.md知識庫AI時代下說台灣故事', url: 'https://www.cna.com.tw/news/ahel/202603205001.aspx', publisher: '中央社', date: '2026-03-20', accessDate: '2026-12-16' },
     { title: 'Taiwan.md：開源台灣知識庫 2026', url: 'https://cheyuwu.com/zh/work/taiwan-md/', author: '吳哲宇', publisher: 'cheyuwu.com', accessDate: '2026-12-16' },
     { title: 'About Taiwan.md', url: 'https://taiwan.md/en/about/', publisher: 'Taiwan.md', accessDate: '2026-12-16' },
-    { title: '從[[tsmc|台積電]]到早餐店阿姨　Taiwan.md知識庫AI時代下說台灣故事', url: 'https://www.cna.com.tw/news/ait/202603195002.aspx', publisher: '中央社', date: '2026-03-19', accessDate: '2026-12-16' },
+    { title: '從台積電到早餐店阿姨　Taiwan.md知識庫AI時代下說台灣故事', url: 'https://www.cna.com.tw/news/ait/202603195002.aspx', publisher: '中央社', date: '2026-03-19', accessDate: '2026-12-16' },
     { title: 'Taiwan.md llms.txt', url: 'https://taiwan.md/llms.txt', publisher: 'Taiwan.md', accessDate: '2026-12-16' },
     { title: '關於 Taiwan.md（里程碑）', url: 'https://taiwan.md/about/', publisher: 'Taiwan.md', accessDate: '2026-12-16' },
     { title: 'frank890417/taiwan-md', url: 'https://github.com/frank890417/taiwan-md', publisher: 'GitHub', accessDate: '2026-12-16' },

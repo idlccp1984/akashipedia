@@ -106,7 +106,7 @@ export const hsuChiaoHsinArticle: Article = {
     { title: '國民黨北市立委初選徐巧芯勝出 將對戰民進黨許淑華', url: 'https://www.cna.com.tw/news/aipl/202304220193.aspx', author: '劉建邦', publisher: '中央社', date: '2023-04-22', accessDate: '2026-12-16' },
     { title: '徐巧芯挑戰成功 黨員投票及民調皆贏費鴻泰', url: 'https://www.cna.com.tw/news/aipl/202304220175.aspx', author: '劉建邦', publisher: '中央社', date: '2023-04-22', accessDate: '2026-12-16' },
     { title: '台北市第7選區立委 徐巧芯自行宣布當選', url: 'https://www.cna.com.tw/news/aipl/202401130204.aspx', publisher: '中央社', date: '2024-01-13', accessDate: '2026-12-16' },
-    { title: '中央選舉委員會公告第11屆立法委員選舉當選人名單', url: 'https://gazette.nat.gov.tw/EG_FileManager/eguploadpub/eg030015/ch02/type3/gov15/num4/Eg.pdf', publisher: '[[executive-yuan|行政院]]公報', date: '2024-01-19', accessDate: '2026-12-16' },
+    { title: '中央選舉委員會公告第11屆立法委員選舉當選人名單', url: 'https://gazette.nat.gov.tw/EG_FileManager/eguploadpub/eg030015/ch02/type3/gov15/num4/Eg.pdf', publisher: '行政院公報', date: '2024-01-19', accessDate: '2026-12-16' },
     { title: '徐巧芯遭控把美台國防工業會議「當個人秀」 本人講稿全曝光', url: 'https://www.nownews.com/news/6533708', publisher: 'NOWnews今日新聞', date: '2024-09-24', accessDate: '2026-12-16' },
     { title: '徐巧芯公開援烏克蘭密件 外交部告發洩密罪', url: 'https://www.cna.com.tw/news/aipl/202405070045.aspx', author: '劉世怡', publisher: '中央社', date: '2024-05-07', accessDate: '2026-12-16' },
     { title: '徐巧芯公開援烏克蘭密件 北檢列他字案被告偵辦', url: 'https://www.cna.com.tw/news/aipl/202405090252.aspx', author: '謝幸恩', publisher: '中央社', date: '2024-05-09', accessDate: '2026-12-16' },

@@ -73,7 +73,7 @@ markdown: `**菜姬**是台灣托哥大嘴鳥VTuber，2021年以個人勢身分�
 sources: [
 { title: '#個人勢VT推薦 菜姬(大嘴鳥)', url: 'https://www.dcard.tw/f/vtuber/p/235275086', publisher: 'Dcard', date: '2021-02-01', accessDate: '2026-12-17'},
 { title: '雲霧山的大嘴鳥~ 6/16 22：00 雜談|重大告知之後的雜談啦', url: 'https://forum.gamer.com.tw/switch.php?bsn=60608&snA=3114&sn=38368', publisher: '巴哈姆特', date: '2023-06-16', accessDate: '2026-12-17'},
-{ title: 'VTuber靠粉絲抖內比上班族還賺？揭露[[virtual-youtuber|虛擬YouTuber]]勞動的血汗面', url: 'https://news.pts.org.tw/article/777069', publisher: '公視新聞 PNN', date: '2023-06-27', accessDate: '2026-12-17'},
+{ title: 'VTuber靠粉絲抖內比上班族還賺？揭露虛擬YouTuber勞動的血汗面', url: 'https://news.pts.org.tw/article/777069', publisher: '公視新聞 PNN', date: '2023-06-27', accessDate: '2026-12-17'},
 { title: '台灣Vtuber是什麼？產業趨勢、創作者名單與經紀公司整理', url: 'https://news.para-daily.com/2023/12/19/taiwan-vtuber/', publisher: 'Paradaily', date: '2023-12-19', accessDate: '2026-12-17'},
 { title: '全新線上展會互動平台WirForce Online誕生，超過70名VTuber設攤共襄盛舉', url: 'https://www.4gamers.com.tw/news/detail/67778/wirforce-online-2024-line-up-vtuber-kol-streamer-live-stream-booth-and-more', publisher: '4Gamers', date: '2024-10-15', accessDate: '2026-12-17'},
 { title: '「金 V 獎」公開頒獎典禮舞台設計 開場表演將由海月粼粼與 KITSUNEKON 共同獻上', url: 'https://gnn.gamer.com.tw/detail.php?sn=261268', publisher: '巴哈姆特 GNN', accessDate: '2026-12-17'},

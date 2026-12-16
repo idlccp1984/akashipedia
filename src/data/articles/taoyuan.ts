@@ -27,7 +27,7 @@ export const taoyuanArticle: Article = {
 
 桃園地區早期文化活動以約2,700多年前的大園尖山遺址為代表。清代1737年客家移民薛啟隆率眾入墾桃園地區，聚落初名虎茅，後因移民遍植桃樹改名桃仔園，桃園地名由此而來。
 
-日治時期桃園地區先後隸屬台北縣、桃仔園廳和桃園廳，1920年實施州制，桃園、中壢、大溪三郡隸屬新竹州。1945年[[taiwan|台灣]]光復後改制為新竹縣管轄，1950年桃園、中壢、大溪三區統合獨立設桃園縣。
+日治時期桃園地區先後隸屬[[taipei|台北]]縣、桃仔園廳和桃園廳，1920年實施州制，桃園、中壢、大溪三郡隸屬新竹州。1945年[[taiwan|台灣]]光復後改制為新竹縣管轄，1950年桃園、中壢、大溪三區統合獨立設桃園縣。
 
 2010年桃園縣人口突破200萬人，2011年準用直轄市編制。2014年12月25日桃園縣正式升格為直轄市桃園市，原鄉鎮市改制為區，為台灣第六個直轄市。
 
@@ -75,10 +75,10 @@ export const taoyuanArticle: Article = {
 `,
   sources: [
     { title: '台灣人口數與出生率｜最新月底人口、各縣市人口排行', url: 'https://tools.vege.club/population/', publisher: '內政部戶政司資料整理', accessDate: '2026-12-16' },
-    { title: '桃市府布建產業園區開發藍圖　張市長：政府與民間雙軌並進滿足產業用地需求', url: 'https://ncsd.ndc.gov.tw/Fore/News_detail/69b77645-a447-4069-8d8a-9b075fb51ae2', publisher: '[[executive-yuan|行政院]]國家永續發展委員會', date: '2026-05-13', accessDate: '2026-12-16' },
+    { title: '桃市府布建產業園區開發藍圖　張市長：政府與民間雙軌並進滿足產業用地需求', url: 'https://ncsd.ndc.gov.tw/Fore/News_detail/69b77645-a447-4069-8d8a-9b075fb51ae2', publisher: '行政院國家永續發展委員會', date: '2026-05-13', accessDate: '2026-12-16' },
     { title: '台灣人口連35個月負成長！每天少近300人、11月新生兒數跌破8千', url: 'https://news.ttv.com.tw/news/11512100000700W', publisher: '台視新聞', date: '2026-12-10', accessDate: '2026-12-16' },
     { title: '桃園市常住人口空間分布與結構變遷分析', url: 'https://ws.tycg.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMTUyL3JlbGZpbGUvMTUwMTIvMTg5Njg5NC9mMjdmZjc0MS03ZjdkLTRjZGMtYWE3OS02OTBlMDJhNDhlNTAucGRm&n=5qGD5ZyS5biC5bi45L2P5Lq65Y%2bj56m66ZaT5YiG5biD6IiH57WQ5qeL6K6K6YG35YiG5p6QLTExNSDlubQxIOaciDEg5pel5bi45L2P5Lq65Y%2bj57Wx6KiIIC0ucGRm&icon=.pdf', publisher: '桃園市政府主計處', date: '2026-10', accessDate: '2026-12-16' },
-    { title: '[[taipei|台北市]]7萬新住民來自哪裡？越南不是最多！主計處公布數據，女性是男性的4倍', url: 'http://www.storm.mg/articles/1178355', author: '陳得馥', publisher: '風傳媒', accessDate: '2026-12-16' },
+    { title: '台北市7萬新住民來自哪裡？越南不是最多！主計處公布數據，女性是男性的4倍', url: 'http://www.storm.mg/articles/1178355', author: '陳得馥', publisher: '風傳媒', accessDate: '2026-12-16' },
     { title: '就職三周年張善政拍板「桃園NEXT未來工程」', url: 'https://news.m.pchome.com.tw/public/taiwanhot/20251224/index-76655118587182221016.html', publisher: '台灣好新聞', date: '2025-12-24', accessDate: '2026-12-16' },
     { title: '打造綠色智慧城市 張市長視察桃園科技工業園區', url: 'https://tydep.tycg.gov.tw/News_Content.aspx?n=20082&s=1359388', publisher: '桃園市政府環境保護局', accessDate: '2026-12-16' },
     { title: '桃園工業會會員代表大會　張市長：協助企業積極轉型升級因應國際變局', url: 'https://news.tycg.gov.tw/News_Content.aspx?n=5016&s=1598797', publisher: '桃園市政府', accessDate: '2026-12-16' },

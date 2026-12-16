@@ -60,7 +60,7 @@ export const suChiaoHuiArticle: Article = {
   sources: [
     { title: '蘇巧慧：組最強團隊打贏2026新北市長選戰', url: 'https://www.cna.com.tw/news/aipl/202511050332.aspx', publisher: '中央社', date: '2025-11-05', accessDate: '2026-12-16' },
     { title: '蘇巧慧專訪／不談政治的下班後，造就「水獺媽媽」小宇宙', url: 'https://www.businesstoday.com.tw/article/category/183027/post/202610240006/', publisher: '今周刊', date: '2026-10-24', accessDate: '2026-12-16' },
-    { title: '[[chiang-wan-an|蔣萬安]]學歷風波燒到蘇巧慧！官方資料揭中文簡歷從未自稱「博士」', url: 'https://news.ltn.com.tw/news/politics/breakingnews/5587685', publisher: '自由時報', accessDate: '2026-12-16' },
+    { title: '蔣萬安學歷風波燒到蘇巧慧！官方資料揭中文簡歷從未自稱「博士」', url: 'https://news.ltn.com.tw/news/politics/breakingnews/5587685', publisher: '自由時報', accessDate: '2026-12-16' },
     { title: '參選新北市長　蘇巧慧：準備好了、積極爭取市民認同', url: 'https://www.cna.com.tw/news/aipl/202511060127.aspx', publisher: '中央社', date: '2025-11-06', accessDate: '2026-12-16' },
     { title: '民進黨徵召蘇巧慧選新北市長　陳品安戰苗栗縣長', url: 'https://www.cna.com.tw/news/aipl/202511260235.aspx', publisher: '中央社', date: '2025-11-26', accessDate: '2026-12-16' },
     { title: '蘇巧慧喊準備好了　陳品安感謝民進黨給年輕人機會', url: 'https://www.cna.com.tw/news/aipl/202511260251.aspx', publisher: '中央社', date: '2025-11-26', accessDate: '2026-12-16' },

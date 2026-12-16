@@ -58,7 +58,7 @@ export const laiChingTeArticle: Article = {
 | 2024 | 總統選舉 | 558萬6,019票，得票率40.05%，當選 |
 `,
   sources: [
-    { title: '總統簡介', url: 'https://www.president.gov.tw/Page/697', publisher: '中華民國[[presidential-office|總統府]]', accessDate: '2026-12-16' },
+    { title: '總統簡介', url: 'https://www.president.gov.tw/Page/697', publisher: '中華民國總統府', accessDate: '2026-12-16' },
     { title: '棄醫從政賴清德內定接閣揆 市民稱眾望所歸', author: '張榮祥', url: 'https://www.cna.com.tw/news/firstnews/201709040211.aspx', publisher: '中央社', date: '2017-09-04', accessDate: '2026-12-16' },
     { title: '賴清德內定組閣 從沒輸過的戰將拚落去', url: 'https://www.cna.com.tw:443/project/201709-chingte/', publisher: '中央社', date: '2017-09-05', accessDate: '2026-12-16' },
     { title: '賴清德接閣揆 戰鬥內閣正式啟動', url: 'https://www.rti.org.tw/news?uid=3&pid=213508&typeId=2', publisher: '中央廣播電臺', date: '2017-09-05', accessDate: '2026-12-16' },
@@ -67,7 +67,7 @@ export const laiChingTeArticle: Article = {
     { title: '中華民國第16任總統副總統宣誓就職典禮', url: 'https://www.president.gov.tw/NEWS/28424', publisher: '中華民國總統府', date: '2024-05-20', accessDate: '2026-12-16' },
     { title: '賴蕭配當選破8年政黨輪替魔咒 國會席次三黨不過半', author: '陳俊華', url: 'https://www.cna.com.tw/news/aipl/202401140007.aspx', publisher: '中央社', date: '2024-01-14', accessDate: '2026-12-16' },
     { title: '賴清德蕭美琴2024總統大選勝選獲558萬票 得票率40%', author: '陳俊華', url: 'https://www.cna.com.tw/news/aipl/202401130334.aspx', publisher: '中央社', date: '2024-01-13', accessDate: '2026-12-16' },
-    { title: '[[legislative-yuan|立法院]]三黨不過半 [[kuomintang|國民黨]]52席民進黨51席民眾黨8席', author: '王揚宇、陳俊華', url: 'https://www.cna.com.tw/news/aipl/202401130361.aspx', publisher: '中央社', date: '2024-01-13', accessDate: '2026-12-16' },
+    { title: '立法院三黨不過半 國民黨52席民進黨51席民眾黨8席', author: '王揚宇、陳俊華', url: 'https://www.cna.com.tw/news/aipl/202401130361.aspx', publisher: '中央社', date: '2024-01-13', accessDate: '2026-12-16' },
     { title: '賴清德總統520就職演說提及79次「台灣」，兩岸政策延續「四個堅持」', url: 'https://www.thenewslens.com/article/202902', publisher: '關鍵評論網', date: '2024-05-20', accessDate: '2026-12-16' },
     { title: '賴清德勝選、國會三黨不過半 2024選舉結果一次看', url: 'https://www.cna.com.tw/news/aipl/202401135011.aspx', publisher: '中央社', date: '2024-01-13', accessDate: '2026-12-16' },
     { title: '學者：賴清德當選體現蔡英文執政成果 掉年輕票反映分配問題', url: 'https://www.cna.com.tw/news/aipl/202401130366.aspx', publisher: '中央社', date: '2024-01-13', accessDate: '2026-12-16' },

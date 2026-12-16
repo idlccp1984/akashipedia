@@ -51,7 +51,7 @@ export const executiveYuanArticle: Article = {
     { title: '總統與行政院有什麼不同？', url: 'https://gongmingding.com/president-vs-executive-yuan/', publisher: '公民叮', accessDate: '2026-12-16' },
     { title: '中華民國憲法', url: 'https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0000001', publisher: '全國法規資料庫', accessDate: '2026-12-16' },
     { title: '立法院簡史', url: 'https://www.ly.gov.tw/Pages/List.aspx?nodeid=338', publisher: '立法院全球資訊網', accessDate: '2026-12-16' },
-    { title: '議政博物館第一展區立法院簡史展', url: 'https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_Place&id=143536', publisher: '[[national-cultural-memory-bank|國家文化記憶庫]]', accessDate: '2026-12-16' },
+    { title: '議政博物館第一展區立法院簡史展', url: 'https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_Place&id=143536', publisher: '國家文化記憶庫', accessDate: '2026-12-16' },
     { title: '運動部掛牌／李洋上任部長 賴清德勉勵：再難都難不過得奧運金牌', url: 'https://news.tvbs.com.tw/sports/2983655', publisher: 'TVBS新聞網', date: '2025-09-09', accessDate: '2026-12-16' },
     { title: '運動部揭牌暨布達典禮 開創臺灣運動的新時代', url: 'https://www.sports.gov.tw/News_Content/309/15673', publisher: '運動部全球資訊網', date: '2025-09-09', accessDate: '2026-12-16' },
     { title: '運動部掛牌李洋走馬上任 賴總統期許打造運動生態鏈', url: 'https://hakkanews.tw/2025/09/09/227521/', author: '章倩萍', publisher: '客新聞', date: '2025-09-09', accessDate: '2026-12-16' },

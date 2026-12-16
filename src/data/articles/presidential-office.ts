@@ -88,7 +88,7 @@ export const presidentialOfficeArticle: Article = {
 
 2024年5月20日，賴清德簽署就任後第一份人事命令，任命潘孟安為總統府秘書長，並主持潘孟安宣誓典禮，副總統蕭美琴在場觀禮[^12]。2026年5月20日賴清德發表執政兩周年談話時，副總統蕭美琴、總統府秘書長潘孟安、副秘書長何志偉和鄭俊昇在場陪同[^15]。`,
   sources: [
-    { title: '中華民國成立與孫中山任臨時大總統', url: 'https://chiculture.org.hk/tc/photo-story/2158', publisher: '[[china|中國]]文化研究院', accessDate: '2026-12-16' },
+    { title: '中華民國成立與孫中山任臨時大總統', url: 'https://chiculture.org.hk/tc/photo-story/2158', publisher: '中國文化研究院', accessDate: '2026-12-16' },
     { title: '第1~5任 蔣總統中正先生', url: 'https://www.president.gov.tw/Page/83', publisher: '中華民國總統府', accessDate: '2026-12-16' },
     { title: '中華民國總統府組織法', url: 'https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0010012', publisher: '全國法規資料庫', accessDate: '2026-12-16' },
     { title: '建築沿革', url: 'https://www.president.gov.tw/Page/89', publisher: '中華民國總統府', accessDate: '2026-12-16' },
@@ -99,7 +99,7 @@ export const presidentialOfficeArticle: Article = {
     { title: '國家安全會議組織法', url: 'https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0010021', publisher: '全國法規資料庫', accessDate: '2026-12-16' },
     { title: '參觀時間', url: 'https://www.president.gov.tw/Page/6', publisher: '中華民國總統府', accessDate: '2026-12-16' },
     { title: '中華民國第16任總統副總統宣誓就職典禮', url: 'https://www.president.gov.tw/NEWS/28424', publisher: '中華民國總統府', date: '2024-05-20', accessDate: '2026-12-16' },
-    { title: '總統主持行政院院長暨總統府、國家安全會議秘書長與行政院副院長暨行政院、[[examination-yuan|考試院]]各部會首長及國史館長宣誓典禮', url: 'https://www.president.gov.tw/NEWS/28425', publisher: '中華民國總統府', date: '2024-05-20', accessDate: '2026-12-16' },
+    { title: '總統主持行政院院長暨總統府、國家安全會議秘書長與行政院副院長暨行政院、考試院各部會首長及國史館長宣誓典禮', url: 'https://www.president.gov.tw/NEWS/28425', publisher: '中華民國總統府', date: '2024-05-20', accessDate: '2026-12-16' },
     { title: '賴清德蕭美琴宣誓就任正副總統 韓國瑜授予國璽', url: 'https://www.cna.com.tw/news/aipl/202405200022.aspx', author: '陳俊華、吳昇鴻', publisher: '中央社', date: '2024-05-20', accessDate: '2026-12-16' },
     { title: 'Chieh Shou Hall Renamed Presidential Building', url: 'https://english.president.gov.tw/NEWS/2234', publisher: '中華民國總統府', date: '2006-03-25', accessDate: '2026-12-16' },
     { title: '總統發表執政兩周年談話', url: 'https://www.president.gov.tw/NEWS/40060', publisher: '中華民國總統府', date: '2026-05-20', accessDate: '2026-12-16' },

@@ -145,7 +145,7 @@ TVBS民意調查中心2024年底調查顯示，臺中市民對盧秀燕施政滿
     { title: '盧秀燕專訪：姊妹都是當家主播', url: 'https://www.mirrormedia.mg/story/20171211inv010/', publisher: '鏡週刊', date: '2017-12-12', accessDate: '2026-12-17' },
     { title: '立委問政專輯－盧秀燕', url: 'https://lis.ly.gov.tw/lylegisc/lylegiskmout?00ADF2ED0000000000000000000000A00000003C000000000^4', publisher: '立法院', accessDate: '2026-12-17' },
     { title: '盧秀燕台中初選險勝 邀江啟臣任總幹事', url: 'https://www.cna.com.tw/news/aipl/201802090119.aspx', author: '劉麗榮', publisher: '中央通訊社', date: '2018-02-09', accessDate: '2026-12-17' },
-    { title: '盧秀燕宣布辭立委 全力拚[[taichung|台中市]]長選戰', url: 'https://www.cna.com.tw/news/firstnews/201811205003.aspx', author: '蘇木春', publisher: '中央通訊社', date: '2018-11-20', accessDate: '2026-12-17' },
+    { title: '盧秀燕宣布辭立委 全力拚台中市長選戰', url: 'https://www.cna.com.tw/news/firstnews/201811205003.aspx', author: '蘇木春', publisher: '中央通訊社', date: '2018-11-20', accessDate: '2026-12-17' },
     { title: '台中立委補選 藍綠市長選舉延長賽', url: 'https://www.cna.com.tw/news/aipl/201812140252.aspx', author: '郝雪卿', publisher: '中央通訊社', date: '2018-12-14', accessDate: '2026-12-17' },
     { title: '行政院宣告中市管制生煤條例部分無效 盧市長：繼續為民發聲', url: 'https://www.taichung.gov.tw/1490701/post', publisher: '臺中市政府', date: '2020-03-17', accessDate: '2026-12-17' },
     { title: '連任打造幸福三部曲 盧市長：發展建設、關懷社會、永續環境', url: 'https://www.taichung.gov.tw/2333043/post', publisher: '臺中市政府', date: '2023-04-17', accessDate: '2026-12-17' },

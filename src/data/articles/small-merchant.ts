@@ -43,7 +43,7 @@ export const smallMerchantArticle: Article = {
     { title: '諷林國慶兒子任政協「拿麼厲害」 網路小商人有請6洋妞出場', url: 'https://newtalk.tw/news/view/2020-01-06/350381', publisher: 'Newtalk新聞', date: '2020-01-06', accessDate: '2026-12-16' },
     { title: '選完吃雞排了！「小商人」發雞排 6百人朝聖', url: 'https://news.tvbs.com.tw/politics/1262036', publisher: 'TVBS新聞網', date: '2020-01-12', accessDate: '2026-12-16' },
     { title: '慶祝林國慶落選！網路紅人小商人兩天發450份雞排', url: 'https://www.ftvnews.com.tw/news/detail/2020113U04M1', publisher: '民視新聞網', date: '2020-01-13', accessDate: '2026-12-16' },
-    { title: '慶韓再當選[[kaohsiung|高雄市]]長 小商人今台北發200份雞排', url: 'https://news.ebc.net.tw/news/living/193847', publisher: '東森新聞', date: '2020-01-14', accessDate: '2026-12-16' },
+    { title: '慶韓再當選高雄市長 小商人今台北發200份雞排', url: 'https://news.ebc.net.tw/news/living/193847', publisher: '東森新聞', date: '2020-01-14', accessDate: '2026-12-16' },
     { title: '把王妃送進市議會！小商人超狂事蹟一次看 曾在時代廣場放乾哥照', url: 'https://www.nownews.com/news/6896655?utm_source=recommend&utm_medium=RWD&utm_content=6896796', publisher: 'NOWnews今日新聞', accessDate: '2026-12-16' },
     { title: '不露臉也能翻轉政壇？神祕網紅「小商人」如何連續送人進議會', url: 'https://woman.udn.com/woman/story/123165/9909586', publisher: 'udn女子漾', accessDate: '2026-12-16' },
     { title: '第二版本出爐！小商人讓「乾兄妹」登紐約時代廣場 新增資訊附QR code', url: 'https://setntest.sanlih.com.tw/m/ampnews.aspx?NewsID=1409213', author: '蔣季容', publisher: '三立新聞網', date: '2024-01-05', accessDate: '2026-12-16' },

@@ -82,7 +82,7 @@ export const newTaipeiArticle: Article = {
     { title: '107年新北市人口統計概況', url: 'https://www.health.ntpc.gov.tw/archive/health_ntpc/6/file/107%E5%B9%B4%E6%96%B0%E5%8C%97%E5%B8%82%E4%BA%BA%E5%8F%A3%E7%B5%B1%E8%A8%88%E6%A6%82%E6%B3%81.pdf', publisher: '新北市政府衛生局', accessDate: '2026-12-16' },
     { title: '110年新北市永和區人口結構分析', url: 'https://www.yonghe.ntpc.gov.tw/uploaddowndoc?file=govdata/202208120922350.pdf&filedisplay=110%E5%B9%B4%E6%96%B0%E5%8C%97%E5%B8%82%E6%B0%B8%E5%92%8C%E5%8D%80%E4%BA%BA%E5%8F%A3%E7%B5%B1%E8%A8%88%E5%88%86%E6%9E%90.pdf&flag=doc', publisher: '新北市永和區公所', date: '2022-08', accessDate: '2026-12-16' },
     { title: '新北市大眾捷運建設計畫執行情形之審計', url: 'https://press.audit.gov.tw/journal/file.php?type=read&id=PT8hgyQWGEqualWGEqualkwWeVWGPlus7s8f1MXoM', publisher: '審計部', accessDate: '2026-12-16' },
-    { title: '[[kuomintang|國民黨]]選前之夜回防雙北　力拚穩住地方執政版圖', url: 'https://www.cna.com.tw/news/aipl/202611210088.aspx', publisher: '中央社', date: '2026-11-21', accessDate: '2026-12-16' },
+    { title: '國民黨選前之夜回防雙北　力拚穩住地方執政版圖', url: 'https://www.cna.com.tw/news/aipl/202611210088.aspx', publisher: '中央社', date: '2026-11-21', accessDate: '2026-12-16' },
   ],
   relatedIds: [],
 };

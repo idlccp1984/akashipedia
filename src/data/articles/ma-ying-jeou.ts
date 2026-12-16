@@ -140,7 +140,7 @@ export const maYingJeouArticle: Article = {
 馬英九1998年得票766,377票，2002年得票873,102票，兩次臺北市市長選舉均勝選[^4]。馬英九2008年得票7,659,014票，2012年得票6,891,139票，兩次總統選舉均勝選[^2][^3]。`,
   sources: [
     { title: '第12~13任 馬總統英九先生', url: 'https://www.president.gov.tw/Page/88', publisher: '中華民國總統府', accessDate: '2026-12-16' },
-    { title: '第12任總統副總統選舉', url: 'https://db.cec.gov.tw/ElecTable/Election/ElecTickets?dataType=tickets&typeId=ELC&subjectId=P0&legisId=00&themeId=54deeba50d3cc135f45018059c0cb062&dataLevel=N&prvCode=00&cityCode=000&areaCode=00&deptCode=000&liCode=0000', publisher: '[[central-election-commission|中央選舉委員會]]', accessDate: '2026-12-16' },
+    { title: '第12任總統副總統選舉', url: 'https://db.cec.gov.tw/ElecTable/Election/ElecTickets?dataType=tickets&typeId=ELC&subjectId=P0&legisId=00&themeId=54deeba50d3cc135f45018059c0cb062&dataLevel=N&prvCode=00&cityCode=000&areaCode=00&deptCode=000&liCode=0000', publisher: '中央選舉委員會', accessDate: '2026-12-16' },
     { title: '公告第13任總統、副總統選舉當選人名單', url: 'https://gazette.nat.gov.tw/EG_FileManager/eguploadpub/eg018017/ch02/type3/gov15/num3/Eg.pdf', publisher: '行政院公報', date: '2012-01-31', accessDate: '2026-12-16' },
     { title: '總統立委選舉歷史數據解析 政黨版圖變動一次看', url: 'https://www.cna.com.tw/news/aipl/202401055002.aspx?topic=4359', publisher: '中央社', date: '2024-01-05', accessDate: '2026-12-16' },
     { title: '總統出席「兩岸關係回顧與展望」國際研討會', url: 'https://www.president.gov.tw/NEWS/19445', publisher: '中華民國總統府', date: '2015-05-14', accessDate: '2026-12-16' },

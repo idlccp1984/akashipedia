@@ -58,7 +58,7 @@ export const leeSzuChuanArticle: Article = {
     { title: '從工地走向市長選戰　李四川的硬派人生', url: 'https://news.cts.com.tw/cna/local/202611/202611163101459.html', publisher: '華視新聞網', date: '2026-11-16', accessDate: '2026-12-16' },
     { title: '李四川表態參選新北市長　2月底辭台北市副市長', url: 'https://www.cna.com.tw/news/aipl/202602110206.aspx', publisher: '中央社', date: '2026-02-11', accessDate: '2026-12-16' },
     { title: '國民黨提名李四川選新北市長　宜蘭縣推吳宗憲、翁壽良選嘉義市', url: 'https://www.cna.com.tw/news/aipl/202603110228.aspx?topic=3398', publisher: '中央社', date: '2026-03-11', accessDate: '2026-12-16' },
-    { title: '[[hou-yu-ih|侯友宜]]固樁+新北藍白合+雙北連線　3力量匯流促李四川驚險逆轉勝', url: 'https://www.ettoday.net/news/20261128/3276035.htm', publisher: 'ETtoday新聞雲', date: '2026-11-28', accessDate: '2026-12-16' },
+    { title: '侯友宜固樁+新北藍白合+雙北連線　3力量匯流促李四川驚險逆轉勝', url: 'https://www.ettoday.net/news/20261128/3276035.htm', publisher: 'ETtoday新聞雲', date: '2026-11-28', accessDate: '2026-12-16' },
     { title: '李四川發表軌道建設「123」　打造30分鐘雙北核心生活圈', url: 'https://news.tvbs.com.tw/politics/4006060', publisher: 'TVBS新聞網', date: '2026-08-12', accessDate: '2026-12-16' },
     { title: '2026新北市長政見比較》李四川、蘇巧慧交通、都更、福利政策一次看', url: 'https://www.businessweekly.com.tw/focus/blog/3023603', publisher: '商業周刊', accessDate: '2026-12-16' },
     { title: '2026新北市長選舉開票結果出爐！李四川勝選', url: 'https://news.tvbs.com.tw/politics/4055063', publisher: 'TVBS新聞網', date: '2026-11-28', accessDate: '2026-12-16' },

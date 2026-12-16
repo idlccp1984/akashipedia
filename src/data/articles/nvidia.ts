@@ -44,7 +44,7 @@ GeForce是輝達的遊戲圖形處理器產品線，1999年首次亮相，後續
     { title: 'Nvidia Timeline', url: 'https://chronlines.com/t/EeBG1c8k3fwgVpGzJ1Qv', publisher: 'Chronlines', accessDate: '2026-12-16' },
     { title: 'NVIDIA Blackwell Platform', url: 'https://www.nvidia.com/en-us/data-center/technologies/blackwell-architecture/', publisher: 'NVIDIA', accessDate: '2026-12-16' },
     { title: 'Nvidia has started the $5 trillion club', url: 'https://www.wcia.com/technology/ap-technology/ap-nvidia-has-started-the-5-trillion-club-a-look-at-its-rise-by-the-numbers/', publisher: '美聯社', date: '2025-10-29', accessDate: '2026-12-16' },
-    { title: 'Nvidia becomes first $5 trillion firm as AI rally picks up steam', url: 'https://www.japantimes.co.jp/business/2025/10/30/tech/nvidia-5-trillion-firm-ai/', publisher: '[[japan|日本]]時報', date: '2025-10-30', accessDate: '2026-12-16' },
+    { title: 'Nvidia becomes first $5 trillion firm as AI rally picks up steam', url: 'https://www.japantimes.co.jp/business/2025/10/30/tech/nvidia-5-trillion-firm-ai/', publisher: '日本時報', date: '2025-10-30', accessDate: '2026-12-16' },
     { title: '輝達再創里程碑 成全球首家市值破5兆美元企業', url: 'https://www.cna.com.tw/news/aopl/202510290389.aspx', publisher: '中央社', date: '2025-10-29', accessDate: '2026-12-16' },
     { title: '輝達成全球首家市值破5兆美元企業 超越印日德等國GDP', url: 'https://www.cna.com.tw/news/aopl/202510303001.aspx', publisher: '中央社', date: '2025-10-30', accessDate: '2026-12-16' },
     { title: '黃仁勳完成輝達股票出售計畫 自6月來逾10億美元', url: 'https://www.cna.com.tw/news/aopl/202511013001.aspx', publisher: '中央社', date: '2025-11-01', accessDate: '2026-12-16' },

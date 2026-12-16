@@ -145,6 +145,10 @@ import { groundhogArticle } from './groundhog';
 
 import { yisuijunArticle } from './yisuijun';
 
+import { weiweiMengmengArticle } from './weiwei-mengmeng';
+
+import { laiHsiangTeArticle } from './lai-hsiang-te';
+
 export const articles: Article[] = [
   taiwanArticle,
   taiwanMdArticle,
@@ -231,4 +235,6 @@ export const articles: Article[] = [
   chumPlanetArticle,
   groundhogArticle,
   yisuijunArticle,
+  weiweiMengmengArticle,
+  laiHsiangTeArticle,
 ];

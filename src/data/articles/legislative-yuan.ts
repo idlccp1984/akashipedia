@@ -56,8 +56,8 @@ export const legislativeYuanArticle: Article = {
 立法院會期每年兩次，第一次2月至5月底，第二次9月至12月底，必要時得延長[^4]。立法委員在院內所為言論及表決，對院外不負責任，憲法第73條明定言論免責權[^4]。`,
   sources: [
     { title: 'Concise History', url: 'https://www.ly.gov.tw/Pages/List.aspx?nodeid=338', publisher: '立法院全球資訊網', accessDate: '2026-12-16' },
-    { title: '議政博物館第一展區立法院簡史展', url: 'https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_Place&id=143536', publisher: '[[national-cultural-memory-bank|國家文化記憶庫]]', accessDate: '2026-12-16' },
-    { title: '立法院', url: 'https://www.president.gov.tw/POP/290', publisher: '中華民國[[presidential-office|總統府]]', accessDate: '2026-12-16' },
+    { title: '議政博物館第一展區立法院簡史展', url: 'https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_Place&id=143536', publisher: '國家文化記憶庫', accessDate: '2026-12-16' },
+    { title: '立法院', url: 'https://www.president.gov.tw/POP/290', publisher: '中華民國總統府', accessDate: '2026-12-16' },
     { title: '中華民國憲法', url: 'https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0000001', publisher: '全國法規資料庫', accessDate: '2026-12-16' },
     { title: '釋字第3號相關法條', url: 'https://law.moj.gov.tw/LawClass/ExContentRela.aspx?ty=C&CC=D&CNO=3', publisher: '全國法規資料庫', accessDate: '2026-12-16' },
     { title: '中華民國憲法條文檢索結果', url: 'https://law.moj.gov.tw/LawClass/LawSearchContent.aspx?pcode=A0000001&kw=%e7%ab%8b%e6%b3%95%e5%a7%94%e5%93%a1', publisher: '全國法規資料庫', accessDate: '2026-12-16' },

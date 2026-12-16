@@ -100,7 +100,7 @@ export const tsmcArticle: Article = {
     { title: '晶圓廠區', url: 'https://www.tsmc.com/chinese/aboutTSMC/TSMC_Fabs', publisher: '台積電', accessDate: '2026-12-16' },
     { title: '3巨頭出席台積電亞利桑那州廠移機 市值達2.8兆美元', author: '張建中', url: 'https://www.cna.com.tw/news/afe/202212070201.aspx', publisher: '中央社', date: '2022-12-07', accessDate: '2026-12-16' },
     { title: '台積電擴大對美投資至少1000億美元蓋新廠 川普：可避免關稅', url: 'https://www.cna.com.tw/news/aopl/202503040013.aspx', publisher: '中央社', date: '2025-03-04', accessDate: '2026-12-16' },
-    { title: '台積電熊本廠開幕 年底量產成為[[japan|日本]]最先進晶圓廠', author: '張建中、楊明珠', url: 'https://www.cna.com.tw/news/afe/202402240022.aspx?topic=4429', publisher: '中央社', date: '2024-02-24', accessDate: '2026-12-16' },
+    { title: '台積電熊本廠開幕 年底量產成為日本最先進晶圓廠', author: '張建中、楊明珠', url: 'https://www.cna.com.tw/news/afe/202402240022.aspx?topic=4429', publisher: '中央社', date: '2024-02-24', accessDate: '2026-12-16' },
     { title: '台積電德國廠動土 專家：擴車電市場分散供應鏈風險', author: '鍾榮峰', url: 'https://www.cna.com.tw/news/afe/202408200357.aspx', publisher: '中央社', date: '2024-08-20', accessDate: '2026-12-16' },
     { title: '台積電2025年獲利1.71兆創新高　每股純益66.25元', url: 'https://www.cna.com.tw/news/aie/202601150166.aspx', publisher: '中央社', date: '2026-01-15', accessDate: '2026-12-16' },
     { title: '全球百大企業排名調查　台積電市值翻倍躍居第9名', url: 'https://www.cna.com.tw/news/afe/202606080092.aspx', publisher: '中央社', date: '2026-06-08', accessDate: '2026-12-16' },

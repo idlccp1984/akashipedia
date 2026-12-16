@@ -80,7 +80,7 @@ export const taipeiArticle: Article = {
     { title: '台灣人口連35個月負成長！每天少近300人、11月新生兒數跌破8千', url: 'https://news.ttv.com.tw/news/11512100000700W', publisher: '台視新聞', date: '2026-12-10', accessDate: '2026-12-16' },
     { title: '台灣人口連35個月負成長！全年新生兒恐跌破10萬人，哪個縣市出生率最低、人口最老？', url: 'https://www.businessweekly.com.tw/focus/blog/3023760', publisher: '商業周刊', accessDate: '2026-12-16' },
     { title: '台北市7萬新住民來自哪裡？越南不是最多！主計處公布數據，女性是男性的4倍', url: 'http://www.storm.mg/articles/1178355', author: '陳得馥', publisher: '風傳媒', accessDate: '2026-12-16' },
-    { title: '[[kuomintang|國民黨]]選前之夜回防雙北　力拚穩住地方執政版圖', url: 'https://www.cna.com.tw/news/aipl/202611210088.aspx', publisher: '中央社', date: '2026-11-21', accessDate: '2026-12-16' },
+    { title: '國民黨選前之夜回防雙北　力拚穩住地方執政版圖', url: 'https://www.cna.com.tw/news/aipl/202611210088.aspx', publisher: '中央社', date: '2026-11-21', accessDate: '2026-12-16' },
     { title: '台灣最高大樓排名 TOP 50｜台北101、高雄85、台北天空塔高度比較（2026）', url: 'https://www.tiandiren.tw/taiwan/tallest-buildings', publisher: '天地人', accessDate: '2026-12-16' },
     { title: '中選會公布年底大選競選經費上限　新北逾億元連江3019萬最低', url: 'https://www.cna.com.tw/news/aipl/202607170229.aspx', publisher: '中央社', date: '2026-07-17', accessDate: '2026-12-16' },
     { title: '臺北捷運營運概況', url: 'https://www-ws.gov.taipei/Download.ashx?u=LzAwMS9VcGxvYWQvMzkwL3JlbGZpbGUvMTk3MTcvMzMyNjg3OS83ZTNkZTBjYy1iNTUzLTRmYTgtODFjNC0xMTgwYjZmMDI0YmIucGRm&n=bTE4LnBkZg==', publisher: '臺北市政府交通局', accessDate: '2026-12-16' },
