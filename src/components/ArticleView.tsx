@@ -14,6 +14,7 @@ import {
   Play,
   Pause,
   FileText,
+  FolderTree,
 } from 'lucide-react';
 
 interface ArticleViewProps {
@@ -583,40 +584,52 @@ export function ArticleView({
         </section>
       )}
 
-      {/* 8. Category Box (Rounded Rectangle) */}
-      <div
-        aria-label="條目分類"
-        className="mt-8 px-4 py-3 border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#14181d] rounded-2xl text-[13px] font-sans flex flex-wrap items-center gap-y-1 text-[#202122] dark:text-neutral-300"
-      >
-        <button
-          onClick={() => onNavigate('categories')}
-          className="text-[#0645ad] dark:text-[#6b9eff] hover:underline cursor-pointer font-medium"
-          title="檢視全站分類索引"
-        >
-          分類
-        </button>
-        <span className="mr-1.5">：</span>
-        <ul className="inline-flex flex-wrap items-center m-0 p-0 list-none">
+      {/* 8. Categories (modern chips with full hierarchy path) */}
+      <div aria-label="條目分類" className="mt-10 font-sans">
+        <div className="flex items-center gap-2 mb-3">
+          <FolderTree className="w-4 h-4 text-neutral-400 dark:text-neutral-500 shrink-0" />
+          <button
+            onClick={() => onNavigate('categories')}
+            className="text-xs font-semibold tracking-wide text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors cursor-pointer"
+            title="檢視全站分類索引"
+          >
+            分類
+          </button>
+          <span aria-hidden="true" className="flex-1 border-t border-neutral-200 dark:border-neutral-800" />
+        </div>
+        <ul className="flex flex-wrap gap-2 m-0 p-0 list-none">
           {[article.category, ...(article.categories || [])]
-            .map((raw) => raw.split('/').pop()?.trim() || raw.trim())
-            .filter((cat, idx, arr) => cat && arr.indexOf(cat) === idx)
-            .map((cat, idx) => (
-              <li
-                key={cat}
-                className={`inline-flex items-center ${
-                  idx > 0
-                    ? "before:content-['|'] before:mx-2 before:text-neutral-300 dark:before:text-neutral-600"
-                    : ''
-                }`}
-              >
-                <button
-                  onClick={() => onNavigate('categories', cat)}
-                  className="text-[#0645ad] dark:text-[#6b9eff] hover:underline cursor-pointer"
-                >
-                  {cat}
-                </button>
-              </li>
-            ))}
+            .map((raw) => raw.split('/').map((part) => part.trim()).filter(Boolean))
+            .filter((parts, idx, arr) => parts.length > 0 && arr.findIndex((other) => other.join('/') === parts.join('/')) === idx)
+            .map((parts) => {
+              const leaf = parts[parts.length - 1];
+              return (
+                <li key={parts.join('/')}>
+                  <button
+                    onClick={() => onNavigate('categories', leaf)}
+                    title={`檢視分類：${parts.join(' / ')}`}
+                    className="group inline-flex items-center gap-1 rounded-full bg-neutral-100 dark:bg-neutral-800/80 hover:bg-neutral-900 dark:hover:bg-neutral-100 px-3.5 py-1.5 text-[13px] leading-none transition-colors cursor-pointer"
+                  >
+                    {parts.map((part, partIdx) => (
+                      <span key={partIdx} className="inline-flex items-center gap-1">
+                        {partIdx > 0 && (
+                          <ChevronRight className="w-3 h-3 text-neutral-400 dark:text-neutral-500 group-hover:text-neutral-500 dark:group-hover:text-neutral-400" />
+                        )}
+                        <span
+                          className={
+                            partIdx === parts.length - 1
+                              ? 'font-medium text-neutral-800 dark:text-neutral-100 group-hover:text-white dark:group-hover:text-neutral-900'
+                              : 'text-neutral-500 dark:text-neutral-400 group-hover:text-neutral-300 dark:group-hover:text-neutral-600'
+                          }
+                        >
+                          {part}
+                        </span>
+                      </span>
+                    ))}
+                  </button>
+                </li>
+              );
+            })}
         </ul>
       </div>
 
