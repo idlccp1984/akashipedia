@@ -62,6 +62,19 @@ import { largeLanguageModelArticle } from './large-language-model';
 
 import { nationalCulturalMemoryBankArticle } from './national-cultural-memory-bank';
 
+import { taichungArticle } from './taichung';
+import { tainanArticle } from './tainan';
+import { presidentialOfficeArticle } from './presidential-office';
+import { judicialYuanArticle } from './judicial-yuan';
+import { controlYuanArticle } from './control-yuan';
+import { examinationYuanArticle } from './examination-yuan';
+import { maYingJeouArticle } from './ma-ying-jeou';
+import { taiwanPeoplesPartyArticle } from './taiwan-peoples-party';
+import { centralElectionCommissionArticle } from './central-election-commission';
+import { taoyuanCityCouncilArticle } from './taoyuan-city-council';
+import { tsmcArticle } from './tsmc';
+import { openaiArticle } from './openai';
+
 export const articles: Article[] = [
   taiwanArticle,
   taiwanMdArticle,
@@ -101,4 +114,16 @@ export const articles: Article[] = [
   robertTsaoArticle,
   largeLanguageModelArticle,
   nationalCulturalMemoryBankArticle,
+  taichungArticle,
+  tainanArticle,
+  presidentialOfficeArticle,
+  judicialYuanArticle,
+  controlYuanArticle,
+  examinationYuanArticle,
+  maYingJeouArticle,
+  taiwanPeoplesPartyArticle,
+  centralElectionCommissionArticle,
+  taoyuanCityCouncilArticle,
+  tsmcArticle,
+  openaiArticle,
 ];

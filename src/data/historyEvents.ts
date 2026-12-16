@@ -15,6 +15,13 @@ export const allHistoryEvents: HistoryEvent[] = [
   { date: '2025-11-13', monthDay: '11-13', year: 2025, month: 11, day: 13, title: '泉州公安懸賞通告八炯閩南狼', articleId: 'min-nan-lang', articleTitle: '閩南狼', category: '政治' },
   { date: '1986-09-28', monthDay: '09-28', year: 1986, month: 9, day: 28, title: '民主進步黨創黨', articleId: 'democratic-progressive-party', articleTitle: '民主進步黨', category: '政治' },
   { date: '2024-05-20', monthDay: '05-20', year: 2024, month: 5, day: 20, title: '賴清德就任總統', articleId: 'lai-ching-te', articleTitle: '賴清德', category: '政治' },
+  { date: '2010-12-25', monthDay: '12-25', year: 2010, month: 12, day: 25, title: '台中縣市合併升格直轄市', articleId: 'taichung', articleTitle: '台中市', category: '歷史' },
+  { date: '2010-12-25', monthDay: '12-25', year: 2010, month: 12, day: 25, title: '台南縣市合併升格直轄市', articleId: 'tainan', articleTitle: '台南市', category: '歷史' },
+  { date: '2014-12-25', monthDay: '12-25', year: 2014, month: 12, day: 25, title: '桃園市議會改制成立', articleId: 'taoyuan-city-council', articleTitle: '桃園市議會', category: '政治' },
+  { date: '2008-05-20', monthDay: '05-20', year: 2008, month: 5, day: 20, title: '馬英九就任總統', articleId: 'ma-ying-jeou', articleTitle: '馬英九', category: '政治' },
+  { date: '2019-08-06', monthDay: '08-06', year: 2019, month: 8, day: 6, title: '台灣民眾黨創黨', articleId: 'taiwan-peoples-party', articleTitle: '台灣民眾黨', category: '政治' },
+  { date: '1987-02-21', monthDay: '02-21', year: 1987, month: 2, day: 21, title: '台積電成立', articleId: 'tsmc', articleTitle: '台積電', category: '科技' },
+  { date: '2015-12-11', monthDay: '12-11', year: 2015, month: 12, day: 11, title: 'OpenAI創辦', articleId: 'openai', articleTitle: 'OpenAI', category: '科技' },
 ];
 
 export function formatEventDate(dateStr: string): string {

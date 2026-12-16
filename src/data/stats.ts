@@ -17,6 +17,13 @@ export const statsData: StatItem[] = [
   { value: '54', label: '國立臺灣大學QS全球排名', articleId: 'national-taiwan-university', category: '教育', detail: '2027 QS世界大學排名，2026年6月公布。' },
   { value: '5兆', label: '輝達市值（美元）', articleId: 'nvidia', category: '科技' },
   { value: '113', label: '立法委員席次', articleId: 'legislative-yuan', category: '政治' },
+  { value: '2,866,478', label: '台中市人口（2026年11月底）', articleId: 'taichung', category: '人口', detail: '面積2,214.8968平方公里，共29區。' },
+  { value: '37', label: '台南市行政區數', articleId: 'tainan', category: '地理', detail: '面積2,191.6531平方公里，人口約184萬。' },
+  { value: '65', label: '桃園市議會議員席次（第四屆）', articleId: 'taoyuan-city-council', category: '政治', detail: '2026年選舉國民黨30席、民進黨24席、民眾黨2席、無黨籍9席。' },
+  { value: '1,650億', label: '台積電亞利桑那投資（美元）', articleId: 'tsmc', category: '科技' },
+  { value: '2', label: '台積電先進製程量產節點（奈米）', articleId: 'tsmc', category: '科技', detail: '2奈米於2025年第4季量產。' },
+  { value: '2015', label: 'OpenAI創辦年份', articleId: 'openai', category: '科技', detail: '2025年10月重組為公益公司。' },
+  { value: '17', label: '柯文哲一審合併執行刑期（年）', articleId: 'taiwan-peoples-party', category: '政治', detail: '台北地院2026年3月26日一審判決，二審審理中。' },
 ];
 
 export const didYouKnowData: DidYouKnowItem[] = [
@@ -36,4 +43,14 @@ export const didYouKnowData: DidYouKnowItem[] = [
   { articleId: 'kuma-academy', fact: '黑熊學院開設民防課程，課程內容包含基礎救護和防災避難。', category: '社會' },
   { articleId: 'han-kuo-yu', fact: '韓國瑜2020年遭罷免高雄市市長，2024年當選立法院院長。', category: '政治' },
   { articleId: 'national-cultural-memory-bank', fact: '國家文化記憶庫2020年10月17日上線，收錄逾270萬筆文化資料。', category: '文化' },
+  { articleId: 'taichung', fact: '台中市2026年市長選舉由何欣純以776,310票當選，台中市人口約286萬，為台灣人口第二多的城市。', category: '政治' },
+  { articleId: 'tainan', fact: '台南市2026年選出首位女性市長陳亭妃，全市共37個行政區。', category: '政治' },
+  { articleId: 'presidential-office', fact: '總統府建築原為日治時期台灣總督府，現為國定古蹟，定期開放參觀。', category: '歷史' },
+  { articleId: 'judicial-yuan', fact: '司法院大法官現任8人，院長由謝銘洋自2024年11月起代理。', category: '政治' },
+  { articleId: 'control-yuan', fact: '監察院第7屆監察委員提名2026年9月遭立法院全數否決，院長與監察委員全數出缺。', category: '政治' },
+  { articleId: 'ma-ying-jeou', fact: '馬英九2008年至2016年擔任總統，2015年在新加坡與習近平會面。', category: '政治' },
+  { articleId: 'taiwan-peoples-party', fact: '台灣民眾黨2019年由柯文哲創黨，2026年首度在桃園市議會拿下2席。', category: '政治' },
+  { articleId: 'taoyuan-city-council', fact: '桃園市議會第四屆議員65席，2026年選舉藍綠均未過半，民眾黨首度進入議會。', category: '政治' },
+  { articleId: 'tsmc', fact: '台積電1987年成立，2奈米製程於2025年第4季量產。', category: '科技' },
+  { articleId: 'openai', fact: 'OpenAI 2015年創辦，2025年10月重組為公益公司。', category: '科技' },
 ];
