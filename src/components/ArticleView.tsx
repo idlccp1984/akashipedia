@@ -265,30 +265,30 @@ export function ArticleView({
 
       {/* 2. Borderless Full-Width Top Banner (when available) OR Standard Title Header */}
       {hasActiveBanner ? (
-        <header className="relative w-full h-[240px] sm:h-[290px] md:h-[340px] lg:h-[380px] xl:h-[410px] overflow-hidden bg-[#fcfcfd] dark:bg-[#101418] mb-1 sm:mb-2">
+        <header className="relative w-full overflow-hidden bg-neutral-950 mb-1 sm:mb-2">
+          {/* Blurred backdrop fills the space around the uncropped banner image */}
+          <img
+            src={article.banner!.url}
+            alt=""
+            aria-hidden="true"
+            referrerPolicy="no-referrer"
+            className="absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-50 pointer-events-none"
+          />
+          {/* Full banner image, never cropped */}
           <img
             src={article.banner!.url}
             alt={article.banner!.alt || article.title}
             referrerPolicy="no-referrer"
             onError={() => setBannerError(true)}
-            className="w-full h-full object-cover object-center block"
+            className="relative mx-auto block w-auto max-w-full h-auto max-h-[75vh] object-contain"
           />
           {/* Legibility dark scrim behind title area */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent pointer-events-none"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-tr from-black/55 via-black/15 to-transparent pointer-events-none"
-          />
-          {/* Smooth gradient transition from banner into article background */}
-          <div
-            aria-hidden="true"
-            className="absolute inset-x-0 bottom-0 h-20 sm:h-24 bg-gradient-to-t from-[#fcfcfd] via-[#fcfcfd]/80 to-transparent dark:from-[#101418] dark:via-[#101418]/80 pointer-events-none"
+            className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/70 via-black/25 to-transparent pointer-events-none"
           />
           <div className="absolute inset-x-0 bottom-0 z-10">
-            <div className="max-w-4xl mx-auto px-4 sm:px-6 pb-16 sm:pb-20 pt-10 flex items-end justify-between gap-4">
+            <div className="max-w-4xl mx-auto px-4 sm:px-6 pb-5 sm:pb-6 pt-10 flex items-end justify-between gap-4">
               <h1 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-white tracking-tight leading-tight drop-shadow-sm text-balance">
                 {article.title}
               </h1>
@@ -371,13 +371,21 @@ export function ArticleView({
 
               {article.infobox?.image && !infoboxImgError && (
                 <figure className="sm:w-44 shrink-0 pt-2 text-center space-y-1.5">
-                  <img
-                    src={article.infobox.image.url}
-                    alt={article.infobox.image.alt || boxTitle}
-                    referrerPolicy="no-referrer"
-                    onError={() => setInfoboxImgError(true)}
-                    className="mx-auto max-h-44 w-full object-cover rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900"
-                  />
+                  <a
+                    href={article.infobox.image.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="點擊查看原圖"
+                    className="block"
+                  >
+                    <img
+                      src={article.infobox.image.url}
+                      alt={article.infobox.image.alt || boxTitle}
+                      referrerPolicy="no-referrer"
+                      onError={() => setInfoboxImgError(true)}
+                      className="mx-auto block h-auto w-auto max-w-full max-h-80 object-contain"
+                    />
+                  </a>
                   {article.infobox.image.caption && (
                     <figcaption className="text-[11px] text-neutral-500 dark:text-neutral-400 leading-tight">
                       {article.infobox.image.caption}
@@ -392,7 +400,7 @@ export function ArticleView({
 
       {/* 5. Table of Contents */}
       {numberedHeadings.length > 0 && (
-        <nav className="my-6 p-4 rounded-xl bg-neutral-50 dark:bg-[#14181d] border border-neutral-200 dark:border-neutral-800">
+        <nav className="my-6">
           <div className="flex items-center justify-between">
             <button
               onClick={() => setTocOpen(!tocOpen)}
@@ -569,7 +577,7 @@ export function ArticleView({
       {/* 8. Category Box (Rounded Rectangle) */}
       <div
         aria-label="條目分類"
-        className="mt-8 px-4 py-3 border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#14181d] rounded-2xl text-[13px] font-sans flex flex-wrap items-center gap-y-1 text-[#202122] dark:text-neutral-300"
+        className="mt-8 text-[13px] font-sans flex flex-wrap items-center gap-y-1 text-[#202122] dark:text-neutral-300"
       >
         <button
           onClick={() => onNavigate('categories')}
@@ -614,7 +622,7 @@ export function ArticleView({
               <button
                 key={rel.id}
                 onClick={() => onSelectArticle(rel.id)}
-                className="text-left p-3.5 rounded-xl border border-neutral-200 dark:border-neutral-800 hover:border-neutral-400 dark:hover:border-neutral-600 bg-white dark:bg-[#14181d] transition-colors group cursor-pointer"
+                className="text-left py-2 transition-colors group cursor-pointer"
               >
                 <div className="flex items-center gap-2 mb-1">
                   <span className="text-base shrink-0">{rel.icon}</span>
