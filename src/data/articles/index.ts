@@ -127,6 +127,8 @@ import { chatgptArticle } from './chatgpt';
 
 import { semiconductorArticle } from './semiconductor';
 
+import { miinArticle } from './miin';
+
 export const articles: Article[] = [
   taiwanArticle,
   taiwanMdArticle,
@@ -204,4 +206,5 @@ export const articles: Article[] = [
   wikipediaArticle,
   chatgptArticle,
   semiconductorArticle,
+  miinArticle,
 ];

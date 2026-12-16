@@ -57,4 +57,5 @@ export const didYouKnowData: DidYouKnowItem[] = [
   { articleId: 'thinking-taiwan', fact: '想想論壇2012年8月5日上線，2025年10月改版重啟。', category: '媒體' },
   { articleId: 'threads', fact: 'Threads上線5天註冊破1億，台灣使用者暱稱它為「脆」。', category: '科技' },
   { articleId: 'wikipedia', fact: '維基百科2026年1月公布逾6,500萬條目、300多種語言。', category: '科技' },
+  { articleId: 'miin', fact: '迷音由PTT創辦人杜奕瑾主導，用AI標記協同操作帳號，2026年6月掀起Threads遷徙潮。', category: '科技' },
 ];
