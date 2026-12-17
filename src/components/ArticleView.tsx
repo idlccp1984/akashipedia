@@ -525,6 +525,8 @@ export function ArticleView({
             onNavigateInternalLink={(slug) => onSelectArticle(slug)}
             sources={article.sources}
             onClickFootnote={handleJumpToReference}
+            autoLink
+            currentArticleId={article.id}
           />
         </section>
       )}

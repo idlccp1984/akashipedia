@@ -2,10 +2,87 @@ import React, { useMemo, useState } from 'react';
 import { Volume2, Play, Pause, Film, ExternalLink, ImageOff } from 'lucide-react';
 import { NewsSource } from '../types';
 import { articles } from '../data/articles';
+import { plannedArticleLinks, articleAliases } from '../data/redLinks';
 
 const EXISTING_ARTICLE_IDS = new Set(articles.map((a) => a.id));
 
 const WIKILINK_ALIASES: Record<string, string> = {};
+
+// 自動內部連結：正文首次出現的條目名稱、別稱、即將製作條目（紅鏈）自動加上連結。
+// 只套用在條目正文（MarkdownRenderer autoLink），不套用導言、章節標題、參考資料。
+const AUTO_LINK_TERMS: { term: string; slug: string }[] = (() => {
+  const map = new Map<string, string>();
+  for (const a of articles) {
+    if (a.title.length >= 2) map.set(a.title, a.id);
+  }
+  for (const [term, slug] of Object.entries(articleAliases)) map.set(term, slug);
+  for (const [term, slug] of Object.entries(plannedArticleLinks)) {
+    if (!map.has(term)) map.set(term, slug);
+  }
+  return [...map.entries()]
+    .map(([term, slug]) => ({ term, slug }))
+    .sort((a, b) => b.term.length - a.term.length);
+})();
+
+interface AutoLinkContext {
+  seen: Set<string>;
+  currentArticleId?: string;
+}
+
+function renderPlainWithAutoLinks(
+  text: string,
+  ctx: AutoLinkContext,
+  onNavigateInternalLink: ((slug: string) => void) | undefined,
+  keyPrefix: string
+): React.ReactNode[] {
+  const nodes: React.ReactNode[] = [];
+  let rest = text;
+  let n = 0;
+  while (rest.length > 0) {
+    let best: { index: number; term: string; slug: string } | null = null;
+    for (const { term, slug } of AUTO_LINK_TERMS) {
+      if (slug === ctx.currentArticleId || ctx.seen.has(slug)) continue;
+      const idx = rest.indexOf(term);
+      if (idx === -1) continue;
+      if (
+        !best ||
+        idx < best.index ||
+        (idx === best.index && term.length > best.term.length)
+      ) {
+        best = { index: idx, term, slug };
+        if (idx === 0) break;
+      }
+    }
+    if (!best) {
+      nodes.push(rest);
+      break;
+    }
+    if (best.index > 0) nodes.push(rest.substring(0, best.index));
+    ctx.seen.add(best.slug);
+    const { term, slug } = best;
+    const isRedLink = !EXISTING_ARTICLE_IDS.has(slug);
+    nodes.push(
+      <a
+        key={`${keyPrefix}-auto-${n++}`}
+        href={`#article?id=${slug}`}
+        onClick={(e) => {
+          e.preventDefault();
+          if (onNavigateInternalLink) {
+            onNavigateInternalLink(slug);
+          } else {
+            window.location.hash = `#article?id=${slug}`;
+          }
+        }}
+        className={isRedLink ? "inline-block text-red-600 dark:text-red-400 border-b border-dashed border-red-400 hover:text-red-800 dark:hover:text-red-300 font-medium transition-colors cursor-pointer" : "inline-block text-sky-700 dark:text-sky-300 border-b border-dashed border-sky-500 hover:border-sky-700 hover:text-sky-900 dark:hover:text-sky-100 font-medium transition-colors cursor-pointer"}
+        title={isRedLink ? `條目尚未建立：${term}` : `前往內部條目：${term} (${slug})`}
+      >
+        {term}
+      </a>
+    );
+    rest = rest.substring(best.index + term.length);
+  }
+  return nodes;
+}
 
 type ParsedVideoSource =
   | { kind: 'iframe'; embedUrl: string; provider: 'YouTube' | 'Vimeo' }
@@ -286,7 +363,8 @@ function renderInlineFormatting(
   text: string,
   onNavigateInternalLink?: (slug: string) => void,
   sources?: NewsSource[],
-  onClickFootnote?: (refNum: number) => void
+  onClickFootnote?: (refNum: number) => void,
+  autoCtx?: AutoLinkContext | null
 ): React.ReactNode[] {
   const nodes: React.ReactNode[] = [];
   let remaining = text;
@@ -299,12 +377,21 @@ function renderInlineFormatting(
   while (remaining.length > 0) {
     const match = remaining.match(tokenRegex);
     if (!match || match.index === undefined) {
-      nodes.push(remaining);
+      if (autoCtx) {
+        nodes.push(...renderPlainWithAutoLinks(remaining, autoCtx, onNavigateInternalLink, `plain-${keyIndex++}`));
+      } else {
+        nodes.push(remaining);
+      }
       break;
     }
 
     if (match.index > 0) {
-      nodes.push(remaining.substring(0, match.index));
+      const plain = remaining.substring(0, match.index);
+      if (autoCtx) {
+        nodes.push(...renderPlainWithAutoLinks(plain, autoCtx, onNavigateInternalLink, `plain-${keyIndex++}`));
+      } else {
+        nodes.push(plain);
+      }
     }
 
     const matchedStr = match[0];
@@ -341,6 +428,7 @@ function renderInlineFormatting(
       const rawSlug = match[3].trim();
       const slug = WIKILINK_ALIASES[rawSlug.toLowerCase()] || rawSlug;
       const title = (match[4] || match[3]).trim();
+      if (autoCtx) autoCtx.seen.add(slug);
       const isRedLink = !EXISTING_ARTICLE_IDS.has(slug);
       nodes.push(
         <a
@@ -378,7 +466,7 @@ function renderInlineFormatting(
     } else if (matchedStr.startsWith('**')) {
       nodes.push(
         <strong key={`inline-bold-${keyIndex++}`} className="font-semibold text-neutral-900 dark:text-neutral-100">
-          {renderInlineFormatting(match[7], onNavigateInternalLink, sources, onClickFootnote)}
+          {renderInlineFormatting(match[7], onNavigateInternalLink, sources, onClickFootnote, autoCtx)}
         </strong>
       );
     } else if (matchedStr.startsWith('`')) {
@@ -414,6 +502,8 @@ export interface MarkdownRendererProps {
   onNavigateInternalLink?: (slug: string) => void;
   sources?: NewsSource[];
   onClickFootnote?: (refNum: number) => void;
+  autoLink?: boolean;
+  currentArticleId?: string;
 }
 
 export function InlineMarkdown({
@@ -437,11 +527,19 @@ export function MarkdownRenderer({
   onNavigateInternalLink,
   sources,
   onClickFootnote,
+  autoLink,
+  currentArticleId,
 }: MarkdownRendererProps) {
+  const autoCtx: AutoLinkContext | null = autoLink
+    ? { seen: new Set<string>(), currentArticleId }
+    : null;
   if (!content) return null;
 
   const renderInline = (t: string) =>
-    renderInlineFormatting(t, onNavigateInternalLink, sources, onClickFootnote);
+    renderInlineFormatting(t, onNavigateInternalLink, sources, onClickFootnote, autoCtx);
+  // 章節標題禁止內部連結，一律不自動加鏈
+  const renderHeadingInline = (t: string) =>
+    renderInlineFormatting(t, onNavigateInternalLink, sources, onClickFootnote, null);
 
   const chapterMap = useMemo(() => {
     const list = extractChapterSections(content);
@@ -604,7 +702,7 @@ export function MarkdownRenderer({
             id={id}
             className="text-2xl sm:text-3xl font-serif font-bold mt-8 mb-4 pb-2 border-b border-neutral-200 dark:border-neutral-800 text-neutral-900 dark:text-neutral-100 scroll-mt-20"
           >
-            {renderInline(text)}
+            {renderHeadingInline(text)}
           </h1>
         );
       } else if (level === 2) {
@@ -617,7 +715,7 @@ export function MarkdownRenderer({
             id={id}
           >
             <h2 className="text-xl sm:text-2xl font-serif font-semibold text-neutral-900 dark:text-neutral-100 flex-1 min-w-0">
-              {renderInline(text)}
+              {renderHeadingInline(text)}
             </h2>
             {onReadChapter && (
               <button
@@ -670,7 +768,7 @@ export function MarkdownRenderer({
             id={id}
           >
             <h3 className="text-lg sm:text-xl font-serif font-medium text-neutral-900 dark:text-neutral-100 flex-1 min-w-0">
-              {renderInline(text)}
+              {renderHeadingInline(text)}
             </h3>
             {onReadChapter && (
               <button
@@ -706,7 +804,7 @@ export function MarkdownRenderer({
             id={id}
             className="text-base font-semibold mt-4 mb-2 text-neutral-900 dark:text-neutral-100 scroll-mt-20"
           >
-            {renderInline(text)}
+            {renderHeadingInline(text)}
           </h4>
         );
       }

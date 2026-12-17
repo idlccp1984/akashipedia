@@ -2,16 +2,16 @@ import { Article } from '../../types';
 
 export const omaimaiArticle: Article = {
   id: 'omaimai',
-  title: '歐麥麥麥',
+  title: '鷗麥麥麥',
   category: '人物',
   categories: ['人物/虛擬YouTuber', '文化/虛擬偶像', '娛樂/網路影音', '科技/Live2D', '社會/粉絲文化'],
   date: '2026-12-17',
   icon: '🪿',
-  excerpt: '歐麥麥麥正字為鷗麥麥麥，是臺灣YouTuber放火旗下的虛擬YouTuber，2025年1月17日初配信，2026年舉行首場個人線下演唱會。',
+  excerpt: '鷗麥麥麥是臺灣YouTuber放火旗下的虛擬YouTuber，2025年1月17日初配信，2026年舉行首場個人線下演唱會。',
   infobox: {
-    title: '歐麥麥麥',
+    title: '鷗麥麥麥',
     rows: [
-      { label: '正字', value: '鷗麥麥麥' },
+      { label: '常見誤寫', value: '歐麥麥麥' },
       { label: '暱稱', value: 'Maii、麥麥' },
       { label: '頻道', value: '鷗麥麥麥 Maii ch.' },
       { label: '所屬', value: '放火旗下' },
@@ -22,7 +22,7 @@ export const omaimaiArticle: Article = {
       { label: '角色設計', value: '米豆綠' },
     ],
   },
-  markdown: `**歐麥麥麥**正字為鷗麥麥麥，是臺灣[[youtube|YouTuber]]放火旗下的虛擬YouTuber，以不會飛的海鷗形象進行直播活動。
+  markdown: `**鷗麥麥麥**是臺灣[[youtube|YouTuber]]放火旗下的虛擬YouTuber，以不會飛的海鷗形象進行直播活動。
 
 ## 名稱
 

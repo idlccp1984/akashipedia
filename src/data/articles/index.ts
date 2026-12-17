@@ -1,4 +1,5 @@
 import { Article } from '../../types';
+import { articleImages } from '../articleImages';
 import { wangFeiArticle } from './wang-fei-tian-beng-kai-ju';
 import { taiwanArticle } from './taiwan';
 import { taiwanMdArticle } from './taiwan-md';
@@ -162,7 +163,7 @@ import { seoulArticle } from './seoul';
 import { pyongyangArticle } from './pyongyang';
 import { teacherLiArticle } from './teacher-li';
 
-export const articles: Article[] = [
+const rawArticles: Article[] = [
   taiwanArticle,
   taiwanMdArticle,
   taihuArticle,
@@ -263,3 +264,18 @@ export const articles: Article[] = [
   pyongyangArticle,
   teacherLiArticle,
 ];
+
+// 條目本身未設資訊框圖片時，套用自由授權圖片登記表（src/data/articleImages.ts）
+export const articles: Article[] = rawArticles.map((article) => {
+  const image = articleImages[article.id];
+  if (!image || article.infobox?.image) return article;
+  return {
+    ...article,
+    infobox: {
+      title: article.title,
+      rows: [],
+      ...article.infobox,
+      image: { url: image.url, caption: image.caption, alt: article.title },
+    },
+  };
+});

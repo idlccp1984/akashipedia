@@ -66,7 +66,7 @@ export const didYouKnowData: DidYouKnowItem[] = [
   { articleId: 'threads', fact: '上線5天註冊破1億、台灣使用者暱稱為「脆」的是**[[threads|哪個平台]]**？', category: '科技' },
   { articleId: 'wikipedia', fact: '2026年1月公布逾6,500萬條目、300多種語言的是**[[wikipedia|哪部百科全書]]**？', category: '科技' },
   { articleId: 'miin', fact: '由PTT創辦人杜奕瑾主導、用AI標記協同操作帳號的是**[[miin|哪個平台]]**？', category: '科技' },
-  { articleId: 'omaimai', fact: '正字為鷗麥麥麥、2025年1月17日初配信當天訂閱破15萬的是**[[omaimai|哪位虛擬YouTuber]]**？', category: '文化' },
+  { articleId: 'omaimai', fact: '第一字為海鷗的「鷗」、2025年1月17日初配信當天訂閱破15萬的是**[[omaimai|哪位虛擬YouTuber]]**？', category: '文化' },
   { articleId: 'laogao-xiaomo', fact: '頻道訂閱約671萬、「五歲抬頭」來自口誤的是**[[laogao-xiaomo|哪個頻道]]**？', category: '媒體' },
   { articleId: 'cai-hei-pi', fact: '首位獲得交通部金路獎特殊貢獻獎的YouTuber是**[[cai-hei-pi|哪位]]**？', category: '媒體' },
   { articleId: 'groundhog', fact: '代表作包含《小粉紅的一生》和《審查員的一生》的是**[[groundhog|哪位YouTuber]]**？', category: '媒體' },
