@@ -263,7 +263,7 @@ export function ArticleView({
           {/* Legibility dark scrim behind title area */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent pointer-events-none"
+            className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent pointer-events-none"
           />
           <div
             aria-hidden="true"
@@ -272,11 +272,11 @@ export function ArticleView({
           {/* Smooth gradient transition from banner into article background */}
           <div
             aria-hidden="true"
-            className="absolute inset-x-0 bottom-0 h-20 sm:h-24 bg-gradient-to-t from-[#fcfcfd] via-[#fcfcfd]/80 to-transparent dark:from-[#101418] dark:via-[#101418]/80 pointer-events-none"
+            className="absolute inset-x-0 bottom-0 h-10 sm:h-16 bg-gradient-to-t from-[#fcfcfd] via-[#fcfcfd]/60 to-transparent dark:from-[#101418] dark:via-[#101418]/80 pointer-events-none"
           />
           <div className="absolute inset-x-0 bottom-0 z-10">
             <div className="max-w-4xl mx-auto px-4 sm:px-6 pb-16 sm:pb-20 pt-10 flex items-end justify-between gap-4">
-              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-white tracking-tight leading-tight drop-shadow-sm text-balance">
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-white tracking-tight leading-tight drop-shadow-md [text-shadow:0_1px_8px_rgba(0,0,0,0.55)] text-balance">
                 {article.title}
               </h1>
               {speechButton(true)}
