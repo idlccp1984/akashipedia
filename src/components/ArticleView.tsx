@@ -241,30 +241,6 @@ export function ArticleView({
 
   return (
     <article className="w-full">
-      {/* 1. Breadcrumbs */}
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-5 sm:pt-8 pb-3 sm:pb-4">
-        <nav aria-label="麵包屑導覽" className="flex items-center gap-1.5 text-xs text-neutral-500 dark:text-neutral-400">
-          <button
-            onClick={() => onNavigate('home')}
-            className="hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors cursor-pointer inline-flex items-center gap-1 whitespace-nowrap shrink-0"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>首頁</span>
-          </button>
-          <ChevronRight className="w-3.5 h-3.5 text-neutral-400 shrink-0" />
-          <button
-            onClick={() => onNavigate('categories', article.category.split('/').pop() || article.category)}
-            className="hover:text-blue-700 dark:hover:text-blue-400 hover:underline transition-colors cursor-pointer whitespace-nowrap shrink-0"
-          >
-            {article.category.split('/').pop() || article.category}
-          </button>
-          <ChevronRight className="w-3.5 h-3.5 text-neutral-400 shrink-0" />
-          <span className="text-neutral-900 dark:text-neutral-100 font-medium truncate max-w-[220px] sm:max-w-sm">
-            {article.title}
-          </span>
-        </nav>
-      </div>
-
       {/* 2. Borderless Full-Width Top Banner (when available) OR Standard Title Header */}
       {hasActiveBanner ? (
         <header className="relative w-full overflow-hidden bg-neutral-950 mb-1 sm:mb-2">
@@ -287,16 +263,16 @@ export function ArticleView({
           {/* Legibility dark scrim behind title area */}
           <div
             aria-hidden="true"
-            className="hidden sm:block absolute inset-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent pointer-events-none"
+            className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent pointer-events-none"
           />
           <div
             aria-hidden="true"
-            className="hidden sm:block absolute inset-0 bg-gradient-to-tr from-black/55 via-black/15 to-transparent pointer-events-none"
+            className="absolute inset-0 bg-gradient-to-tr from-black/55 via-black/15 to-transparent pointer-events-none"
           />
           {/* Smooth gradient transition from banner into article background */}
           <div
             aria-hidden="true"
-            className="hidden sm:block absolute inset-x-0 bottom-0 h-20 sm:h-24 bg-gradient-to-t from-[#fcfcfd] via-[#fcfcfd]/80 to-transparent dark:from-[#101418] dark:via-[#101418]/80 pointer-events-none"
+            className="absolute inset-x-0 bottom-0 h-20 sm:h-24 bg-gradient-to-t from-[#fcfcfd] via-[#fcfcfd]/80 to-transparent dark:from-[#101418] dark:via-[#101418]/80 pointer-events-none"
           />
           <div className="relative sm:absolute sm:inset-x-0 sm:bottom-0 z-10">
             <div className="max-w-4xl mx-auto px-4 sm:px-6 pb-3 sm:pb-20 pt-3 sm:pt-10 flex items-end justify-between gap-4">
