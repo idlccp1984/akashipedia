@@ -46,7 +46,7 @@ export function Header({
   ];
 
   return (
-    <header className="sticky top-0 z-40 bg-white/95 dark:bg-[#101418]/95 backdrop-blur-md border-b border-neutral-200 dark:border-neutral-800 transition-colors">
+    <header className="relative z-40 bg-white/95 dark:bg-[#101418]/95 backdrop-blur-md border-b border-neutral-200 dark:border-neutral-800 transition-colors">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-4 md:gap-8">
         {/* Zone 1: Brand Wordmark (+ Sidebar Trigger) */}
         <div className="flex items-center gap-2 shrink-0">
