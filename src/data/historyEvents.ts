@@ -22,6 +22,12 @@ export const allHistoryEvents: HistoryEvent[] = [
   { date: '2019-08-06', monthDay: '08-06', year: 2019, month: 8, day: 6, title: '台灣民眾黨創黨', articleId: 'taiwan-peoples-party', articleTitle: '台灣民眾黨', category: '政治' },
   { date: '1987-02-21', monthDay: '02-21', year: 1987, month: 2, day: 21, title: '台積電成立', articleId: 'tsmc', articleTitle: '台積電', category: '科技' },
   { date: '2015-12-11', monthDay: '12-11', year: 2015, month: 12, day: 11, title: 'OpenAI創辦', articleId: 'openai', articleTitle: 'OpenAI', category: '科技' },
+  { date: '2013-12-28', monthDay: '12-28', year: 2013, month: 12, day: 28, title: '習近平到慶豐包子舖用餐', articleId: 'rubao-culture', articleTitle: '辱包文化', category: '文化' },
+  { date: '1921-07-23', monthDay: '07-23', year: 1921, month: 7, day: 23, title: '中國共產黨第一次全國代表大會召開', articleId: 'chinese-communist-party', articleTitle: '中國共產黨', category: '歷史' },
+  { date: '1848-02-21', monthDay: '02-21', year: 1848, month: 2, day: 21, title: '《共產黨宣言》出版', articleId: 'communist-party', articleTitle: '共產黨', category: '歷史' },
+  { date: '1948-08-15', monthDay: '08-15', year: 1948, month: 8, day: 15, title: '大韓民國政府成立', articleId: 'south-korea', articleTitle: '韓國', category: '歷史' },
+  { date: '1948-09-09', monthDay: '09-09', year: 1948, month: 9, day: 9, title: '朝鮮民主主義人民共和國成立', articleId: 'north-korea', articleTitle: '北朝鮮', category: '歷史' },
+  { date: '1953-06-15', monthDay: '06-15', year: 1953, month: 6, day: 15, title: '習近平出生', articleId: 'xi-jinping', articleTitle: '習近平', category: '政治' },
 ];
 
 export function formatEventDate(dateStr: string): string {

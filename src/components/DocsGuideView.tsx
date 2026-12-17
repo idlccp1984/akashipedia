@@ -28,6 +28,7 @@ export const myTopicArticle: Article = {
   category: '母分類/子分類',
   categories: ['補充母分類/補充子分類'],
   date: '2026-12-14',
+  // isDraft: true, // 草稿條目標示「這是草稿」，可加 draftNote 說明尚缺事項；達標後移除
   icon: '📘',
   excerpt: '一至兩句精準摘要，說明本條目定義與核心事實。',
   // 選填：若條目有橫幅圖片，會呈現無外框跨欄寬幅橫幅，標題疊加於左下漸層遮罩
@@ -329,6 +330,7 @@ export function DocsGuideView({ mode, onNavigate }: DocsGuideViewProps) {
                 { id: 'style-infobox', label: '資訊框（Infobox）欄位規範' },
                 { id: 'style-markdown', label: 'Markdown 與維基語法對照表' },
                 { id: 'style-category', label: '階層式分類命名慣例' },
+                { id: 'style-draft', label: '這是草稿：草稿條目標示' },
               ].map((item) => (
                 <li key={item.id}>
                   <button
@@ -588,6 +590,36 @@ export function DocsGuideView({ mode, onNavigate }: DocsGuideViewProps) {
               <code className="font-mono text-xs">categories</code> 補充次要跨領域分類；Repo 中完整文字版位於{' '}
               <code className="font-mono text-xs">docs/STYLE_GUIDE.md</code>。
             </p>
+          </section>
+
+          {/* 6. Draft Notice */}
+          <section id="style-draft" className="space-y-3 scroll-mt-20">
+            <h2 className="text-xl font-serif font-bold text-neutral-900 dark:text-neutral-100 border-b border-neutral-200 dark:border-neutral-800 pb-2">
+              6. 這是草稿：草稿條目標示
+            </h2>
+            <div className="p-4 rounded-xl border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/30 text-sm text-amber-900 dark:text-amber-100">
+              <div className="font-serif font-bold">這是草稿</div>
+              <p className="mt-1 leading-relaxed">
+                本條目目前是草稿，內容尚未完成查證和擴充，事實、來源和章節仍在修訂中，引用前請先核對參考資料。
+              </p>
+            </div>
+            <ul className="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
+              <li>
+                <strong>何時標示</strong>：條目尚未達到本站標準時標示為草稿，包括來源未達一般條目 12 筆、人物和事件條目 14 筆，章節未完整，導言事實未在正文承接，或查證尚未完成。
+              </li>
+              <li>
+                <strong>標示方法</strong>：在條目檔案設定 <code className="font-mono text-xs">isDraft: true</code>，條目頁會在導言上方顯示「這是草稿」標示；可用 <code className="font-mono text-xs">draftNote</code> 寫明尚缺事項，例如「尚缺原始來源和評價章節」。
+              </li>
+              <li>
+                <strong>草稿也要守紅線</strong>：草稿不是免查證許可。沒有來源支持的事實不得寫入，維基百科不得列入參考資料，評價必須具名歸屬，詞彙禁令和章節標題規範照常適用。
+              </li>
+              <li>
+                <strong>附屬欄位</strong>：草稿條目先不放入「你知道嗎」和關鍵數字，歷史時間軸只放已查證日期；條目完成後再同步補上。
+              </li>
+              <li>
+                <strong>移除標示</strong>：來源筆數達標、正文每段有引文、內部連結和階層分類齊備、完成 AI 腔檢查後，移除 <code className="font-mono text-xs">isDraft</code> 和 <code className="font-mono text-xs">draftNote</code>，條目即為正式條目。
+              </li>
+            </ul>
           </section>
         </article>
       )}

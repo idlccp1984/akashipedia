@@ -61,6 +61,8 @@ export interface Article {
   icon: string;
   banner?: ArticleBanner;
   infobox?: ArticleInfobox;
+  isDraft?: boolean; // true 時條目頁顯示「這是草稿」標示，規範見格式手冊
+  draftNote?: string; // 草稿尚缺事項說明，顯示於草稿標示內
 }
 
 export interface HistoryEvent {

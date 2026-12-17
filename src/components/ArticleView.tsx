@@ -322,6 +322,24 @@ export function ArticleView({
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 pb-8 sm:pb-10">
 
+      {/* Draft notice: 這是草稿 */}
+      {article.isDraft && (
+        <div role="note" aria-label="草稿標示" className="mb-6 p-4 rounded-xl border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/30 text-sm text-amber-900 dark:text-amber-100">
+          <div className="font-serif font-bold">這是草稿</div>
+          <p className="mt-1 leading-relaxed">
+            本條目目前是草稿，內容尚未完成查證和擴充，事實、來源和章節仍在修訂中，引用前請先核對參考資料。
+            {article.draftNote ? `尚缺事項：${article.draftNote}` : ''}
+          </p>
+          <button
+            type="button"
+            onClick={() => onNavigate('style-guide')}
+            className="mt-2 text-xs font-medium text-[#0645ad] dark:text-[#6b9eff] hover:underline cursor-pointer"
+          >
+            查看格式手冊「這是草稿」規範
+          </button>
+        </div>
+      )}
+
       {/* 3. Lead Section */}
       <div className="font-serif text-base text-neutral-800 dark:text-neutral-200 leading-relaxed space-y-4">
         <MarkdownRenderer

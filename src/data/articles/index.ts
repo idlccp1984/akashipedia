@@ -149,6 +149,19 @@ import { weiweiMengmengArticle } from './weiwei-mengmeng';
 
 import { laiHsiangTeArticle } from './lai-hsiang-te';
 
+import { gfwfrogArticle } from './gfwfrog';
+import { rutersArticle } from './ruters';
+import { rubaoCultureArticle } from './rubao-culture';
+import { xiJinpingArticle } from './xi-jinping';
+import { communistPartyArticle } from './communist-party';
+import { chineseCommunistPartyArticle } from './chinese-communist-party';
+import { southKoreaArticle } from './south-korea';
+import { northKoreaArticle } from './north-korea';
+import { kimJongUnArticle } from './kim-jong-un';
+import { seoulArticle } from './seoul';
+import { pyongyangArticle } from './pyongyang';
+import { teacherLiArticle } from './teacher-li';
+
 export const articles: Article[] = [
   taiwanArticle,
   taiwanMdArticle,
@@ -237,4 +250,16 @@ export const articles: Article[] = [
   yisuijunArticle,
   weiweiMengmengArticle,
   laiHsiangTeArticle,
+  gfwfrogArticle,
+  rutersArticle,
+  rubaoCultureArticle,
+  xiJinpingArticle,
+  communistPartyArticle,
+  chineseCommunistPartyArticle,
+  southKoreaArticle,
+  northKoreaArticle,
+  kimJongUnArticle,
+  seoulArticle,
+  pyongyangArticle,
+  teacherLiArticle,
 ];

@@ -31,6 +31,7 @@ export const myTopicArticle: Article = {
   category: '母分類/子分類', // 支援以「/」建立多層維基分類階層
   categories: ['補充母分類/補充子分類'], // 選填：附加分類
   date: '2026-12-14', // 收錄或最後實質修訂日期（YYYY-MM-DD）
+  // isDraft: true, // 草稿條目標示「這是草稿」，可加 draftNote 說明尚缺事項；達標後移除（見格式手冊第六節）
   icon: '📘', // 清單與搜尋結果圖示（單一 emoji）
   excerpt: '一至兩句精準摘要，供首頁特色條目、搜尋結果與 SEO meta description 使用。',
 
@@ -151,3 +152,4 @@ export const articles: Article[] = [
 - [ ] `categories` 設定多個「母分類/子分類」分類。
 - [ ] 內容詳細，章節完整，使用 `##` 和 `###` 標題。
 - [ ] 已同步放置「你知道嗎」、關鍵數字和歷史時間軸資料。
+- [ ] 未達標準的條目已設定 `isDraft: true` 顯示「這是草稿」標示，並以 `draftNote` 寫明尚缺事項；達標後移除標示再同步「你知道嗎」和關鍵數字。

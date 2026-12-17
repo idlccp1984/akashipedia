@@ -24,6 +24,14 @@ export const statsData: StatItem[] = [
   { value: '2', label: '台積電先進製程量產節點（奈米）', articleId: 'tsmc', category: '科技', detail: '2奈米於2025年第4季量產。' },
   { value: '2015', label: 'OpenAI創辦年份', articleId: 'openai', category: '科技', detail: '2025年10月重組為公益公司。' },
   { value: '17', label: '柯文哲一審合併執行刑期（年）', articleId: 'taiwan-peoples-party', category: '政治', detail: '台北地院2026年3月26日一審判決，二審審理中。' },
+  { value: '1億27萬', label: '中國共產黨黨員（2024年底）', articleId: 'chinese-communist-party', category: '政治', detail: '2024年底黨員1億27萬1,000人，基層組織525萬個。' },
+  { value: '5,168萬', label: '韓國人口（2025年）', articleId: 'south-korea', category: '人口', detail: '世界銀行2025年人口5,168萬4,564人。' },
+  { value: '0.80', label: '韓國總和生育率（2025年）', articleId: 'south-korea', category: '人口', detail: '2025年出生25.43萬人。' },
+  { value: '2,657萬', label: '北朝鮮人口推計（2025年）', articleId: 'north-korea', category: '人口', detail: '聯合國2025年推計約2,657萬人。' },
+  { value: '50', label: '北朝鮮組裝核彈頭估計（枚，2025年1月）', articleId: 'north-korea', category: '政治', detail: 'SIPRI估計約50枚，裂變材料可達90枚。' },
+  { value: '605.20', label: '首爾面積（平方公里）', articleId: 'seoul', category: '地理', detail: '下轄25個自治區，2023年人口963萬8,799人。' },
+  { value: '325萬', label: '平壤人口（2008年普查）', articleId: 'pyongyang', category: '人口', detail: '2008年人口普查記錄325萬5,288人。' },
+  { value: '21', label: '慶豐包子舖餐點金額（元人民幣，2013年）', articleId: 'rubao-culture', category: '文化', detail: '2013年12月28日習近平到慶豐包子舖用餐，衍生「習包子」綽號。' },
 ];
 
 export const didYouKnowData: DidYouKnowItem[] = [
@@ -62,4 +70,16 @@ export const didYouKnowData: DidYouKnowItem[] = [
   { articleId: 'laogao-xiaomo', fact: '頻道訂閱約671萬、「五歲抬頭」來自口誤的是**[[laogao-xiaomo|哪個頻道]]**？', category: '媒體' },
   { articleId: 'cai-hei-pi', fact: '首位獲得交通部金路獎特殊貢獻獎的YouTuber是**[[cai-hei-pi|哪位]]**？', category: '媒體' },
   { articleId: 'groundhog', fact: '代表作包含《小粉紅的一生》和《審查員的一生》的是**[[groundhog|哪位YouTuber]]**？', category: '媒體' },
+  { articleId: 'gfwfrog', fact: '自稱加速主義接班人、旅居德國發布辱包作品的是**[[gfwfrog|哪位博主]]**？', category: '媒體' },
+  { articleId: 'ruters', fact: '名稱改寫自路透社英文名、旗下頻道有小反旗和小池塘的是**[[ruters|哪個網路社群]]**？', category: '媒體' },
+  { articleId: 'rubao-culture', fact: '名稱源於2013年慶豐包子事件、作品被戲稱為乳製品的是**[[rubao-culture|哪種網路文化]]**？', category: '文化' },
+  { articleId: 'xi-jinping', fact: '2012年起擔任中共中央總書記、2023年展開國家主席第三任期的是**[[xi-jinping|哪位]]**？', category: '政治' },
+  { articleId: 'communist-party', fact: '1848年《共產黨宣言》奠定理論基礎、追求無階級社會的是**[[communist-party|哪種政黨]]**？', category: '政治' },
+  { articleId: 'chinese-communist-party', fact: '1921年在上海成立、2024年底黨員超過1億人的是**[[chinese-communist-party|哪個政黨]]**？', category: '政治' },
+  { articleId: 'south-korea', fact: '正式名稱為大韓民國、2025年總統李在明就任的是**[[south-korea|哪個國家]]**？', category: '地理' },
+  { articleId: 'north-korea', fact: '正式名稱為朝鮮民主主義人民共和國、台灣常稱北韓的是**[[north-korea|哪個國家]]**？', category: '地理' },
+  { articleId: 'kim-jong-un', fact: '2011年繼承父親金正日權力、主導核武擴張的是**[[kim-jong-un|哪位領導人]]**？', category: '政治' },
+  { articleId: 'seoul', fact: '1394年朝鮮王朝定都、下轄25個自治區的是**[[seoul|哪座城市]]**？', category: '地理' },
+  { articleId: 'pyongyang', fact: '位於大同江畔、韓戰後按社會主義城市規劃重建的是**[[pyongyang|哪座城市]]**？', category: '地理' },
+  { articleId: 'teacher-li', fact: '2022年白紙運動期間接收投稿、X主帳號為@whyyoutouzhele的是**[[teacher-li|哪個帳號]]**？', category: '媒體' },
 ];
