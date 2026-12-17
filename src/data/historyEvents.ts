@@ -35,6 +35,10 @@ export const allHistoryEvents: HistoryEvent[] = [
   { date: '2022-11-24', monthDay: '11-24', year: 2022, month: 11, day: 24, title: '烏魯木齊火災引發白紙運動', articleId: 'white-paper-protests', articleTitle: '白紙運動', category: '政治' },
   { date: '2025-06-04', monthDay: '06-04', year: 2025, month: 6, day: 4, title: '李在明就任韓國總統', articleId: 'lee-jae-myung', articleTitle: '李在明', category: '政治' },
   { date: '2025-01-20', monthDay: '01-20', year: 2025, month: 1, day: 20, title: '川普就任第47任美國總統', articleId: 'donald-trump', articleTitle: '川普', category: '政治' },
+  { date: '2006-04-20', monthDay: '04-20', year: 2006, month: 4, day: 20, title: '百度百科測試版上線', articleId: 'baidu-baike', articleTitle: '百度百科', category: '科技' },
+  { date: '2005-01-18', monthDay: '01-18', year: 2005, month: 1, day: 18, title: '台灣大百科全書上線', articleId: 'taiwan-encyclopedia', articleTitle: '台灣大百科全書', category: '文化' },
+  { date: '2023-03-14', monthDay: '03-14', year: 2023, month: 3, day: 14, title: 'Anthropic推出Claude', articleId: 'claude', articleTitle: 'Claude', category: '科技' },
+  { date: '2026-12-08', monthDay: '12-08', year: 2026, month: 12, day: 8, title: '沈伯洋直播節目Happy ㄅ\'s day首播', articleId: 'happy-b-day', articleTitle: "Happy ㄅ's day", category: '文化' },
 ];
 
 export function formatEventDate(dateStr: string): string {

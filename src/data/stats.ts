@@ -40,6 +40,11 @@ export const statsData: StatItem[] = [
   { value: '49.42%', label: '李在明2025年總統選舉得票率', articleId: 'lee-jae-myung', category: '選舉', detail: '2025年6月3日提前大選勝出，6月4日就任。' },
   { value: '312', label: '川普2024年選舉人票', articleId: 'donald-trump', category: '選舉', detail: '2025年1月20日就任第47任美國總統。' },
   { value: '150萬', label: 'PTT註冊帳號數', articleId: 'ptt', category: '科技', detail: '看板逾兩萬個，尖峰同時在線超過15萬人。' },
+  { value: '3,000萬', label: '百度百科詞條數（2026年1月）', articleId: 'baidu-baike', category: '科技', detail: '貢獻用戶逾803萬，2006年4月20日測試版上線。' },
+  { value: '10億', label: 'Gemini應用程式用戶（2026年10月）', articleId: 'gemini', category: '科技', detail: 'Google的AI模型與產品，2024年2月由Bard改名。' },
+  { value: '1.13億', label: '菲律賓人口（2024年普查）', articleId: 'philippines', category: '人口', detail: '2024年7月1日普查112,729,484人，約7,641個島嶼。' },
+  { value: '13.7萬', label: '金門戶籍人口（2026年11月底）', articleId: 'kinmen', category: '人口', detail: '面積151.656平方公里，2026年小三通客運量破200萬人次。' },
+  { value: '14萬', label: 'Happy ㄅ\'s day首播同時在線', articleId: 'happy-b-day', category: '文化', detail: '沈伯洋每週二直播節目，2026年12月8日首播登全球直播榜首。' },
 ];
 
 export const didYouKnowData: DidYouKnowItem[] = [
@@ -102,4 +107,18 @@ export const didYouKnowData: DidYouKnowItem[] = [
   { articleId: 'lee-jae-myung', fact: '2025年提前大選以49.42%勝出、就任韓國總統的是**[[lee-jae-myung|哪位]]**？', category: '政治' },
   { articleId: 'donald-trump', fact: '擔任第45任和第47任美國總統、兩度遭彈劾未定罪的是**[[donald-trump|哪位]]**？', category: '政治' },
   { articleId: 'ptt', fact: '1995年由杜奕瑾在台大宿舍以486電腦創立的是**[[ptt|哪個論壇]]**？', category: '科技' },
+  { articleId: 'baidu-baike', fact: '2006年上線、2026年詞條突破3,000萬的是**[[baidu-baike|哪部百科]]**？', category: '科技' },
+  { articleId: 'baidu', fact: '2000年由李彥宏創立、旗下有百科與貼吧的是**[[baidu|哪家公司]]**？', category: '科技' },
+  { articleId: 'taiwan-encyclopedia', fact: '2005年上線、2014年關閉併入國家文化資料庫的是**[[taiwan-encyclopedia|哪部百科]]**？', category: '文化' },
+  { articleId: 'gemini', fact: '原名Bard、2024年改名、2026年用戶達10億的是**[[gemini|哪款AI]]**？', category: '科技' },
+  { articleId: 'grok', fact: '由xAI開發、2025年發生MechaHitler事件的是**[[grok|哪款AI]]**？', category: '科技' },
+  { articleId: 'claude', fact: '由Anthropic開發、名稱致敬克勞德·夏農的是**[[claude|哪款AI]]**？', category: '科技' },
+  { articleId: 'philippines', fact: '約7,641個島嶼、2024年普查人口1.13億的是**[[philippines|哪個國家]]**？', category: '地理' },
+  { articleId: 'kinmen', fact: '2026年選出首位女性縣長陳玉珍的是**[[kinmen|哪個縣]]**？', category: '地理' },
+  { articleId: 'brian-tseng', fact: '主持《博恩夜夜秀》、2023年首登台北小巨蛋的是**[[brian-tseng|哪位]]**？', category: '文化' },
+  { articleId: 'wu-zheyu', fact: '新媒體藝術家、2026年發起Taiwan.md的是**[[wu-zheyu|哪位]]**？', category: '文化' },
+  { articleId: 'lele-fali', fact: '2020年因諷刺短劇遭中國全網封殺的美國脫口秀演員是**[[lele-fali|哪位]]**？', category: '文化' },
+  { articleId: 'happy-b-day', fact: '沈伯洋選後每週二直播、首播14萬人同時在線的是**[[happy-b-day|哪個節目]]**？', category: '文化' },
+  { articleId: 'benben-baobao', fact: '沈伯洋競選吉祥物、名稱源自「ㄅ級分」的是**[[benben-baobao|哪對布偶]]**？', category: '政治' },
+  { articleId: 'taipei-shunqilai', fact: '沈伯洋競選主題曲兼口號、柯智豪製作的是**[[taipei-shunqilai|哪首歌]]**？', category: '政治' },
 ];

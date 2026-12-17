@@ -176,6 +176,22 @@ import { leeJaeMyungArticle } from './lee-jae-myung';
 import { donaldTrumpArticle } from './donald-trump';
 import { pttArticle } from './ptt';
 
+import { baiduBaikeArticle } from './baidu-baike';
+import { baiduArticle } from './baidu';
+import { taiwanEncyclopediaArticle } from './taiwan-encyclopedia';
+import { geminiArticle } from './gemini';
+import { grokArticle } from './grok';
+import { claudeArticle } from './claude';
+import { philippinesArticle } from './philippines';
+import { kinmenArticle } from './kinmen';
+import { brianTsengArticle } from './brian-tseng';
+import { lingduJieshuoArticle } from './lingdu-jieshuo';
+import { wuZheyuArticle } from './wu-zheyu';
+import { leleFaliArticle } from './lele-fali';
+import { happyBDayArticle } from './happy-b-day';
+import { benbenBaobaoArticle } from './benben-baobao';
+import { taipeiShunqilaiArticle } from './taipei-shunqilai';
+
 const rawArticles: Article[] = [
   taiwanArticle,
   taiwanMdArticle,
@@ -288,6 +304,21 @@ const rawArticles: Article[] = [
   leeJaeMyungArticle,
   donaldTrumpArticle,
   pttArticle,
+  baiduBaikeArticle,
+  baiduArticle,
+  taiwanEncyclopediaArticle,
+  geminiArticle,
+  grokArticle,
+  claudeArticle,
+  philippinesArticle,
+  kinmenArticle,
+  brianTsengArticle,
+  lingduJieshuoArticle,
+  wuZheyuArticle,
+  leleFaliArticle,
+  happyBDayArticle,
+  benbenBaobaoArticle,
+  taipeiShunqilaiArticle,
 ];
 
 // 條目本身未設資訊框圖片時，套用自由授權圖片登記表（src/data/articleImages.ts）
