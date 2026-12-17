@@ -306,6 +306,11 @@ export function ArticleView({
               {speechButton(true)}
             </div>
           </div>
+          {article.banner?.caption && (
+            <div className="absolute top-2 right-3 z-10 text-[10px] text-white/80 drop-shadow-sm text-right max-w-[70%]">
+              {article.banner.caption}
+            </div>
+          )}
         </header>
       ) : (
         <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-2">

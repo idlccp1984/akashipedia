@@ -1,5 +1,6 @@
 import { Article } from '../../types';
 import { articleImages } from '../articleImages';
+import { articleBanners } from '../articleBanners';
 import { wangFeiArticle } from './wang-fei-tian-beng-kai-ju';
 import { taiwanArticle } from './taiwan';
 import { taiwanMdArticle } from './taiwan-md';
@@ -358,15 +359,22 @@ const rawArticles: Article[] = [
 
 // 條目本身未設資訊框圖片時，套用自由授權圖片登記表（src/data/articleImages.ts）
 export const articles: Article[] = rawArticles.map((article) => {
+  let result = article;
+  const banner = articleBanners[article.id];
+  if (banner && !result.banner) {
+    result = { ...result, banner: { url: banner.url, caption: banner.caption, alt: article.title } };
+  }
   const image = articleImages[article.id];
-  if (!image || article.infobox?.image) return article;
-  return {
-    ...article,
-    infobox: {
-      title: article.title,
-      rows: [],
-      ...article.infobox,
-      image: { url: image.url, caption: image.caption, alt: article.title },
-    },
-  };
+  if (image && !result.infobox?.image) {
+    result = {
+      ...result,
+      infobox: {
+        title: article.title,
+        rows: [],
+        ...result.infobox,
+        image: { url: image.url, caption: image.caption, alt: article.title },
+      },
+    };
+  }
+  return result;
 });
