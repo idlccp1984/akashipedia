@@ -192,6 +192,24 @@ import { happyBDayArticle } from './happy-b-day';
 import { benbenBaobaoArticle } from './benben-baobao';
 import { taipeiShunqilaiArticle } from './taipei-shunqilai';
 
+import { elonMuskArticle } from './elon-musk';
+import { yiLongMuskArticle } from './yi-long-musk';
+import { markZuckerbergArticle } from './mark-zuckerberg';
+import { billGatesArticle } from './bill-gates';
+import { thomasEdisonArticle } from './thomas-edison';
+import { adolfHitlerArticle } from './adolf-hitler';
+import { unitedKingdomArticle } from './united-kingdom';
+import { franceArticle } from './france';
+import { germanyArticle } from './germany';
+import { spainArticle } from './spain';
+import { italyArticle } from './italy';
+import { naziPartyArticle } from './nazi-party';
+import { russiaArticle } from './russia';
+import { sovietUnionArticle } from './soviet-union';
+import { vladimirLeninArticle } from './vladimir-lenin';
+import { josephStalinArticle } from './joseph-stalin';
+import { vladimirPutinArticle } from './vladimir-putin';
+
 const rawArticles: Article[] = [
   taiwanArticle,
   taiwanMdArticle,
@@ -319,6 +337,23 @@ const rawArticles: Article[] = [
   happyBDayArticle,
   benbenBaobaoArticle,
   taipeiShunqilaiArticle,
+  elonMuskArticle,
+  yiLongMuskArticle,
+  markZuckerbergArticle,
+  billGatesArticle,
+  thomasEdisonArticle,
+  adolfHitlerArticle,
+  unitedKingdomArticle,
+  franceArticle,
+  germanyArticle,
+  spainArticle,
+  italyArticle,
+  naziPartyArticle,
+  russiaArticle,
+  sovietUnionArticle,
+  vladimirLeninArticle,
+  josephStalinArticle,
+  vladimirPutinArticle,
 ];
 
 // 條目本身未設資訊框圖片時，套用自由授權圖片登記表（src/data/articleImages.ts）

@@ -39,6 +39,10 @@ export const allHistoryEvents: HistoryEvent[] = [
   { date: '2005-01-18', monthDay: '01-18', year: 2005, month: 1, day: 18, title: '台灣大百科全書上線', articleId: 'taiwan-encyclopedia', articleTitle: '台灣大百科全書', category: '文化' },
   { date: '2023-03-14', monthDay: '03-14', year: 2023, month: 3, day: 14, title: 'Anthropic推出Claude', articleId: 'claude', articleTitle: 'Claude', category: '科技' },
   { date: '2026-12-08', monthDay: '12-08', year: 2026, month: 12, day: 8, title: '沈伯洋直播節目Happy ㄅ\'s day首播', articleId: 'happy-b-day', articleTitle: "Happy ㄅ's day", category: '文化' },
+  { date: '1933-01-30', monthDay: '01-30', year: 1933, month: 1, day: 30, title: '希特勒獲任德國總理', articleId: 'adolf-hitler', articleTitle: '阿道夫·希特勒', category: '歷史' },
+  { date: '1922-12-30', monthDay: '12-30', year: 1922, month: 12, day: 30, title: '蘇聯成立', articleId: 'soviet-union', articleTitle: '蘇聯', category: '歷史' },
+  { date: '1991-12-25', monthDay: '12-25', year: 1991, month: 12, day: 25, title: '戈巴契夫辭職，蘇聯解體', articleId: 'soviet-union', articleTitle: '蘇聯', category: '歷史' },
+  { date: '2022-02-24', monthDay: '02-24', year: 2022, month: 2, day: 24, title: '俄羅斯全面入侵烏克蘭', articleId: 'vladimir-putin', articleTitle: '弗拉基米爾·普丁', category: '政治' },
 ];
 
 export function formatEventDate(dateStr: string): string {

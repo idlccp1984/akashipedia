@@ -45,6 +45,11 @@ export const statsData: StatItem[] = [
   { value: '1.13億', label: '菲律賓人口（2024年普查）', articleId: 'philippines', category: '人口', detail: '2024年7月1日普查112,729,484人，約7,641個島嶼。' },
   { value: '13.7萬', label: '金門戶籍人口（2026年11月底）', articleId: 'kinmen', category: '人口', detail: '面積151.656平方公里，2026年小三通客運量破200萬人次。' },
   { value: '14萬', label: 'Happy ㄅ\'s day首播同時在線', articleId: 'happy-b-day', category: '文化', detail: '沈伯洋每週二直播節目，2026年12月8日首播登全球直播榜首。' },
+  { value: '6,956萬', label: '英國人口（2026年6月估計）', articleId: 'united-kingdom', category: '人口', detail: '國王查爾斯三世，首相安迪·伯納姆。' },
+  { value: '8,330萬', label: '德國人口（2026年6月）', articleId: 'germany', category: '人口', detail: '總理弗里德里希·梅爾茨，外國籍占14.9%。' },
+  { value: '1.44億', label: '俄羅斯人口（2025年）', articleId: 'russia', category: '人口', detail: '面積1,707萬平方公里，跨11個時區。' },
+  { value: '1,093', label: '愛迪生美國專利數', articleId: 'thomas-edison', category: '科技', detail: '1877年留聲機，1879年實用白熾燈。' },
+  { value: '600萬', label: '大屠殺猶太受害者', articleId: 'adolf-hitler', category: '歷史', detail: '納粹德國系統性謀殺，滅絕營約270萬、槍殺約200萬。' },
 ];
 
 export const didYouKnowData: DidYouKnowItem[] = [
@@ -121,4 +126,20 @@ export const didYouKnowData: DidYouKnowItem[] = [
   { articleId: 'happy-b-day', fact: '沈伯洋選後每週二直播、首播14萬人同時在線的是**[[happy-b-day|哪個節目]]**？', category: '文化' },
   { articleId: 'benben-baobao', fact: '沈伯洋競選吉祥物、名稱源自「ㄅ級分」的是**[[benben-baobao|哪對布偶]]**？', category: '政治' },
   { articleId: 'taipei-shunqilai', fact: '沈伯洋競選主題曲兼口號、柯智豪製作的是**[[taipei-shunqilai|哪首歌]]**？', category: '政治' },
+  { articleId: 'elon-musk', fact: '創辦SpaceX、收購推特改名X的是**[[elon-musk|哪位]]**？', category: '科技' },
+  { articleId: 'mark-zuckerberg', fact: '2004年創辦Facebook、現任Meta執行長的是**[[mark-zuckerberg|哪位]]**？', category: '科技' },
+  { articleId: 'bill-gates', fact: '1975年與保羅·艾倫創辦微軟的是**[[bill-gates|哪位]]**？', category: '科技' },
+  { articleId: 'thomas-edison', fact: '擁有1,093項美國專利、發明留聲機的是**[[thomas-edison|哪位]]**？', category: '科技' },
+  { articleId: 'adolf-hitler', fact: '1933年獲任德國總理、發動第二次世界大戰的是**[[adolf-hitler|哪位]]**？', category: '歷史' },
+  { articleId: 'united-kingdom', fact: '國王查爾斯三世、2026年首相安迪·伯納姆的是**[[united-kingdom|哪個國家]]**？', category: '地理' },
+  { articleId: 'france', fact: '總統馬克宏任期至2027年5月的是**[[france|哪個國家]]**？', category: '地理' },
+  { articleId: 'germany', fact: '總理梅爾茨、人口8,330萬的是**[[germany|哪個國家]]**？', category: '地理' },
+  { articleId: 'spain', fact: '國王費利佩六世、17個自治區的是**[[spain|哪個國家]]**？', category: '地理' },
+  { articleId: 'italy', fact: '總理梅洛尼、2025年GDP全球第9的是**[[italy|哪個國家]]**？', category: '地理' },
+  { articleId: 'nazi-party', fact: '1920年發表二十五點綱領、1945年遭取締解散的是**[[nazi-party|哪個政黨]]**？', category: '歷史' },
+  { articleId: 'russia', fact: '面積1,707萬平方公里、跨11個時區的是**[[russia|哪個國家]]**？', category: '地理' },
+  { articleId: 'soviet-union', fact: '1922年成立、1991年12月解體的是**[[soviet-union|哪個國家]]**？', category: '歷史' },
+  { articleId: 'vladimir-lenin', fact: '1917年領導十月革命、創立共產國際的是**[[vladimir-lenin|哪位]]**？', category: '歷史' },
+  { articleId: 'joseph-stalin', fact: '大清洗與烏克蘭大饑荒時期的蘇聯領導人是**[[joseph-stalin|哪位]]**？', category: '歷史' },
+  { articleId: 'vladimir-putin', fact: '2024年第五度就任俄羅斯總統、遭國際刑事法院通緝的是**[[vladimir-putin|哪位]]**？', category: '政治' },
 ];
