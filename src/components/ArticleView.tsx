@@ -282,24 +282,24 @@ export function ArticleView({
             alt={article.banner!.alt || article.title}
             referrerPolicy="no-referrer"
             onError={() => setBannerError(true)}
-            className="relative mx-auto block w-auto max-w-full h-auto max-h-[75vh] object-contain"
+            className="relative mx-auto block w-full h-44 sm:w-auto sm:h-auto max-w-full max-h-[75vh] object-contain"
           />
           {/* Legibility dark scrim behind title area */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent pointer-events-none"
+            className="hidden sm:block absolute inset-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent pointer-events-none"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-tr from-black/55 via-black/15 to-transparent pointer-events-none"
+            className="hidden sm:block absolute inset-0 bg-gradient-to-tr from-black/55 via-black/15 to-transparent pointer-events-none"
           />
           {/* Smooth gradient transition from banner into article background */}
           <div
             aria-hidden="true"
-            className="absolute inset-x-0 bottom-0 h-20 sm:h-24 bg-gradient-to-t from-[#fcfcfd] via-[#fcfcfd]/80 to-transparent dark:from-[#101418] dark:via-[#101418]/80 pointer-events-none"
+            className="hidden sm:block absolute inset-x-0 bottom-0 h-20 sm:h-24 bg-gradient-to-t from-[#fcfcfd] via-[#fcfcfd]/80 to-transparent dark:from-[#101418] dark:via-[#101418]/80 pointer-events-none"
           />
-          <div className="absolute inset-x-0 bottom-0 z-10">
-            <div className="max-w-4xl mx-auto px-4 sm:px-6 pb-16 sm:pb-20 pt-10 flex items-end justify-between gap-4">
+          <div className="relative sm:absolute sm:inset-x-0 sm:bottom-0 z-10">
+            <div className="max-w-4xl mx-auto px-4 sm:px-6 pb-3 sm:pb-20 pt-3 sm:pt-10 flex items-end justify-between gap-4">
               <h1 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-white tracking-tight leading-tight drop-shadow-sm text-balance">
                 {article.title}
               </h1>
@@ -307,7 +307,7 @@ export function ArticleView({
             </div>
           </div>
           {article.banner?.caption && (
-            <div className="absolute top-2 right-3 z-10 text-[10px] text-white/80 drop-shadow-sm text-right max-w-[70%]">
+            <div className="relative px-4 pb-2 sm:pb-0 sm:absolute sm:top-2 sm:right-3 sm:px-0 z-10 text-[10px] text-white/80 drop-shadow-sm text-right sm:max-w-[70%]">
               {article.banner.caption}
             </div>
           )}
