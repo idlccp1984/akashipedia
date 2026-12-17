@@ -258,7 +258,7 @@ export function ArticleView({
             alt={article.banner!.alt || article.title}
             referrerPolicy="no-referrer"
             onError={() => setBannerError(true)}
-            className="relative mx-auto block w-auto max-w-full h-auto max-h-[75vh] object-contain"
+            className="relative mx-auto block w-full h-48 sm:w-auto sm:h-auto max-w-full max-h-[75vh] object-contain"
           />
           {/* Legibility dark scrim behind title area */}
           <div
