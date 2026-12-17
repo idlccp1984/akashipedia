@@ -28,6 +28,13 @@ export const allHistoryEvents: HistoryEvent[] = [
   { date: '1948-08-15', monthDay: '08-15', year: 1948, month: 8, day: 15, title: '大韓民國政府成立', articleId: 'south-korea', articleTitle: '韓國', category: '歷史' },
   { date: '1948-09-09', monthDay: '09-09', year: 1948, month: 9, day: 9, title: '朝鮮民主主義人民共和國成立', articleId: 'north-korea', articleTitle: '北朝鮮', category: '歷史' },
   { date: '1953-06-15', monthDay: '06-15', year: 1953, month: 6, day: 15, title: '習近平出生', articleId: 'xi-jinping', articleTitle: '習近平', category: '政治' },
+  { date: '1949-10-01', monthDay: '10-01', year: 1949, month: 10, day: 1, title: '毛澤東宣布中華人民共和國成立', articleId: 'mao-zedong', articleTitle: '毛澤東', category: '歷史' },
+  { date: '1966-05-16', monthDay: '05-16', year: 1966, month: 5, day: 16, title: '《五一六通知》發動文化大革命', articleId: 'cultural-revolution', articleTitle: '文化大革命', category: '歷史' },
+  { date: '1997-07-01', monthDay: '07-01', year: 1997, month: 7, day: 1, title: '香港特別行政區成立', articleId: 'hong-kong', articleTitle: '香港', category: '歷史' },
+  { date: '1945-10-24', monthDay: '10-24', year: 1945, month: 10, day: 24, title: '聯合國成立', articleId: 'united-nations', articleTitle: '聯合國', category: '歷史' },
+  { date: '2022-11-24', monthDay: '11-24', year: 2022, month: 11, day: 24, title: '烏魯木齊火災引發白紙運動', articleId: 'white-paper-protests', articleTitle: '白紙運動', category: '政治' },
+  { date: '2025-06-04', monthDay: '06-04', year: 2025, month: 6, day: 4, title: '李在明就任韓國總統', articleId: 'lee-jae-myung', articleTitle: '李在明', category: '政治' },
+  { date: '2025-01-20', monthDay: '01-20', year: 2025, month: 1, day: 20, title: '川普就任第47任美國總統', articleId: 'donald-trump', articleTitle: '川普', category: '政治' },
 ];
 
 export function formatEventDate(dateStr: string): string {

@@ -32,6 +32,14 @@ export const statsData: StatItem[] = [
   { value: '605.20', label: '首爾面積（平方公里）', articleId: 'seoul', category: '地理', detail: '下轄25個自治區，2023年人口963萬8,799人。' },
   { value: '325萬', label: '平壤人口（2008年普查）', articleId: 'pyongyang', category: '人口', detail: '2008年人口普查記錄325萬5,288人。' },
   { value: '21', label: '慶豐包子舖餐點金額（元人民幣，2013年）', articleId: 'rubao-culture', category: '文化', detail: '2013年12月28日習近平到慶豐包子舖用餐，衍生「習包子」綽號。' },
+  { value: '2,180萬', label: '北京常住人口（2025年末）', articleId: 'beijing', category: '人口', detail: '城鎮人口占88.3%，全市16區。' },
+  { value: '751萬', label: '香港人口（2025年末）', articleId: 'hong-kong', category: '人口', detail: '2025年末人口7,510,800人，面積約1,106平方公里。' },
+  { value: '193', label: '聯合國會員國數', articleId: 'united-nations', category: '政治', detail: '創始會員51國，最新加入為南蘇丹（2011年）。' },
+  { value: '9', label: '中國網路自由分數（自由之家2025年，滿分100）', articleId: 'great-firewall', category: '政治', detail: '防火長城封鎖網站逾10萬個。' },
+  { value: '72', label: '白紙運動抗議場次（自由之家統計）', articleId: 'white-paper-protests', category: '政治', detail: '2022年11月至12月，17個省至少72場抗議。' },
+  { value: '49.42%', label: '李在明2025年總統選舉得票率', articleId: 'lee-jae-myung', category: '選舉', detail: '2025年6月3日提前大選勝出，6月4日就任。' },
+  { value: '312', label: '川普2024年選舉人票', articleId: 'donald-trump', category: '選舉', detail: '2025年1月20日就任第47任美國總統。' },
+  { value: '150萬', label: 'PTT註冊帳號數', articleId: 'ptt', category: '科技', detail: '看板逾兩萬個，尖峰同時在線超過15萬人。' },
 ];
 
 export const didYouKnowData: DidYouKnowItem[] = [
@@ -82,4 +90,16 @@ export const didYouKnowData: DidYouKnowItem[] = [
   { articleId: 'seoul', fact: '1394年朝鮮王朝定都、下轄25個自治區的是**[[seoul|哪座城市]]**？', category: '地理' },
   { articleId: 'pyongyang', fact: '位於大同江畔、韓戰後按社會主義城市規劃重建的是**[[pyongyang|哪座城市]]**？', category: '地理' },
   { articleId: 'teacher-li', fact: '2022年白紙運動期間接收投稿、X主帳號為@whyyoutouzhele的是**[[teacher-li|哪個帳號]]**？', category: '媒體' },
+  { articleId: 'mao-zedong', fact: '1949年10月1日在天安門宣布中華人民共和國成立的是**[[mao-zedong|哪位]]**？', category: '歷史' },
+  { articleId: 'deng-xiaoping', fact: '1978年推動改革開放、1992年南巡講話的是**[[deng-xiaoping|哪位]]**？', category: '歷史' },
+  { articleId: 'cultural-revolution', fact: '1966年5月16日《五一六通知》發動、1981年決議全面否定的是**[[cultural-revolution|哪場運動]]**？', category: '歷史' },
+  { articleId: 'beijing', fact: '有8處世界遺產、2025年末常住人口2,180萬的是**[[beijing|哪座城市]]**？', category: '地理' },
+  { articleId: 'hong-kong', fact: '1997年7月1日成立特別行政區、立法會90席的是**[[hong-kong|哪座城市]]**？', category: '地理' },
+  { articleId: 'united-nations', fact: '1945年10月24日成立、現有193個會員國的是**[[united-nations|哪個組織]]**？', category: '政治' },
+  { articleId: 'great-firewall', fact: '以DNS污染、IP封鎖和關鍵詞過濾封鎖逾10萬個網站的是**[[great-firewall|哪套系統]]**？', category: '科技' },
+  { articleId: 'white-paper-protests', fact: '2022年烏魯木齊火災後民眾手舉白紙抗議清零政策的是**[[white-paper-protests|哪場運動]]**？', category: '政治' },
+  { articleId: 'winnie-the-pooh', fact: '1926年原著出版、2017年微信表情包在中國下架的是**[[winnie-the-pooh|哪個角色]]**？', category: '文化' },
+  { articleId: 'lee-jae-myung', fact: '2025年提前大選以49.42%勝出、就任韓國總統的是**[[lee-jae-myung|哪位]]**？', category: '政治' },
+  { articleId: 'donald-trump', fact: '擔任第45任和第47任美國總統、兩度遭彈劾未定罪的是**[[donald-trump|哪位]]**？', category: '政治' },
+  { articleId: 'ptt', fact: '1995年由杜奕瑾在台大宿舍以486電腦創立的是**[[ptt|哪個論壇]]**？', category: '科技' },
 ];

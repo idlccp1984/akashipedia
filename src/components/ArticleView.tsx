@@ -399,7 +399,7 @@ export function ArticleView({
               )}
 
               {article.infobox?.image && !infoboxImgError && (
-                <figure className="sm:w-44 shrink-0 pt-2 text-center space-y-1.5">
+                <figure className="order-first sm:order-none sm:w-44 shrink-0 pt-2 text-center space-y-1.5">
                   <a
                     href={article.infobox.image.url}
                     target="_blank"

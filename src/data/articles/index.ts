@@ -163,6 +163,19 @@ import { seoulArticle } from './seoul';
 import { pyongyangArticle } from './pyongyang';
 import { teacherLiArticle } from './teacher-li';
 
+import { maoZedongArticle } from './mao-zedong';
+import { dengXiaopingArticle } from './deng-xiaoping';
+import { culturalRevolutionArticle } from './cultural-revolution';
+import { beijingArticle } from './beijing';
+import { hongKongArticle } from './hong-kong';
+import { unitedNationsArticle } from './united-nations';
+import { greatFirewallArticle } from './great-firewall';
+import { whitePaperProtestsArticle } from './white-paper-protests';
+import { winnieThePoohArticle } from './winnie-the-pooh';
+import { leeJaeMyungArticle } from './lee-jae-myung';
+import { donaldTrumpArticle } from './donald-trump';
+import { pttArticle } from './ptt';
+
 const rawArticles: Article[] = [
   taiwanArticle,
   taiwanMdArticle,
@@ -263,6 +276,18 @@ const rawArticles: Article[] = [
   seoulArticle,
   pyongyangArticle,
   teacherLiArticle,
+  maoZedongArticle,
+  dengXiaopingArticle,
+  culturalRevolutionArticle,
+  beijingArticle,
+  hongKongArticle,
+  unitedNationsArticle,
+  greatFirewallArticle,
+  whitePaperProtestsArticle,
+  winnieThePoohArticle,
+  leeJaeMyungArticle,
+  donaldTrumpArticle,
+  pttArticle,
 ];
 
 // 條目本身未設資訊框圖片時，套用自由授權圖片登記表（src/data/articleImages.ts）
