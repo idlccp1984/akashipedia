@@ -11,6 +11,16 @@ import { tibetArticle } from './tibet';
 import { tokyoArticle } from './tokyo';
 import { tiananmenSquareProtestsArticle } from './tiananmen-square-protests';
 import { hongKongProtests2019Article } from './hong-kong-protests-2019';
+import { loveezArticle } from './loveez';
+import { bugcatCapooArticle } from './bugcat-capoo';
+import { sunnyPiliArticle } from './sunny-pili';
+import { bedtimeStoryArticle } from './bedtime-story';
+import { gooseNoodleArticle } from './goose-noodle';
+import { ceylonArticle } from './ceylon';
+import { liaoGuoXiangArticle } from './liao-guo-xiang';
+import { hahaTaiArticle } from './haha-tai';
+import { chenChihHanArticle } from './chen-chih-han';
+import { eyeballTvArticle } from './eyeball-tv';
 import { articleImages } from '../articleImages';
 import { articleBanners } from '../articleBanners';
 import { wangFeiArticle } from './wang-fei-tian-beng-kai-ju';
@@ -379,6 +389,16 @@ const rawArticles: Article[] = [
   tokyoArticle,
   tiananmenSquareProtestsArticle,
   hongKongProtests2019Article,
+  loveezArticle,
+  bugcatCapooArticle,
+  sunnyPiliArticle,
+  bedtimeStoryArticle,
+  gooseNoodleArticle,
+  ceylonArticle,
+  liaoGuoXiangArticle,
+  hahaTaiArticle,
+  chenChihHanArticle,
+  eyeballTvArticle,
 ];
 
 // 條目本身未設資訊框圖片時，套用自由授權圖片登記表（src/data/articleImages.ts）

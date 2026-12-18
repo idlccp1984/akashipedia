@@ -88,6 +88,12 @@ export const chenShuiBianArticle: Article = {
 | 1998 | 臺北市市長選舉 | 68萬8,072票，得票率45.91%，落選 |
 | 2000 | 總統選舉 | 497萬7,697票，得票率39.30%，當選 |
 | 2004 | 總統選舉 | 647萬1,970票，得票率50.11%，連任 |
+
+## Threads
+
+陳水扁近年在社群平台Threads以帳號「chenshuibian88」活動，顯示名稱為「陳水扁 @bian」，2026年12月追蹤人數約51萬[^21]。帳號內容以梗圖、舊照片與日常互動為主，民視新聞形容他憑幽默風格在卸任後圈粉大批年輕族群[^22]。2026年9月追蹤突破40萬後，他在凱達格蘭基金會舉辦「阿扁也想見到你」補簽會台北站，此前5月已在高雄辦過一場[^23][^22]。台北場吸引上千人排隊，陳致中說明「補簽會」源自網友希望結婚證書上有陳水扁簽名，支持者可帶心愛物品簽名合照[^22]。
+
+帳號也常與其他政治人物互動。2026年11月，台北市長蔣萬安在Threads留言出現「持續簡直正直」用語，陳水扁留言糾正並署名「你的國文小老師阿扁」，蔣萬安隨後刪除該留言，陳致中貼出截圖調侃[^24]。2026年12月，趙少康在Threads邀請陳水扁與吳淑珍參加中廣新年音樂會，陳致中回覆致謝並打趣父親可能在音樂會睡著[^25]。
 `,
   sources: [
     { title: '第10~11任 陳總統水扁先生', url: 'https://www.president.gov.tw/Page/87', publisher: '中華民國總統府', accessDate: '2026-12-16' },
@@ -110,6 +116,11 @@ export const chenShuiBianArticle: Article = {
     { title: '因應律師法 法務部廢止陳水扁等24人律師證書', author: '蕭博文', url: 'https://www.cna.com.tw/news/asoc/202112180024.aspx', publisher: '中央社', date: '2021-12-18', accessDate: '2026-12-16' },
     { title: '統計年鑑 一般政務', url: 'https://ws.dgbas.gov.tw/win/dgbas03/ca/yearbook/data/pdf/ch16.pdf', publisher: '行政院主計總處', accessDate: '2026-12-16' },
     { title: '陳水扁4件定讞弊案「有望特赦」免刑　仍有4案停止審理中', url: 'https://www.ettoday.net/amp/amp_news.php7?news_id=2739432', publisher: 'ETtoday新聞雲', accessDate: '2026-12-16' },
+    { title: '陳水扁 @bian Threads帳號', url: 'https://www.threads.com/@chenshuibian88/post/DhEiC-7EtrW', publisher: 'Threads', date: '2026-12-18', accessDate: '2026-12-19' },
+    { title: '簽名會破千扁迷排隊簽不完道歉了', url: 'https://www.ftvnews.com.tw/news/detail/2026921W0317', publisher: '民視新聞網', accessDate: '2026-12-19' },
+    { title: '陳水扁Threads破40萬 9/20台北辦補簽會', url: 'https://today.line.me/tw/v3/article/BE66kG0', publisher: '上報', accessDate: '2026-12-19' },
+    { title: '蔣萬安Threads喊這4字 陳水扁秒揪錯誤', url: 'https://www.ftvnews.com.tw/news/detail/2026B13W0716', publisher: '民視新聞網', accessDate: '2026-12-19' },
+    { title: '趙少康找陳水扁看這場音樂會 陳致中回應', url: 'https://www.mirrormedia.mg/external/setn_1951518', publisher: '鏡週刊', accessDate: '2026-12-19' },
   ],
   relatedIds: [],
 };

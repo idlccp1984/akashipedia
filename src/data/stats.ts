@@ -55,6 +55,9 @@ export const statsData: StatItem[] = [
   { value: '374萬', label: '西藏常住人口（2025年末）', articleId: 'tibet', category: '人口' },
   { value: '1,429萬', label: '東京都人口（2026年11月推計）', articleId: 'tokyo', category: '人口', detail: '區部人口998萬6,219人。' },
   { value: '2,936', label: '李強2023年當選總理贊成票', articleId: 'li-qiang', category: '政治', detail: '2023年3月11日就任國務院總理。' },
+  { value: '51萬', label: '陳水扁Threads追蹤人數（2026年12月）', articleId: 'chen-shui-bian', category: '媒體', detail: '帳號chenshuibian88，2026年9月突破40萬。' },
+  { value: '112萬', label: '哈哈台YouTube訂閱數（2026年12月）', articleId: 'haha-tai', category: '媒體', detail: '2025年破百萬訂閱，觀看逾3億次。' },
+  { value: '121萬', label: '眼球中央電視台停更時訂閱數（2023年）', articleId: 'eyeball-tv', category: '媒體', detail: '累計觀看2.7億次。' },
 ];
 
 export const didYouKnowData: DidYouKnowItem[] = [
@@ -159,5 +162,15 @@ export const didYouKnowData: DidYouKnowItem[] = [
   { articleId: 'tokyo', fact: '1868年由江戶改名、2026年人口推計約1,429萬的是**[[tokyo|哪座城市]]**？', category: '地理' },
   { articleId: 'tiananmen-square-protests', fact: '1989年北京學生與市民要求政治改革、6月4日遭武力清場的事件稱為什麼**[[tiananmen-square-protests|事件]]**？', category: '歷史' },
   { articleId: 'hong-kong-protests-2019', fact: '2019年因逃犯條例修訂引發、民陣稱接近200萬人上街的運動稱為什麼**[[hong-kong-protests-2019|運動]]**？', category: '歷史' },
+
+  { articleId: 'loveez', fact: '主角情侶皮皮與琪琪、全網粉絲逾200萬的日本角色IP是**[[loveez|哪個]]**？', category: '文化' },
+  { articleId: 'bugcat-capoo', fact: '插畫家亞拉2014年創作、六隻腳的藍色小生物是**[[bugcat-capoo|哪個角色]]**？', category: '文化' },
+  { articleId: 'sunny-pili', fact: '創作者C平方取材自童年、原名晴晴的LINE貼圖角色是**[[sunny-pili|哪個]]**？', category: '文化' },
+  { articleId: 'bedtime-story', fact: '代表角色小雞汁、創作者邱士杰的台灣2D動畫頻道是**[[bedtime-story|哪個]]**？', category: '媒體' },
+  { articleId: 'ceylon', fact: '2018年遭哔哩哔哩永久封禁、後來台定居的YouTuber是**[[ceylon|哪位]]**？', category: '媒體' },
+  { articleId: 'liao-guo-xiang', fact: '經營政論頻道TaiwanDreamer、本業是律師與法學博士的是**[[liao-guo-xiang|哪位]]**？', category: '媒體' },
+  { articleId: 'haha-tai', fact: '2019年以地區街訪走紅、2025年破百萬訂閱的頻道是**[[haha-tai|哪個]]**？', category: '媒體' },
+  { articleId: 'chen-chih-han', fact: '創辦成吉思汗健身俱樂部、2020年遭槍擊的網紅是**[[chen-chih-han|哪位]]**？', category: '媒體' },
+  { articleId: 'eyeball-tv', fact: '以憲法諷刺聞名、2023年停更的網路節目是**[[eyeball-tv|哪個]]**？', category: '媒體' },
 
 ];
