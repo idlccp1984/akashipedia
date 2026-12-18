@@ -50,6 +50,11 @@ export const statsData: StatItem[] = [
   { value: '1.44億', label: '俄羅斯人口（2025年）', articleId: 'russia', category: '人口', detail: '面積1,707萬平方公里，跨11個時區。' },
   { value: '1,093', label: '愛迪生美國專利數', articleId: 'thomas-edison', category: '科技', detail: '1877年留聲機，1879年實用白熾燈。' },
   { value: '600萬', label: '大屠殺猶太受害者', articleId: 'adolf-hitler', category: '歷史', detail: '納粹德國系統性謀殺，滅絕營約270萬、槍殺約200萬。' },
+  { value: '2,485萬', label: '上海常住人口（2025年末）', articleId: 'shanghai', category: '人口', detail: '2025年GDP 5兆6,708.71億元人民幣。' },
+  { value: '2,639萬', label: '新疆常住人口（2025年末）', articleId: 'xinjiang', category: '人口', detail: '城鎮化率61.61%。' },
+  { value: '374萬', label: '西藏常住人口（2025年末）', articleId: 'tibet', category: '人口' },
+  { value: '1,429萬', label: '東京都人口（2026年11月推計）', articleId: 'tokyo', category: '人口', detail: '區部人口998萬6,219人。' },
+  { value: '2,936', label: '李強2023年當選總理贊成票', articleId: 'li-qiang', category: '政治', detail: '2023年3月11日就任國務院總理。' },
 ];
 
 export const didYouKnowData: DidYouKnowItem[] = [
@@ -142,4 +147,17 @@ export const didYouKnowData: DidYouKnowItem[] = [
   { articleId: 'vladimir-lenin', fact: '1917年領導十月革命、創立共產國際的是**[[vladimir-lenin|哪位]]**？', category: '歷史' },
   { articleId: 'joseph-stalin', fact: '大清洗與烏克蘭大饑荒時期的蘇聯領導人是**[[joseph-stalin|哪位]]**？', category: '歷史' },
   { articleId: 'vladimir-putin', fact: '2024年第五度就任俄羅斯總統、遭國際刑事法院通緝的是**[[vladimir-putin|哪位]]**？', category: '政治' },
+  { articleId: 'jiang-zemin', fact: '2000年提出「三個代表」、任內中國加入世界貿易組織的是**[[jiang-zemin|哪位領導人]]**？', category: '政治' },
+  { articleId: 'hu-jintao', fact: '提出科學發展觀、2012年將黨與軍委職務同日交棒的是**[[hu-jintao|哪位領導人]]**？', category: '政治' },
+  { articleId: 'li-qiang', fact: '曾任上海市委書記、2023年以2,936票當選國務院總理的是**[[li-qiang|哪位]]**？', category: '政治' },
+  { articleId: 'kim-il-sung', fact: '1948年建立北朝鮮、逝世後被尊為永遠的主席的是**[[kim-il-sung|哪位]]**？', category: '政治' },
+  { articleId: 'kim-jong-il', fact: '1994年繼承北朝鮮領導權、2011年在列車上逝世的是**[[kim-jong-il|哪位]]**？', category: '政治' },
+  { articleId: 'korean-peninsula', fact: '以北緯38度線附近軍事分界線劃分、兩側各有一個國家的是**[[korean-peninsula|哪個半島]]**？', category: '地理' },
+  { articleId: 'shanghai', fact: '常住人口逾2,400萬、陸家嘴天際線隔黃浦江與外灘相望的是**[[shanghai|哪座城市]]**？', category: '地理' },
+  { articleId: 'xinjiang', fact: '面積占中國約六分之一、2022年聯合國人權辦公室發布人權評估報告的是**[[xinjiang|哪個自治區]]**？', category: '地理' },
+  { articleId: 'tibet', fact: '平均海拔逾4,000公尺、布達拉宮所在的自治區是**[[tibet|哪個]]**？', category: '地理' },
+  { articleId: 'tokyo', fact: '1868年由江戶改名、2026年人口推計約1,429萬的是**[[tokyo|哪座城市]]**？', category: '地理' },
+  { articleId: 'tiananmen-square-protests', fact: '1989年北京學生與市民要求政治改革、6月4日遭武力清場的事件稱為什麼**[[tiananmen-square-protests|事件]]**？', category: '歷史' },
+  { articleId: 'hong-kong-protests-2019', fact: '2019年因逃犯條例修訂引發、民陣稱接近200萬人上街的運動稱為什麼**[[hong-kong-protests-2019|運動]]**？', category: '歷史' },
+
 ];

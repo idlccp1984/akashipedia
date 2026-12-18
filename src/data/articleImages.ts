@@ -99,4 +99,64 @@ export const articleImages: Record<string, { url: string; caption: string; page?
   "united-kingdom": { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Flag_of_the_United_Kingdom_%281-2%29.svg/500px-Flag_of_the_United_Kingdom_%281-2%29.svg.png", caption: "英國國旗（1:2）。圖片：英國政府，公有領域（Wikimedia Commons）", page: "https://commons.wikimedia.org/wiki/File:Flag_of_the_United_Kingdom_(1-2).svg" },
   "vladimir-lenin": { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Vladimir_Lenin_in_July_1920_by_Pavel_Zhukov.jpg/500px-Vladimir_Lenin_in_July_1920_by_Pavel_Zhukov.jpg", caption: "弗拉基米爾·列寧，1920年7月。圖片：Pavel Zhukov，公有領域（Wikimedia Commons）", page: "https://commons.wikimedia.org/wiki/File:Vladimir_Lenin_in_July_1920_by_Pavel_Zhukov.jpg" },
   "vladimir-putin": { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Vladimir_Putin_-_2012.jpg/500px-Vladimir_Putin_-_2012.jpg", caption: "弗拉基米爾·普丁官方肖像，2012年5月。圖片：Russian Presidential Press and Information Office（kremlin.ru），CC BY 4.0（Wikimedia Commons）", page: "https://commons.wikimedia.org/wiki/File:Vladimir_Putin_-_2012.jpg" },
+  'jiang-zemin': {
+    url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Jiang_Zemin_2002.jpg/500px-Jiang_Zemin_2002.jpg',
+    caption: '江澤民，2002年。圖片：Kremlin.ru／Roman Kubanskiy，CC BY 4.0（Wikimedia Commons）',
+    page: 'https://commons.wikimedia.org/wiki/File:Jiang_Zemin_2002.jpg',
+  },
+  'hu-jintao': {
+    url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/%E4%B8%AD%E5%9C%8B%E5%9C%8B%E5%AE%B6%E4%B8%BB%E5%B8%AD%E8%83%A1%E9%8C%A6%E6%BF%A4.jpg/500px-%E4%B8%AD%E5%9C%8B%E5%9C%8B%E5%AE%B6%E4%B8%BB%E5%B8%AD%E8%83%A1%E9%8C%A6%E6%BF%A4.jpg',
+    caption: '胡錦濤，2012年。圖片：鐘辰芳／美國之音，公有領域（Wikimedia Commons）',
+    page: 'https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E5%9C%8B%E5%9C%8B%E5%AE%B6%E4%B8%BB%E5%B8%AD%E8%83%A1%E9%8C%A6%E6%BF%A4.jpg',
+  },
+  'li-qiang': {
+    url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Li_Qiang_meets_Mohamed_Muizzu_%283%29%28crop%29.jpg/500px-Li_Qiang_meets_Mohamed_Muizzu_%283%29%28crop%29.jpg',
+    caption: '李強，2024年1月11日於北京會見馬爾地夫總統穆伊祖。圖片：馬爾地夫總統府，CC BY 4.0（Wikimedia Commons）',
+    page: 'https://commons.wikimedia.org/wiki/File:Li_Qiang_meets_Mohamed_Muizzu_(3)(crop).jpg',
+  },
+  'kim-il-sung': {
+    url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Kim_Il-sung_1984.jpg/500px-Kim_Il-sung_1984.jpg',
+    caption: '金日成，1984年6月1日於東柏林。圖片：Rainer Mittelstädt；Bundesarchiv, Bild 183-1984-0601-046，CC BY-SA 3.0 DE（Wikimedia Commons）',
+    page: 'https://commons.wikimedia.org/wiki/File:Kim_Il-sung_1984.jpg',
+  },
+  'kim-jong-il': {
+    url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Kim_Jong-il_on_August_24%2C_2011.jpg/500px-Kim_Jong-il_on_August_24%2C_2011.jpg',
+    caption: '金正日，2011年8月24日於俄羅斯。圖片：Kremlin.ru，CC BY 4.0（Wikimedia Commons）',
+    page: 'https://commons.wikimedia.org/wiki/File:Kim_Jong-il_on_August_24,_2011.jpg',
+  },
+  'shanghai': {
+    url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Shanghai%2C_China_skyline.jpg/500px-Shanghai%2C_China_skyline.jpg',
+    caption: '自黃浦江對岸望向上海浦東陸家嘴天際線，2024年。圖片：Quintin Soloviev，CC BY（Wikimedia Commons）',
+    page: 'https://commons.wikimedia.org/wiki/File:Shanghai%2C_China_skyline.jpg',
+  },
+  'xinjiang': {
+    url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Urumqi_skyline.jpg/500px-Urumqi_skyline.jpg',
+    caption: '自紅山望向新疆烏魯木齊市區，2017年。圖片：Radosław Botev，CC BY（Wikimedia Commons）',
+    page: 'https://commons.wikimedia.org/wiki/File:Urumqi_skyline.jpg',
+  },
+  'tibet': {
+    url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Potala.jpg/500px-Potala.jpg',
+    caption: '拉薩布達拉宮，2006年。圖片：Ondřej Žváček，CC BY-SA 3.0（Wikimedia Commons）',
+    page: 'https://commons.wikimedia.org/wiki/File:Potala.jpg',
+  },
+  'tokyo': {
+    url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Tokyo_Tower%2C_Minato_City.jpg/500px-Tokyo_Tower%2C_Minato_City.jpg',
+    caption: '東京港區夜景與東京鐵塔。圖片：David Kernan，CC BY 4.0（Wikimedia Commons）',
+    page: 'https://commons.wikimedia.org/wiki/File:Tokyo_Tower,_Minato_City.jpg',
+  },
+  'korean-peninsula': {
+    url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Korea_at_night.png/500px-Korea_at_night.png',
+    caption: '朝鮮半島夜間衛星影像，南北燈光對比明顯。圖片：NASA，公有領域（Wikimedia Commons）',
+    page: 'https://commons.wikimedia.org/wiki/File:Korea_at_night.png',
+  },
+  'tiananmen-square-protests': {
+    url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Porch_of_the_south_gate_of_Beijing_university_in_the_aftermath_of_the_1989_June_4th_incident_in_Bejing.jpg/500px-Porch_of_the_south_gate_of_Beijing_university_in_the_aftermath_of_the_1989_June_4th_incident_in_Bejing.jpg',
+    caption: '1989年6月上旬，北京大學南門懸掛悼念橫幅。圖片：Daiwenchen，CC BY-SA（Wikimedia Commons）',
+    page: 'https://commons.wikimedia.org/wiki/File:Porch_of_the_south_gate_of_Beijing_university_in_the_aftermath_of_the_1989_June_4th_incident_in_Bejing.jpg',
+  },
+  'hong-kong-protests-2019': {
+    url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Hong_Kong_protests_-_Kwong_Tong_March_20190824_-_P1066327_%28cropped%29.jpg/500px-Hong_Kong_protests_-_Kwong_Tong_March_20190824_-_P1066327_%28cropped%29.jpg',
+    caption: '2019年8月24日香港觀塘遊行。圖片：SVTCobra，CC BY（Wikimedia Commons）',
+    page: 'https://commons.wikimedia.org/wiki/File:Hong_Kong_protests_-_Kwong_Tong_March_20190824_-_P1066327_(cropped).jpg',
+  },
 };

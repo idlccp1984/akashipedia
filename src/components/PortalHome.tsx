@@ -68,7 +68,7 @@ export function PortalHome({
     if (articles.length === 0) return [];
     const rowCount = 7;
     const minItemsPerHalf = 18;
-    const durations = ['54s', '66s', '58s', '72s', '62s', '68s', '56s'];
+    const durations = ['108s', '132s', '116s', '144s', '124s', '136s', '112s'];
     const delays = ['-6s', '-24s', '-14s', '-38s', '-20s', '-45s', '-11s'];
     const opacities = [
       'opacity-55',

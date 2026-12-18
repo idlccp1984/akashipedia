@@ -1,4 +1,16 @@
 import { Article } from '../../types';
+import { jiangZeminArticle } from './jiang-zemin';
+import { huJintaoArticle } from './hu-jintao';
+import { liQiangArticle } from './li-qiang';
+import { kimIlSungArticle } from './kim-il-sung';
+import { kimJongIlArticle } from './kim-jong-il';
+import { koreanPeninsulaArticle } from './korean-peninsula';
+import { shanghaiArticle } from './shanghai';
+import { xinjiangArticle } from './xinjiang';
+import { tibetArticle } from './tibet';
+import { tokyoArticle } from './tokyo';
+import { tiananmenSquareProtestsArticle } from './tiananmen-square-protests';
+import { hongKongProtests2019Article } from './hong-kong-protests-2019';
 import { articleImages } from '../articleImages';
 import { articleBanners } from '../articleBanners';
 import { wangFeiArticle } from './wang-fei-tian-beng-kai-ju';
@@ -355,6 +367,18 @@ const rawArticles: Article[] = [
   vladimirLeninArticle,
   josephStalinArticle,
   vladimirPutinArticle,
+  jiangZeminArticle,
+  huJintaoArticle,
+  liQiangArticle,
+  kimIlSungArticle,
+  kimJongIlArticle,
+  koreanPeninsulaArticle,
+  shanghaiArticle,
+  xinjiangArticle,
+  tibetArticle,
+  tokyoArticle,
+  tiananmenSquareProtestsArticle,
+  hongKongProtests2019Article,
 ];
 
 // 條目本身未設資訊框圖片時，套用自由授權圖片登記表（src/data/articleImages.ts）

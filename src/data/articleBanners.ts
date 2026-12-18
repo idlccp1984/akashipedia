@@ -34,4 +34,29 @@ export const articleBanners: Record<string, { url: string; caption: string; page
   "united-nations": { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Panorama_of_the_United_Nations_General_Assembly%2C_Oct_2012.jpg/1920px-Panorama_of_the_United_Nations_General_Assembly%2C_Oct_2012.jpg", caption: "聯合國大會會場全景，2012年。圖片：Spiff，CC BY-SA（Wikimedia Commons）", page: "https://commons.wikimedia.org/wiki/File:Panorama_of_the_United_Nations_General_Assembly,_Oct_2012.jpg" },
   "united-states": { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/New_York_City_%28New_York%2C_USA%29%2C_Manhattan%2C_Skyline_--_2012_--_6648.jpg/1280px-New_York_City_%28New_York%2C_USA%29%2C_Manhattan%2C_Skyline_--_2012_--_6648.jpg", caption: "紐約曼哈頓天際線。圖片：Dietmar Rabich，CC BY-SA 4.0（Wikimedia Commons）", page: "https://commons.wikimedia.org/wiki/File:New_York_City_(New_York,_USA),_Manhattan,_Skyline_--_2012_--_6648.jpg" },
   "white-paper-protests": { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/%E8%A5%BF%E5%8D%97%E4%BA%A4%E9%80%9A%E5%A4%A7%E5%AD%A6%E5%AD%A6%E7%94%9F%E6%82%BC%E5%BF%B5%E4%B9%8C%E9%B2%81%E6%9C%A8%E9%BD%90%E7%81%AB%E7%81%BE%E9%80%9D%E8%80%85_01.jpg/1280px-%E8%A5%BF%E5%8D%97%E4%BA%A4%E9%80%9A%E5%A4%A7%E5%AD%A6%E5%AD%A6%E7%94%9F%E6%82%BC%E5%BF%B5%E4%B9%8C%E9%B2%81%E6%9C%A8%E9%BD%90%E7%81%AB%E7%81%BE%E9%80%9D%E8%80%85_01.jpg", caption: "2022年11月，西南交通大學學生手舉白紙悼念烏魯木齊火災逝者。圖片：Date20221127，CC0（Wikimedia Commons）", page: "https://commons.wikimedia.org/wiki/File:西南交通大学学生悼念乌鲁木齐火灾逝者_01.jpg" },
+  'shanghai': {
+    url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Pudong_Shanghai_November_2017_panorama.jpg/1920px-Pudong_Shanghai_November_2017_panorama.jpg',
+    caption: '上海浦東黃昏全景，2017年。圖片：King of Hearts，CC BY-SA 4.0（Wikimedia Commons）',
+    page: 'https://commons.wikimedia.org/wiki/File:Pudong_Shanghai_November_2017_panorama.jpg',
+  },
+  'xinjiang': {
+    url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Xinjiang_Tianshan_%2854572893974%29.jpg/1280px-Xinjiang_Tianshan_%2854572893974%29.jpg',
+    caption: '新疆天山。圖片：Xiquinho Silva，CC BY（Wikimedia Commons）',
+    page: 'https://commons.wikimedia.org/wiki/File:Xinjiang_Tianshan_(54572893974).jpg',
+  },
+  'tibet': {
+    url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Potala.jpg/1280px-Potala.jpg',
+    caption: '拉薩布達拉宮，2006年。圖片：Ondřej Žváček，CC BY-SA 3.0（Wikimedia Commons）',
+    page: 'https://commons.wikimedia.org/wiki/File:Potala.jpg',
+  },
+  'tokyo': {
+    url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Minato_City%2C_Tokyo%2C_Japan.jpg/1920px-Minato_City%2C_Tokyo%2C_Japan.jpg',
+    caption: '黃昏時分的東京天際線與東京鐵塔，2023年。圖片：David Kernan，CC BY 4.0（Wikimedia Commons）',
+    page: 'https://commons.wikimedia.org/wiki/File:Minato_City,_Tokyo,_Japan.jpg',
+  },
+  'korean-peninsula': {
+    url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/A_partly_cloudy_Korean_Peninsula_surrounded_by_the_Sea_of_Japan_and_the_Yellow_Sea_%28iss073e0983131%29.jpg/1920px-A_partly_cloudy_Korean_Peninsula_surrounded_by_the_Sea_of_Japan_and_the_Yellow_Sea_%28iss073e0983131%29.jpg',
+    caption: '自國際太空站俯瞰朝鮮半島，2025年9月21日。圖片：NASA Johnson Space Center，公有領域（Wikimedia Commons）',
+    page: 'https://commons.wikimedia.org/wiki/File:A_partly_cloudy_Korean_Peninsula_surrounded_by_the_Sea_of_Japan_and_the_Yellow_Sea_(iss073e0983131).jpg',
+  },
 };

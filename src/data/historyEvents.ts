@@ -43,6 +43,11 @@ export const allHistoryEvents: HistoryEvent[] = [
   { date: '1922-12-30', monthDay: '12-30', year: 1922, month: 12, day: 30, title: '蘇聯成立', articleId: 'soviet-union', articleTitle: '蘇聯', category: '歷史' },
   { date: '1991-12-25', monthDay: '12-25', year: 1991, month: 12, day: 25, title: '戈巴契夫辭職，蘇聯解體', articleId: 'soviet-union', articleTitle: '蘇聯', category: '歷史' },
   { date: '2022-02-24', monthDay: '02-24', year: 2022, month: 2, day: 24, title: '俄羅斯全面入侵烏克蘭', articleId: 'vladimir-putin', articleTitle: '弗拉基米爾·普丁', category: '政治' },
+  { date: '1989-06-04', monthDay: '06-04', year: 1989, month: 6, day: 4, title: '六四事件清場', articleId: 'tiananmen-square-protests', articleTitle: '六四事件', category: '歷史' },
+  { date: '2019-06-16', monthDay: '06-16', year: 2019, month: 6, day: 16, title: '反送中遊行', articleId: 'hong-kong-protests-2019', articleTitle: '反送中', category: '歷史' },
+  { date: '1948-09-09', monthDay: '09-09', year: 1948, month: 9, day: 9, title: '北朝鮮建國', articleId: 'kim-il-sung', articleTitle: '金日成', category: '歷史' },
+  { date: '2001-12-11', monthDay: '12-11', year: 2001, month: 12, day: 11, title: '中國加入世界貿易組織', articleId: 'jiang-zemin', articleTitle: '江澤民', category: '歷史' },
+
 ];
 
 export function formatEventDate(dateStr: string): string {
