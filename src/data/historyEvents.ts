@@ -51,6 +51,10 @@ export const allHistoryEvents: HistoryEvent[] = [
   { date: '2020-08-28', monthDay: '08-28', year: 2020, month: 8, day: 28, title: '館長遭槍擊', articleId: 'chen-chih-han', articleTitle: '館長', category: '社會' },
   { date: '2026-09-20', monthDay: '09-20', year: 2026, month: 9, day: 20, title: '陳水扁Threads補簽會台北站', articleId: 'chen-shui-bian', articleTitle: '陳水扁', category: '社會' },
 
+  { date: '2004-12-31', monthDay: '12-31', year: 2004, month: 12, day: 31, title: '台北101啟用', articleId: 'taipei-101', articleTitle: '台北101', category: '歷史' },
+  { date: '2020-03-20', monthDay: '03-20', year: 2020, month: 3, day: 20, title: '集合啦！動物森友會發售', articleId: 'animal-crossing-new-horizons', articleTitle: '集合啦！動物森友會', category: '文化' },
+  { date: '2025-10-27', monthDay: '10-27', year: 2025, month: 10, day: 27, title: 'Grokipedia上線', articleId: 'grokipedia', articleTitle: 'Grokipedia', category: '科技' },
+
 ];
 
 export function formatEventDate(dateStr: string): string {

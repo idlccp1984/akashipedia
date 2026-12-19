@@ -59,4 +59,9 @@ export const articleBanners: Record<string, { url: string; caption: string; page
     caption: '自國際太空站俯瞰朝鮮半島，2025年9月21日。圖片：NASA Johnson Space Center，公有領域（Wikimedia Commons）',
     page: 'https://commons.wikimedia.org/wiki/File:A_partly_cloudy_Korean_Peninsula_surrounded_by_the_Sea_of_Japan_and_the_Yellow_Sea_(iss073e0983131).jpg',
   },
+  'taipei-101': {
+    url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Taipei_skyline_2016.jpg/1920px-Taipei_skyline_2016.jpg',
+    caption: '台北天際線與台北101，2016年。圖片：Ken Marshall，CC BY（Wikimedia Commons）',
+    page: 'https://commons.wikimedia.org/wiki/File:Taipei_skyline_2016.jpg',
+  },
 };

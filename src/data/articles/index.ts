@@ -21,6 +21,23 @@ import { liaoGuoXiangArticle } from './liao-guo-xiang';
 import { hahaTaiArticle } from './haha-tai';
 import { chenChihHanArticle } from './chen-chih-han';
 import { eyeballTvArticle } from './eyeball-tv';
+import { nintendoArticle } from './nintendo';
+import { pikminArticle } from './pikmin';
+import { animalCrossingArticle } from './animal-crossing';
+import { animalCrossingNewHorizonsArticle } from './animal-crossing-new-horizons';
+import { grokipediaArticle } from './grokipedia';
+import { conservapediaArticle } from './conservapedia';
+import { hudongBaikeArticle } from './hudong-baike';
+import { wikifurArticle } from './wikifur';
+import { qiuwenBaikeArticle } from './qiuwen-baike';
+import { qiuzhenBaikeArticle } from './qiuzhen-baike';
+import { uncyclopediaArticle } from './uncyclopedia';
+import { chineseMonsterArticle } from './chinese-monster';
+import { filterBubbleArticle } from './filter-bubble';
+import { taiwanAiLabsArticle } from './taiwan-ai-labs';
+import { taipei101Article } from './taipei-101';
+import { mozartArticle } from './mozart';
+import { ptsArticle } from './pts';
 import { articleImages } from '../articleImages';
 import { articleBanners } from '../articleBanners';
 import { wangFeiArticle } from './wang-fei-tian-beng-kai-ju';
@@ -399,6 +416,23 @@ const rawArticles: Article[] = [
   hahaTaiArticle,
   chenChihHanArticle,
   eyeballTvArticle,
+  nintendoArticle,
+  pikminArticle,
+  animalCrossingArticle,
+  animalCrossingNewHorizonsArticle,
+  grokipediaArticle,
+  conservapediaArticle,
+  hudongBaikeArticle,
+  wikifurArticle,
+  qiuwenBaikeArticle,
+  qiuzhenBaikeArticle,
+  uncyclopediaArticle,
+  chineseMonsterArticle,
+  filterBubbleArticle,
+  taiwanAiLabsArticle,
+  taipei101Article,
+  mozartArticle,
+  ptsArticle,
 ];
 
 // 條目本身未設資訊框圖片時，套用自由授權圖片登記表（src/data/articleImages.ts）

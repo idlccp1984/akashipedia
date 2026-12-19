@@ -159,4 +159,34 @@ export const articleImages: Record<string, { url: string; caption: string; page?
     caption: '2019年8月24日香港觀塘遊行。圖片：SVTCobra，CC BY（Wikimedia Commons）',
     page: 'https://commons.wikimedia.org/wiki/File:Hong_Kong_protests_-_Kwong_Tong_March_20190824_-_P1066327_(cropped).jpg',
   },
+  'nintendo': {
+    url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Headquarters_of_Nintendo_Co.%2C_Ltd.jpg/500px-Headquarters_of_Nintendo_Co.%2C_Ltd.jpg',
+    caption: '任天堂京都總部，2020年。圖片：Tokumeigakarinoaoshima，CC BY-SA 4.0（Wikimedia Commons）',
+    page: 'https://commons.wikimedia.org/wiki/File:Headquarters_of_Nintendo_Co.,_Ltd.jpg',
+  },
+  'pikmin': {
+    url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Pikmin_series_logo_new.svg/500px-Pikmin_series_logo_new.svg.png',
+    caption: '皮克敏系列標誌。圖片：任天堂，公有領域文字標誌（Wikimedia Commons）',
+    page: 'https://commons.wikimedia.org/wiki/File:Pikmin_series_logo_new.svg',
+  },
+  'animal-crossing': {
+    url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Animal_Crossing_Fink_Heavy.png/500px-Animal_Crossing_Fink_Heavy.png',
+    caption: '動物森友會英文字樣。圖片：Damian Yerrick，公有領域（Wikimedia Commons）',
+    page: 'https://commons.wikimedia.org/wiki/File:Animal_Crossing_Fink_Heavy.png',
+  },
+  'taipei-101': {
+    url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/20190418_Taipei_101-10.jpg/500px-20190418_Taipei_101-10.jpg',
+    caption: '台北101，2019年。圖片：Balon Greyjoy，CC0（Wikimedia Commons）',
+    page: 'https://commons.wikimedia.org/wiki/File:20190418_Taipei_101-10.jpg',
+  },
+  'mozart': {
+    url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Wolfgang-amadeus-mozart_1.jpg/500px-Wolfgang-amadeus-mozart_1.jpg',
+    caption: '莫札特肖像，Barbara Krafft 1819年繪。圖片：Barbara Krafft，公有領域（Wikimedia Commons）',
+    page: 'https://commons.wikimedia.org/wiki/File:Wolfgang-amadeus-mozart_1.jpg',
+  },
+  'filter-bubble': {
+    url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Filter_bubbles.svg/500px-Filter_bubbles.svg.png',
+    caption: '過濾氣泡示意圖。圖片：Evbestie、Dabmasterars、Belbury，CC BY-SA 4.0（Wikimedia Commons）',
+    page: 'https://commons.wikimedia.org/wiki/File:Filter_bubbles.svg',
+  },
 };

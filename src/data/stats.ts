@@ -58,6 +58,11 @@ export const statsData: StatItem[] = [
   { value: '51萬', label: '陳水扁Threads追蹤人數（2026年12月）', articleId: 'chen-shui-bian', category: '媒體', detail: '帳號chenshuibian88，2026年9月突破40萬。' },
   { value: '112萬', label: '哈哈台YouTube訂閱數（2026年12月）', articleId: 'haha-tai', category: '媒體', detail: '2025年破百萬訂閱，觀看逾3億次。' },
   { value: '121萬', label: '眼球中央電視台停更時訂閱數（2023年）', articleId: 'eyeball-tv', category: '媒體', detail: '累計觀看2.7億次。' },
+  { value: '2,635萬', label: 'Switch 2累計銷量（台，2026年9月）', articleId: 'nintendo', category: '科技' },
+  { value: '5,063萬', label: '集合啦！動物森友會銷量（套，2026年9月）', articleId: 'animal-crossing-new-horizons', category: '文化', detail: 'Switch軟體銷量第二名。' },
+  { value: '508', label: '台北101高度（公尺）', articleId: 'taipei-101', category: '地理', detail: '2004年啟用，2026年列世界第11高建築。' },
+  { value: '35', label: '莫札特逝世年齡（歲）', articleId: 'mozart', category: '文化', detail: '1756年生於薩爾茨堡，1791年逝於維也納。' },
+  { value: '1,900萬', label: '中文怪物全季觀看次數', articleId: 'chinese-monster', category: '媒體' },
 ];
 
 export const didYouKnowData: DidYouKnowItem[] = [
@@ -172,5 +177,22 @@ export const didYouKnowData: DidYouKnowItem[] = [
   { articleId: 'haha-tai', fact: '2019年以地區街訪走紅、2025年破百萬訂閱的頻道是**[[haha-tai|哪個]]**？', category: '媒體' },
   { articleId: 'chen-chih-han', fact: '創辦成吉思汗健身俱樂部、2020年遭槍擊的網紅是**[[chen-chih-han|哪位]]**？', category: '媒體' },
   { articleId: 'eyeball-tv', fact: '以憲法諷刺聞名、2023年停更的網路節目是**[[eyeball-tv|哪個]]**？', category: '媒體' },
+
+  { articleId: 'nintendo', fact: '1889年以花札起家、Switch 2累計銷量逾2,600萬台的是**[[nintendo|哪家公司]]**？', category: '科技' },
+  { articleId: 'pikmin', fact: '宮本茂觀察螞蟻得到靈感、指揮植物生物搬運物品的系列是**[[pikmin|哪個]]**？', category: '文化' },
+  { articleId: 'animal-crossing', fact: '源於江口勝也離鄉構想、與動物村民同住的系列是**[[animal-crossing|哪個]]**？', category: '文化' },
+  { articleId: 'animal-crossing-new-horizons', fact: '2020年在無人島展開生活、銷量逾5,000萬套的是**[[animal-crossing-new-horizons|哪款遊戲]]**？', category: '文化' },
+  { articleId: 'grokipedia', fact: '2025年由xAI推出、以AI生成條目的百科是**[[grokipedia|哪個]]**？', category: '科技' },
+  { articleId: 'conservapedia', fact: '2006年創立、標榜保守派觀點的百科是**[[conservapedia|哪個]]**？', category: '科技' },
+  { articleId: 'hudong-baike', fact: '拉里·桑格創辦、採實名編輯與專家批准制的百科是**[[hudong-baike|哪個]]**？', category: '科技' },
+  { articleId: 'wikifur', fact: '2005年創立、記錄獸人文化社群的百科是**[[wikifur|哪個]]**？', category: '科技' },
+  { articleId: 'qiuwen-baike', fact: '2021年維基媒體基金會封禁事件後、在中國大陸境內可直接存取的百科是**[[qiuwen-baike|哪個]]**？', category: '科技' },
+  { articleId: 'uncyclopedia', fact: '以諷刺惡搞條目聞名、2005年創立的百科是**[[uncyclopedia|哪個]]**？', category: '科技' },
+  { articleId: 'chinese-monster', fact: '酷斥資500萬元製作、100位參賽者比中文的節目是**[[chinese-monster|哪個]]**？', category: '媒體' },
+  { articleId: 'filter-bubble', fact: '伊萊·帕里澤2011年提出、指演算法個人化篩選資訊的概念是**[[filter-bubble|什麼]]**？', category: '科技' },
+  { articleId: 'taiwan-ai-labs', fact: '杜奕瑾2017年創辦、開發雅婷逐字稿的是**[[taiwan-ai-labs|哪個實驗室]]**？', category: '科技' },
+  { articleId: 'taipei-101', fact: '高508公尺、2004年啟用時為世界最高建築的是**[[taipei-101|哪棟建築]]**？', category: '地理' },
+  { articleId: 'mozart', fact: '35歲逝世、留下未完成安魂曲的作曲家是**[[mozart|哪位]]**？', category: '文化' },
+  { articleId: 'pts', fact: '1998年開播、旗下含台語台與客家電視台的是**[[pts|哪個電視台]]**？', category: '媒體' },
 
 ];
