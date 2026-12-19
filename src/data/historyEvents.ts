@@ -55,6 +55,10 @@ export const allHistoryEvents: HistoryEvent[] = [
   { date: '2020-03-20', monthDay: '03-20', year: 2020, month: 3, day: 20, title: '集合啦！動物森友會發售', articleId: 'animal-crossing-new-horizons', articleTitle: '集合啦！動物森友會', category: '文化' },
   { date: '2025-10-27', monthDay: '10-27', year: 2025, month: 10, day: 27, title: 'Grokipedia上線', articleId: 'grokipedia', articleTitle: 'Grokipedia', category: '科技' },
 
+  { date: '1912-01-01', monthDay: '01-01', year: 1912, month: 1, day: 1, title: '中華民國建國', articleId: 'republic-of-china', articleTitle: '中華民國', category: '歷史' },
+  { date: '1947-02-28', monthDay: '02-28', year: 1947, month: 2, day: 28, title: '二二八事件', articleId: '228-incident', articleTitle: '二二八事件', category: '歷史' },
+  { date: '2014-03-18', monthDay: '03-18', year: 2014, month: 3, day: 18, title: '太陽花學運佔領立法院', articleId: 'sunflower-movement', articleTitle: '太陽花學運', category: '歷史' },
+
 ];
 
 export function formatEventDate(dateStr: string): string {

@@ -38,6 +38,18 @@ import { taiwanAiLabsArticle } from './taiwan-ai-labs';
 import { taipei101Article } from './taipei-101';
 import { mozartArticle } from './mozart';
 import { ptsArticle } from './pts';
+import { republicOfChinaArticle } from './republic-of-china';
+import { chiangKaiShekArticle } from './chiang-kai-shek';
+import { sunYatSenArticle } from './sun-yat-sen';
+import { incident228Article } from './228-incident';
+import { martialLawTaiwanArticle } from './martial-law-taiwan';
+import { sunflowerMovementArticle } from './sunflower-movement';
+import { taiwanStraitArticle } from './taiwan-strait';
+import { consensus1992Article } from './1992-consensus';
+import { oneCountryTwoSystemsArticle } from './one-country-two-systems';
+import { taiwanIndependenceArticle } from './taiwan-independence';
+import { crossStraitRelationsArticle } from './cross-strait-relations';
+import { dcardArticle } from './dcard';
 import { articleImages } from '../articleImages';
 import { articleBanners } from '../articleBanners';
 import { wangFeiArticle } from './wang-fei-tian-beng-kai-ju';
@@ -433,6 +445,18 @@ const rawArticles: Article[] = [
   taipei101Article,
   mozartArticle,
   ptsArticle,
+  republicOfChinaArticle,
+  chiangKaiShekArticle,
+  sunYatSenArticle,
+  incident228Article,
+  martialLawTaiwanArticle,
+  sunflowerMovementArticle,
+  taiwanStraitArticle,
+  consensus1992Article,
+  oneCountryTwoSystemsArticle,
+  taiwanIndependenceArticle,
+  crossStraitRelationsArticle,
+  dcardArticle,
 ];
 
 // 條目本身未設資訊框圖片時，套用自由授權圖片登記表（src/data/articleImages.ts）

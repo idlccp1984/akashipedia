@@ -189,4 +189,34 @@ export const articleImages: Record<string, { url: string; caption: string; page?
     caption: '過濾氣泡示意圖。圖片：Evbestie、Dabmasterars、Belbury，CC BY-SA 4.0（Wikimedia Commons）',
     page: 'https://commons.wikimedia.org/wiki/File:Filter_bubbles.svg',
   },
+  '228-incident': {
+    url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Taipei_228_Monument_20140126.jpg/500px-Taipei_228_Monument_20140126.jpg',
+    caption: '台北二二八和平紀念公園內的二二八紀念碑，2014年。圖片：lienyuan lee，CC BY（Wikimedia Commons）',
+    page: 'https://commons.wikimedia.org/wiki/File:Taipei_228_Monument_20140126.jpg',
+  },
+  'chiang-kai-shek': {
+    url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/%E8%94%A3%E4%B8%AD%E6%AD%A3%E7%B8%BD%E7%B5%B1%E7%8E%89%E7%85%A7.png/500px-%E8%94%A3%E4%B8%AD%E6%AD%A3%E7%B8%BD%E7%B5%B1%E7%8E%89%E7%85%A7.png',
+    caption: '蔣介石1955年總統玉照。圖片：中華民國總統府，政府網站資料開放宣告（Wikimedia Commons）',
+    page: 'https://commons.wikimedia.org/wiki/File:%E8%94%A3%E4%B8%AD%E6%AD%A3%E7%B8%BD%E7%B5%B1%E7%8E%89%E7%85%A7.png',
+  },
+  'republic-of-china': {
+    url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Flag_of_the_Republic_of_China_%28Presidential_Office%29.svg/500px-Flag_of_the_Republic_of_China_%28Presidential_Office%29.svg.png',
+    caption: '中華民國國旗（總統府官方配色標準）。圖片：Wheatley2，CC0 1.0（Wikimedia Commons）',
+    page: 'https://commons.wikimedia.org/wiki/File:Flag_of_the_Republic_of_China_(Presidential_Office).svg',
+  },
+  'sun-yat-sen': {
+    url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/%E5%AD%99%E4%B8%AD%E5%B1%B1%E8%82%96%E5%83%8F.jpg/500px-%E5%AD%99%E4%B8%AD%E5%B1%B1%E8%82%96%E5%83%8F.jpg',
+    caption: '孫中山1922年在上海拍攝的標準像。圖片：上海波爾照相館，公有領域（Wikimedia Commons）',
+    page: 'https://commons.wikimedia.org/wiki/File:%E5%AD%99%E4%B8%AD%E5%B1%B1%E8%82%96%E5%83%8F.jpg',
+  },
+  'sunflower-movement': {
+    url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Sunflower_Movement_collage.jpg/500px-Sunflower_Movement_collage.jpg',
+    caption: '2014年太陽花學運合圖。圖片：KOKUYO合併，CC BY-SA 3.0（Wikimedia Commons）',
+    page: 'https://commons.wikimedia.org/wiki/File:Sunflower_Movement_collage.jpg',
+  },
+  'taiwan-strait': {
+    url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/ISS006-E-25462_-_View_of_Taiwan.jpg/500px-ISS006-E-25462_-_View_of_Taiwan.jpg',
+    caption: '國際太空站2003年拍攝的台灣與台灣海峽。圖片：NASA詹森太空中心，公有領域（Wikimedia Commons）',
+    page: 'https://commons.wikimedia.org/wiki/File:ISS006-E-25462_-_View_of_Taiwan.jpg',
+  },
 };

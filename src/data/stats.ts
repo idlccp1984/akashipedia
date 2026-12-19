@@ -63,6 +63,10 @@ export const statsData: StatItem[] = [
   { value: '508', label: '台北101高度（公尺）', articleId: 'taipei-101', category: '地理', detail: '2004年啟用，2026年列世界第11高建築。' },
   { value: '35', label: '莫札特逝世年齡（歲）', articleId: 'mozart', category: '文化', detail: '1756年生於薩爾茨堡，1791年逝於維也納。' },
   { value: '1,900萬', label: '中文怪物全季觀看次數', articleId: 'chinese-monster', category: '媒體' },
+  { value: '12', label: '中華民國邦交國數', articleId: 'republic-of-china', category: '政治' },
+  { value: '38', label: '台灣戒嚴年數（1949-1987）', articleId: 'martial-law-taiwan', category: '歷史', detail: '1949年5月20日至1987年7月15日，世界最長戒嚴之一。' },
+  { value: '86.4%', label: '廣義維持現狀支持率（2026年11月）', articleId: 'cross-strait-relations', category: '政治', detail: '陸委會委託政大選研中心民調。' },
+  { value: '1,200萬', label: 'Dcard註冊用戶數（2026年）', articleId: 'dcard', category: '科技' },
 ];
 
 export const didYouKnowData: DidYouKnowItem[] = [
@@ -194,5 +198,18 @@ export const didYouKnowData: DidYouKnowItem[] = [
   { articleId: 'taipei-101', fact: '高508公尺、2004年啟用時為世界最高建築的是**[[taipei-101|哪棟建築]]**？', category: '地理' },
   { articleId: 'mozart', fact: '35歲逝世、留下未完成安魂曲的作曲家是**[[mozart|哪位]]**？', category: '文化' },
   { articleId: 'pts', fact: '1998年開播、旗下含台語台與客家電視台的是**[[pts|哪個電視台]]**？', category: '媒體' },
+
+  { articleId: 'republic-of-china', fact: '1912年建國、1949年遷台、現有12個邦交國的是**[[republic-of-china|哪個國家]]**？', category: '政治' },
+  { articleId: 'chiang-kai-shek', fact: '領導北伐與抗戰、1949年遷台後長期執政的是**[[chiang-kai-shek|哪位]]**？', category: '歷史' },
+  { articleId: 'sun-yat-sen', fact: '創立興中會與同盟會、提出三民主義的是**[[sun-yat-sen|哪位]]**？', category: '歷史' },
+  { articleId: '228-incident', fact: '1947年查緝私菸引發全台衝突、行政院研究報告估計死亡18,000至28,000人的是**[[228-incident|哪起事件]]**？', category: '歷史' },
+  { articleId: 'martial-law-taiwan', fact: '1949年實施、1987年解除、長達38年的是台灣的**[[martial-law-taiwan|什麼時期]]**？', category: '歷史' },
+  { articleId: 'sunflower-movement', fact: '2014年學生佔領立法院議場24天、反對服貿協議的是**[[sunflower-movement|哪場運動]]**？', category: '歷史' },
+  { articleId: 'taiwan-strait', fact: '平均寬約103海浬、分隔台灣與中國大陸的是**[[taiwan-strait|哪條海峽]]**？', category: '地理' },
+  { articleId: '1992-consensus', fact: '國民黨主張一中各表、民進黨不承認的兩岸政治名詞是**[[1992-consensus|什麼]]**？', category: '政治' },
+  { articleId: 'one-country-two-systems', fact: '鄧小平提出、應用於香港與澳門回歸的方針是**[[one-country-two-systems|什麼]]**？', category: '政治' },
+  { articleId: 'taiwan-independence', fact: '主張台灣建立主權獨立國家、中國以反分裂國家法反對的是**[[taiwan-independence|什麼主張]]**？', category: '政治' },
+  { articleId: 'cross-strait-relations', fact: '1949年分治至今、2026年民調廣義維持現狀占86.4%的是**[[cross-strait-relations|什麼關係]]**？', category: '政治' },
+  { articleId: 'dcard', fact: '2011年在台大創立、午夜抽卡配對的匿名論壇是**[[dcard|哪個]]**？', category: '科技' },
 
 ];

@@ -427,6 +427,9 @@ export function PortalHome({
             <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400">
               自由、客觀、依事實與規範檢證的百科全書
             </p>
+            <p className="mt-1 text-[11px] sm:text-xs text-amber-700 dark:text-amber-300">
+              本站為測試版，條目內容仍在擴充與查證中，可能出現部分錯誤、版面 bug 或尚未提到的地方，引用前請核對參考資料。
+            </p>
           </div>
 
           <div className="flex flex-col md:items-end gap-1.5 text-xs">

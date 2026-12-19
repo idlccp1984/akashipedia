@@ -689,6 +689,9 @@ export function ArticleView({
           </div>
         </section>
       )}
+        <p className="mt-10 border-t border-neutral-200 dark:border-neutral-800 pt-4 text-[11px] sm:text-xs text-neutral-500 dark:text-neutral-400">
+          阿卡西百科為測試版，條目內容仍在擴充與查證中，可能出現部分錯誤、版面 bug 或尚未提到的地方，引用前請核對參考資料。
+        </p>
       </div>
     </article>
   );
