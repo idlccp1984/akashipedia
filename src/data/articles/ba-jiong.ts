@@ -73,6 +73,8 @@ export const baJiongArticle: Article = {
 
 2025年8月下旬，退役軍官徐柏岳透露，八炯和閩南狼在洪三雄、黃清龍夫婦陪同下碰面，把話說開。[^15]
 
+爭議的另一面是公開私訊本身。相關言論出自八炯與閩南狼的私人對話，八炯稱是心情低落時私下與朋友自嘲的玩笑，閩南狼則在決裂影片中公開對話截圖，並預先回應「背叛」的質疑，稱公開是止損、不是背叛[^18]。粉專「聲量看政治」提醒閩南狼公布的內容不能全信、也不能全不信[^19]。網紅波特王緩頰稱八炯是想以魔法對付魔法[^19]。
+
 ### 酒後衝突
 
 2023年，八炯在[[new-taipei|新北市]]板橋區酒後與女友爭執，自行報警後與到場員警推擠喧嘩，被帶回派出所管束，酒醒後與警方釐清誤會。[^17]
@@ -108,6 +110,8 @@ export const baJiongArticle: Article = {
     { title: '從「愛國台青樣板」成中共眼中釘 閩南狼立場大轉彎充滿戲劇性', url: 'https://news.ltn.com.tw/news/politics/breakingnews/5643492', author: '王定傳', publisher: '自由時報', date: '2026-11-17', accessDate: '2026-12-16' },
     { title: '井雲蓉是八炯粉絲！河口湖遇害來不及要簽名 他親自出手完成遺願', url: 'https://www.nownews.com/amp/news/6886939', publisher: 'NOWnews今日新聞', accessDate: '2026-12-16' },
     { title: '反共YouTuber八炯開直播嗆警 酒醒自嘲：在大陸早就被公安打死', url: 'https://video.udn.com/news/1259207', publisher: '聯合影音', accessDate: '2026-12-16' },
+    { title: '反共網紅閩南狼決裂八炯、爆料曾研究納粹想操控群眾', url: 'https://www.fountmedia.io/article/299603', publisher: '放言Fount Media', date: '2025-08-04', accessDate: '2026-12-20' },
+    { title: '閩南狼相關新聞', url: 'https://www.ftvnews.com.tw/tag/%E9%96%A9%E5%8D%97%E7%8B%BC/3', publisher: '民視新聞網', accessDate: '2026-12-20' },
   ],
   relatedIds: ['bo-te-wang', 'min-nan-lang'],
 };

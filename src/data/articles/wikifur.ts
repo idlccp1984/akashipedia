@@ -68,7 +68,11 @@ WikiFur收錄大量非公眾人物條目，當事人可能不願被公開記載�
 
 ## 影響
 
-WikiFur保存了主流百科不收錄的社群細節，聚會紀錄、網站歷史、人物生平與術語定義因此留下可查考的檔案[^1][^11]。學術研究引用WikiFur定義獸迷身分與社群術語，社群自述資料進入心理學與社會學文獻[^13]。[[china|中國]]、台灣等地的中文獸迷社群使用中文版WikiFur記錄本地聚會與創作者，中文條目970篇以上，規模小於英文版，仍是中文獸迷資料的主要集中處之一[^6]。[[baidu-baike|百度百科]]等商業百科以搜尋流量為導向，WikiFur以社群保存為導向，兩種模式在收錄範圍與治理方式上形成對照[^2]。`,
+WikiFur保存了主流百科不收錄的社群細節，聚會紀錄、網站歷史、人物生平與術語定義因此留下可查考的檔案[^1][^11]。學術研究引用WikiFur定義獸迷身分與社群術語，社群自述資料進入心理學與社會學文獻[^13]。[[china|中國]]、台灣等地的中文獸迷社群使用中文版WikiFur記錄本地聚會與創作者，中文條目970篇以上，規模小於英文版，仍是中文獸迷資料的主要集中處之一[^6]。[[baidu-baike|百度百科]]等商業百科以搜尋流量為導向，WikiFur以社群保存為導向，兩種模式在收錄範圍與治理方式上形成對照[^2]。
+## 中文版爭議
+
+中文版WikiFur的涉台表述引發爭議。獸圈論壇野性城邦用戶BGs於2025年10月發文指控，2024年初用戶「碳酸氢狗DgHCo3」與「Xiedada」在中文版引入「WikiFur:涉台表述规范」，依一個中國原則把台灣相關條目的「台灣」改為「中国台灣」「台灣地區」或「台灣省」，形成以中國為中心的敘事[^17]。BGs指稱中文版活躍編輯與主管理員狼王白牙支持中國主導的政治立場，商標擁有者GreenReaper對中文版政治問題採放任態度，並呼籲不願被表述為親中的台灣相關人士公開表明立場或向站方抗議[^17]。同串用戶夢魘無醒表示自己曾被擅自更改國籍表述；用戶狐鬼瀟湘則主張明確拒絕中文版收錄台灣相關條目[^17]。被指控的編輯與管理員未在該串回覆，中文版站內設有涉台表述規範頁面[^18]。
+`,
   sources: [
     { title: 'WikiFur', url: 'https://en.wikifur.com/wiki/WikiFur', publisher: 'WikiFur', accessDate: '2026-12-20' },
     { title: 'WikiFur:About', url: 'https://en.wikifur.com/wiki/WikiFur:About', publisher: 'WikiFur', accessDate: '2026-12-20' },
@@ -86,6 +90,8 @@ WikiFur保存了主流百科不收錄的社群細節，聚會紀錄、網站歷�
     { title: 'Russian WikiFur', url: 'https://en.WikiFur.com/wiki/Russian_WikiFur', publisher: 'WikiFur', accessDate: '2026-12-20' },
     { title: 'WikiFur Data', url: 'https://en.WikiFur.com/wiki/WikiFur_Data', publisher: 'WikiFur', accessDate: '2026-12-20' },
     { title: 'WikiFur:What WikiFur is not', url: 'https://en.WikiFur.com/wiki/WikiFur:What_WikiFur_is_not', publisher: 'WikiFur', accessDate: '2026-12-20' },
+    { title: 'WikiFur條目介紹台灣相關者政治立場表明', url: 'https://wildpolis.net/viewtopic.php?t=1174', publisher: '野性城邦', date: '2025-10-23', accessDate: '2026-12-20' },
+    { title: 'WikiFur:涉台表述规范', url: 'https://zh.wikifur.com/wiki/WikiFur:%E6%B6%89%E5%8F%B0%E8%A1%A8%E8%BF%B0%E8%A7%84%E8%8C%83', publisher: '中文WikiFur', accessDate: '2026-12-20' },
   ],
   relatedIds: ['wikipedia', 'uncyclopedia', 'conservapedia', 'grokipedia', 'internet', 'baidu-baike', 'china'],
 };

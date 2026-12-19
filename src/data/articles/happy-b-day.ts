@@ -53,6 +53,8 @@ export const happyBDayArticle: Article = {
 
 兩集直播抖內金額合計逾550萬元，引發法規與稅務討論。沈伯洋在第二集說明，財政部今年已有解釋，這類直播抖內屬於勞務所得，就像政治人物上政論節目領取通告費，必須依法申報繳稅[^9]。他表示自己目前沒有參選，款項不應用於直接政治相關活動，應投入公益及社會服務，並承諾比照《政治獻金法》標準公開收入及支出用途，逐項揭露金額[^11]。他主張有必要修法，因為抖內涉及不同幣別及外幣，可能牽涉境外資金及可疑款項，連資金來源都應該公開透明[^11]。
 
+抖內爭議主要由[[kuomintang|中國國民黨]]立委發動。國民黨立委王鴻薇2026年12月10日發文質疑，內政部先前關切黃國昌卸任立委後直播收抖內、表示將修法禁止候選人以抖內收取資金，沈伯洋仍具立委身分開直播收抖內，主管機關卻無動作，質疑標準不一，要求監察院說明是否介入調查[^16]。監察院12月9日表示，選後抖內在政治獻金法適用上較難認定，建議修法拿掉擬參選人收受期間要件、擴大規範[^17]。國民黨立委徐巧芯則認為修法前抖內屬個人所得[^17]。
+
 ## 反應
 
 首播隔天，前立法委員鄭運鵬在社群平台幽默喊話，若未來漫博、動漫祭邀請沈伯洋，自己就不用再過去助陣，稱「王不見王」[^6]。第二集播出後，名嘴溫朗東在臉書整理長篇直播精華，記錄沈伯洋從組鋼彈、新書推薦、親子電玩教育，聊到國防預算審查與街頭直播國安界線，貼文吸引超過1.7萬名網友按讚[^10]。節目延續選戰期間[[benben-baobao|奔奔與抱抱]]吉祥物、[[taipei-shunqilai|台北順起來]]主題曲累積的支持者社群，成為沈伯洋選後維持與「小水滴」連結的主要管道[^1]。
@@ -73,6 +75,8 @@ export const happyBDayArticle: Article = {
     { title: '沈伯洋直播聊《害群之人》秒被掃光 出版社嗨翻洗版：會補書', url: 'https://www.chinatimes.com/realtimenews/20261216003832-260405', publisher: '中時新聞網', accessDate: '2026-12-17', date: '2026-12-16' },
     { title: '沈伯洋直播猛衝全球第2！狂推1好物「店家5分鐘內就缺貨」', url: 'https://www.ftvnews.com.tw/news/detail/2026C16W0153', publisher: '民視新聞網', accessDate: '2026-12-17' },
     { title: '《害群之人》庫存被清空！三采：會補書、電子書全平台上架', url: 'https://www.ettoday.net/news/20261216/3289784.htm', publisher: 'ETtoday新聞雲', accessDate: '2026-12-17', date: '2026-12-16' },
+    { title: '沈伯洋狂收斗內！王鴻薇要問內政部、監察院要不要管', url: 'https://www.ly.gov.tw/Pages/Detail.aspx?nodeid=47012&pid=269833', publisher: '立法院', date: '2026-12-10', accessDate: '2026-12-20' },
+    { title: '沈伯洋直播抖內573萬元：認不出付款人的錢，該不該比照候選人禁收？', url: 'https://walkingbook.tw/inquiry/livestream-superchat-political-donations/', publisher: 'Drinking Library', accessDate: '2026-12-20' },
   ],
   relatedIds: ['shen-pao-yang', 'benben-baobao', 'taipei-shunqilai', 'youtube'],
 };
