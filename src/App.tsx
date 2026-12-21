@@ -218,8 +218,37 @@ export default function App() {
   // Hash-based client router
   useEffect(() => {
     const handleHashChange = () => {
-      const hash = window.location.hash.replace(/^#\/?/, '').trim();
-      window.scrollTo(0, 0);
+      const rawHash = window.location.hash.replace(/^#\/?/, '').trim();
+      // 章節錨點：#article?id=<條目>#<章節名>（比照維基百科 #生平）
+      const sectionSplit = rawHash.indexOf('#');
+      const hash = sectionSplit >= 0 ? rawHash.slice(0, sectionSplit) : rawHash;
+      const section =
+        sectionSplit >= 0 ? decodeURIComponent(rawHash.slice(sectionSplit + 1)) : '';
+      if (section) {
+        const scrollToSection = () => {
+          const targetId =
+            section === '參考資料'
+              ? 'references'
+              : section === '圖片來源'
+                ? 'image-sources'
+              : section
+                  .toLowerCase()
+                  .replace(/[^\w\u4e00-\u9fa5]+/g, '-')
+                  .replace(/^-+|-+$/g, '');
+          const target = document.getElementById(targetId);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            return true;
+          }
+          return false;
+        };
+        if (!scrollToSection()) {
+          window.setTimeout(scrollToSection, 120);
+          window.setTimeout(scrollToSection, 400);
+        }
+      } else {
+        window.scrollTo(0, 0);
+      }
 
       if (!hash || hash === '') {
         const queryParams = new URLSearchParams(window.location.search);

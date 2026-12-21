@@ -270,6 +270,16 @@ import { chiikawaArticle } from './chiikawa';
 import { battleCatsArticle } from './battle-cats';
 import { robloxArticle } from './roblox';
 
+import { honorOfKingsArticle } from './honor-of-kings';
+import { mihoyoArticle } from './mihoyo';
+import { heartopiaTownArticle } from './heartopia-town';
+import { zenlessZoneZeroArticle } from './zenless-zone-zero';
+import { arknightsArticle } from './arknights';
+import { blueArchiveArticle } from './blue-archive';
+import { pokemonArticle } from './pokemon';
+import { marioArticle } from './mario';
+import { zeldaArticle } from './zelda';
+
 const rawArticles: Article[] = [
   taiwanArticle,
   taiwanMdArticle,
@@ -472,6 +482,15 @@ const rawArticles: Article[] = [
   chiikawaArticle,
   battleCatsArticle,
   robloxArticle,
+  honorOfKingsArticle,
+  mihoyoArticle,
+  heartopiaTownArticle,
+  zenlessZoneZeroArticle,
+  arknightsArticle,
+  blueArchiveArticle,
+  pokemonArticle,
+  marioArticle,
+  zeldaArticle,
 ];
 
 // 條目本身未設資訊框圖片時，套用自由授權圖片登記表（src/data/articleImages.ts）
@@ -479,7 +498,7 @@ export const articles: Article[] = rawArticles.map((article) => {
   let result = article;
   const banner = articleBanners[article.id];
   if (banner && !result.banner) {
-    result = { ...result, banner: { url: banner.url, caption: banner.caption, alt: article.title } };
+    result = { ...result, banner: { url: banner.url, caption: banner.caption, alt: article.title, page: banner.page } };
   }
   const image = articleImages[article.id];
   if (image && !result.infobox?.image) {
@@ -489,20 +508,9 @@ export const articles: Article[] = rawArticles.map((article) => {
         title: article.title,
         rows: [],
         ...result.infobox,
-        image: { url: image.url, caption: image.caption, alt: article.title },
+        image: { url: image.url, caption: image.caption, alt: article.title, page: image.page },
       },
     };
-  }
-  // 圖片來源併入參考資料欄（資訊框圖與橫幅圖）
-  const imageSources = [];
-  if (image && !article.infobox?.image) {
-    imageSources.push({ title: `資訊框圖片：${image.caption}`, url: image.page, publisher: 'Wikimedia Commons' });
-  }
-  if (banner && !article.banner) {
-    imageSources.push({ title: `橫幅圖片：${banner.caption}`, url: banner.page, publisher: 'Wikimedia Commons' });
-  }
-  if (imageSources.length > 0) {
-    result = { ...result, sources: [...(result.sources || []), ...imageSources] };
   }
   return result;
 });

@@ -269,7 +269,9 @@ export function ArticleView({
             alt={article.banner!.alt || article.title}
             referrerPolicy="no-referrer"
             onError={() => setBannerError(true)}
-            className="relative mx-auto block w-full h-56 sm:w-auto sm:h-auto max-w-full max-h-[75vh] object-cover sm:object-contain"
+            className="relative mx-auto block w-full h-56 sm:w-auto sm:h-auto max-w-full max-h-[75vh] object-cover sm:object-contain cursor-pointer"
+            title="點擊查看圖片來源"
+            onClick={() => { window.location.hash = `#article?id=${article.id}#${encodeURIComponent('圖片來源')}`; }}
           />
           {/* Legibility dark scrim behind title area */}
           <div
@@ -294,9 +296,13 @@ export function ArticleView({
             </div>
           </div>
           {article.banner?.caption && (
-            <div className="absolute top-2 right-3 z-10 text-[10px] text-white/80 drop-shadow-sm text-right max-w-[70%]">
+            <a
+              href={`#article?id=${article.id}#${encodeURIComponent('圖片來源')}`}
+              title="點擊查看圖片來源"
+              className="absolute top-2 right-3 z-10 text-[10px] text-white/80 hover:text-white hover:underline drop-shadow-sm text-right max-w-[70%] cursor-pointer"
+            >
               {article.banner.caption}
-            </div>
+            </a>
           )}
         </header>
       ) : (
@@ -393,11 +399,9 @@ export function ArticleView({
               {article.infobox?.image && !infoboxImgError && (
                 <figure className="order-first sm:order-none sm:w-44 shrink-0 pt-2 text-center space-y-1.5">
                   <a
-                    href={article.infobox.image.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    title="點擊查看原圖"
-                    className="block"
+                    href={`#article?id=${article.id}#${encodeURIComponent('圖片來源')}`}
+                    title="點擊查看圖片來源"
+                    className="block cursor-pointer"
                   >
                     <img
                       src={article.infobox.image.url}
@@ -474,40 +478,28 @@ export function ArticleView({
                     h.level <= 2 ? '' : h.level === 3 ? 'pl-4' : 'pl-8'
                   }`}
                 >
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const target = document.getElementById(h.id);
-                      if (target) {
-                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                      }
-                    }}
+                  <a
+                    href={`#article?id=${article.id}#${encodeURIComponent(h.text)}`}
                     className="hover:text-blue-700 dark:hover:text-blue-400 hover:underline transition-colors inline-flex items-baseline gap-1.5 text-left cursor-pointer"
                   >
                     <span className="font-mono text-neutral-400 text-[11px] shrink-0">
                       {h.number}
                     </span>
                     <span>{h.text}</span>
-                  </button>
+                  </a>
                 </li>
               ))}
               {article.sources && article.sources.length > 0 && (
                 <li className="pt-0.5">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const target = document.getElementById('references');
-                      if (target) {
-                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                      }
-                    }}
+                  <a
+                    href={`#article?id=${article.id}#${encodeURIComponent('參考資料')}`}
                     className="hover:text-blue-700 dark:hover:text-blue-400 hover:underline transition-colors inline-flex items-baseline gap-1.5 text-left cursor-pointer"
                   >
                     <span className="font-mono text-neutral-400 text-[11px] shrink-0">
                       {topLevelHeadingCount + 1}
                     </span>
                     <span>參考資料</span>
-                  </button>
+                  </a>
                 </li>
               )}
             </ol>
@@ -603,6 +595,53 @@ export function ArticleView({
         </section>
       )}
 
+      {/* 6.5 Image Sources (separate from data sources) */}
+      {(article.infobox?.image || article.banner) && (
+        <section id="image-sources" className="mt-8 pt-5 border-t border-neutral-200 dark:border-neutral-800 scroll-mt-24">
+          <h2 className="text-base font-serif font-bold text-neutral-900 dark:text-neutral-100 mb-2.5">
+            圖片來源
+          </h2>
+          <ul className="space-y-1.5 text-xs text-neutral-600 dark:text-neutral-400 font-sans leading-relaxed">
+            {article.infobox?.image && (
+              <li>
+                <span className="font-medium text-neutral-800 dark:text-neutral-200">資訊框圖片：</span>
+                {article.infobox.image.caption || article.title}
+                {article.infobox.image.page && (
+                  <>
+                    {' '}
+                    <a href={article.infobox.image.page} target="_blank" rel="noopener noreferrer" className="text-[#0645ad] dark:text-[#6b9eff] hover:underline">
+                      來源頁面
+                    </a>
+                  </>
+                )}
+                {' '}
+                <a href={article.infobox.image.url} target="_blank" rel="noopener noreferrer" className="text-[#0645ad] dark:text-[#6b9eff] hover:underline">
+                  原圖
+                </a>
+              </li>
+            )}
+            {article.banner && (
+              <li>
+                <span className="font-medium text-neutral-800 dark:text-neutral-200">橫幅圖片：</span>
+                {article.banner.caption || article.title}
+                {article.banner.page && (
+                  <>
+                    {' '}
+                    <a href={article.banner.page} target="_blank" rel="noopener noreferrer" className="text-[#0645ad] dark:text-[#6b9eff] hover:underline">
+                      來源頁面
+                    </a>
+                  </>
+                )}
+                {' '}
+                <a href={article.banner.url} target="_blank" rel="noopener noreferrer" className="text-[#0645ad] dark:text-[#6b9eff] hover:underline">
+                  原圖
+                </a>
+              </li>
+            )}
+          </ul>
+        </section>
+      )}
+
       {/* 7. External Links */}
       {article.externalLinks && article.externalLinks.length > 0 && (
         <section className="mt-8 pt-5 border-t border-neutral-200 dark:border-neutral-800">
@@ -626,38 +665,6 @@ export function ArticleView({
           </ul>
         </section>
       )}
-
-      {/* 8. Categories (Wikipedia catlinks format) */}
-      <div aria-label="條目分類" className="mt-10 border border-neutral-300 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-900/60 px-3 py-2 text-[13px] font-sans leading-relaxed">
-        <button
-          onClick={() => onNavigate('categories')}
-          className="text-[#0645ad] dark:text-[#6b9eff] hover:underline cursor-pointer"
-          title="檢視全站分類索引"
-        >
-          分類
-        </button>
-        <span className="text-neutral-500 dark:text-neutral-400">：</span>
-        {[article.category, ...(article.categories || []), ...getDerivedCategories(article)]
-          .map((raw) => raw.split('/').map((part) => part.trim()).filter(Boolean))
-          .filter((parts, idx, arr) => parts.length > 0 && arr.findIndex((other) => other.join('/') === parts.join('/')) === idx)
-          .map((parts, idx, arr) => {
-            const leaf = parts[parts.length - 1];
-            return (
-              <span key={parts.join('/')}>
-                <button
-                  onClick={() => onNavigate('categories', leaf)}
-                  title={`分類:${leaf}（${parts.join(' / ')}，共 ${getArticlesInCategory(leaf, articles, true).length} 篇）`}
-                  className="text-[#0645ad] dark:text-[#6b9eff] hover:underline cursor-pointer"
-                >
-                  {leaf}
-                </button>
-                {idx < arr.length - 1 && (
-                  <span className="mx-1.5 text-neutral-400 dark:text-neutral-500">|</span>
-                )}
-              </span>
-            );
-          })}
-      </div>
 
       {/* 9. Related Articles (Placed below Categories) */}
       {relatedArticles.length > 0 && (

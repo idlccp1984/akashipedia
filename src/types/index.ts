@@ -37,6 +37,7 @@ export interface ArticleInfobox {
     url: string;
     caption?: string;
     alt?: string;
+    page?: string; // 圖片來源頁（Wikimedia Commons 檔案頁）
   };
   rows: InfoboxRow[];
 }
@@ -45,6 +46,7 @@ export interface ArticleBanner {
   url: string;
   alt?: string;
   caption?: string;
+  page?: string; // 圖片來源頁（Wikimedia Commons 檔案頁）
 }
 
 export interface Article {
