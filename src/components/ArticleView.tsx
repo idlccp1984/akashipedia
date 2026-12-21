@@ -8,14 +8,12 @@ import {
 } from '../utils/markdownParser';
 import {
   ExternalLink,
-  ChevronRight,
   List,
   ArrowLeft,
   Volume2,
   Play,
   Pause,
   FileText,
-  FolderTree,
 } from 'lucide-react';
 
 interface ArticleViewProps {
@@ -104,26 +102,39 @@ export function ArticleView({
     };
   }, [article]);
 
+  // 相關條目自動產生：依共同分類、內部連結互引與同頂層分類計分，不讀 relatedIds
   const relatedArticles = useMemo(() => {
     if (!article) return [];
-    const direct = (article.relatedIds || [])
-      .map((id) => articles.find((a) => a.id === id))
-      .filter((a): a is Article => Boolean(a));
-    if (direct.length >= 4) return direct.slice(0, 4);
-
-    const fromSameCategory = articles.filter(
-      (a) =>
-        a.id !== article.id &&
-        a.category === article.category &&
-        !direct.some((d) => d.id === a.id)
+    const myPaths = new Set(
+      [article.category, ...(article.categories || [])].map((c) => c.trim()).filter(Boolean)
     );
-    const fromOther = articles.filter(
-      (a) =>
-        a.id !== article.id &&
-        !direct.some((d) => d.id === a.id) &&
-        !fromSameCategory.some((c) => c.id === a.id)
+    const myLeaves = new Set(
+      [...myPaths].map((c) => c.split('/').pop()?.trim()).filter(Boolean)
     );
-    return [...direct, ...fromSameCategory, ...fromOther].slice(0, 4);
+    const myTop = article.category.split('/')[0]?.trim();
+    const linkedIds = new Set(
+      [...article.markdown.matchAll(/\[\[([a-z0-9-]+)(?:\|[^\]]*)?\]\]/g)].map((m) => m[1])
+    );
+    const scored = articles
+      .filter((other) => other.id !== article.id)
+      .map((other) => {
+        let score = 0;
+        const otherPaths = [other.category, ...(other.categories || [])]
+          .map((c) => c.trim())
+          .filter(Boolean);
+        for (const path of otherPaths) {
+          if (myPaths.has(path)) score += 4;
+          const leaf = path.split('/').pop()?.trim();
+          if (leaf && myLeaves.has(leaf)) score += 2;
+        }
+        if (other.category.split('/')[0]?.trim() === myTop) score += 1;
+        if (linkedIds.has(other.id)) score += 5;
+        if (other.markdown.includes(`[[${article.id}|`) || other.markdown.includes(`[[${article.id}]]`)) score += 5;
+        return { other, score };
+      })
+      .filter(({ score }) => score > 0)
+      .sort((x, y) => y.score - x.score || x.other.title.localeCompare(y.other.title, 'zh-Hant-TW'));
+    return scored.slice(0, 4).map(({ other }) => other);
   }, [article]);
 
   if (!article) {
@@ -405,29 +416,35 @@ export function ArticleView({
               )}
             </div>
 
-            {getDerivedCategories(article).length > 0 && (
-              <ul aria-label="資訊框分類按鈕" className="mt-4 flex flex-wrap gap-2 m-0 p-0 list-none">
-                {getDerivedCategories(article).map((path) => {
-                  const leaf = path.split('/').pop() || path;
-                  return (
-                    <li key={path}>
-                      <button
-                        onClick={() => onNavigate('categories', leaf)}
-                        title={`檢視分類：${path.replace('/', ' / ')}`}
-                        className="group inline-flex items-center gap-1 rounded-full bg-neutral-100 dark:bg-neutral-800/80 hover:bg-neutral-900 dark:hover:bg-neutral-100 px-3.5 py-1.5 text-[13px] leading-none shadow-xs hover:shadow-sm hover:-translate-y-px active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/60 transition-all cursor-pointer"
-                      >
-                        <span className="font-medium text-neutral-800 dark:text-neutral-100 group-hover:text-white dark:group-hover:text-neutral-900">
-                          {leaf}
-                        </span>
-                        <span className="ml-1 rounded-full bg-neutral-200/80 dark:bg-neutral-700/80 group-hover:bg-neutral-700 dark:group-hover:bg-neutral-200 px-1.5 py-px text-[10px] font-mono tabular-nums text-neutral-500 dark:text-neutral-400 group-hover:text-neutral-200 dark:group-hover:text-neutral-600 transition-colors">
-                          {getArticlesInCategory(leaf, articles, true).length}
-                        </span>
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
+            {(() => {
+              const allPaths = [article.category, ...(article.categories || []), ...getDerivedCategories(article)]
+                .map((raw) => raw.split('/').map((part) => part.trim()).filter(Boolean))
+                .filter((parts, idx, arr) => parts.length > 0 && arr.findIndex((other) => other.join('/') === parts.join('/')) === idx);
+              if (allPaths.length === 0) return null;
+              return (
+                <ul aria-label="條目分類" className="mt-4 flex flex-wrap gap-2 m-0 p-0 list-none">
+                  {allPaths.map((parts) => {
+                    const leaf = parts[parts.length - 1];
+                    return (
+                      <li key={parts.join('/')}>
+                        <button
+                          onClick={() => onNavigate('categories', leaf)}
+                          title={`分類:${leaf}（${parts.join(' / ')}）`}
+                          className="group inline-flex items-center gap-1 rounded-full bg-neutral-100 dark:bg-neutral-800/80 hover:bg-neutral-900 dark:hover:bg-neutral-100 px-3.5 py-1.5 text-[13px] leading-none shadow-xs hover:shadow-sm hover:-translate-y-px active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/60 transition-all cursor-pointer"
+                        >
+                          <span className="font-medium text-neutral-800 dark:text-neutral-100 group-hover:text-white dark:group-hover:text-neutral-900">
+                            {leaf}
+                          </span>
+                          <span className="ml-1 rounded-full bg-neutral-200/80 dark:bg-neutral-700/80 group-hover:bg-neutral-700 dark:group-hover:bg-neutral-200 px-1.5 py-px text-[10px] font-mono tabular-nums text-neutral-500 dark:text-neutral-400 group-hover:text-neutral-200 dark:group-hover:text-neutral-600 transition-colors">
+                            {getArticlesInCategory(leaf, articles, true).length}
+                          </span>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              );
+            })()}
           </aside>
         );
       })()}
@@ -518,7 +535,7 @@ export function ArticleView({
           <h2 className="text-lg font-serif font-bold text-neutral-900 dark:text-neutral-100 mb-3 tabular-nums">
             參考資料 ({article.sources.length})
           </h2>
-          <ol className="space-y-1.5 text-xs text-neutral-600 dark:text-neutral-400 font-sans list-decimal list-inside leading-relaxed">
+          <ol className="space-y-1.5 text-xs text-neutral-600 dark:text-neutral-400 font-sans list-decimal list-inside leading-relaxed md:columns-2 md:gap-8 [&>li]:break-inside-avoid">
             {article.sources.map((src, idx) => {
               const refNum = idx + 1;
               const isHighlighted = highlightedRef === refNum;
@@ -610,56 +627,36 @@ export function ArticleView({
         </section>
       )}
 
-      {/* 8. Categories (modern chips with full hierarchy path) */}
-      <div aria-label="條目分類" className="mt-10 font-sans">
-        <div className="flex items-center gap-2 mb-3">
-          <FolderTree className="w-4 h-4 text-neutral-400 dark:text-neutral-500 shrink-0" />
-          <button
-            onClick={() => onNavigate('categories')}
-            className="text-xs font-semibold tracking-wide text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors cursor-pointer"
-            title="檢視全站分類索引"
-          >
-            分類
-          </button>
-          <span aria-hidden="true" className="flex-1 border-t border-neutral-200 dark:border-neutral-800" />
-        </div>
-        <ul className="flex flex-wrap gap-2 m-0 p-0 list-none">
-          {[article.category, ...(article.categories || [])]
-            .map((raw) => raw.split('/').map((part) => part.trim()).filter(Boolean))
-            .filter((parts, idx, arr) => parts.length > 0 && arr.findIndex((other) => other.join('/') === parts.join('/')) === idx)
-            .map((parts) => {
-              const leaf = parts[parts.length - 1];
-              return (
-                <li key={parts.join('/')}>
-                  <button
-                    onClick={() => onNavigate('categories', leaf)}
-                    title={`檢視分類：${parts.join(' / ')}`}
-                    className="group inline-flex items-center gap-1 rounded-full bg-neutral-100 dark:bg-neutral-800/80 hover:bg-neutral-900 dark:hover:bg-neutral-100 px-3.5 py-1.5 text-[13px] leading-none shadow-xs hover:shadow-sm hover:-translate-y-px active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/60 transition-all cursor-pointer"
-                  >
-                    {parts.map((part, partIdx) => (
-                      <span key={partIdx} className="inline-flex items-center gap-1">
-                        {partIdx > 0 && (
-                          <ChevronRight className="w-3 h-3 text-neutral-400 dark:text-neutral-500 group-hover:text-neutral-500 dark:group-hover:text-neutral-400" />
-                        )}
-                        <span
-                          className={
-                            partIdx === parts.length - 1
-                              ? 'font-medium text-neutral-800 dark:text-neutral-100 group-hover:text-white dark:group-hover:text-neutral-900'
-                              : 'text-neutral-500 dark:text-neutral-400 group-hover:text-neutral-300 dark:group-hover:text-neutral-600'
-                          }
-                        >
-                          {part}
-                        </span>
-                      </span>
-                    ))}
-                    <span className="ml-1 rounded-full bg-neutral-200/80 dark:bg-neutral-700/80 group-hover:bg-neutral-700 dark:group-hover:bg-neutral-200 px-1.5 py-px text-[10px] font-mono tabular-nums text-neutral-500 dark:text-neutral-400 group-hover:text-neutral-200 dark:group-hover:text-neutral-600 transition-colors">
-                      {getArticlesInCategory(leaf, articles, true).length}
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
-        </ul>
+      {/* 8. Categories (Wikipedia catlinks format) */}
+      <div aria-label="條目分類" className="mt-10 border border-neutral-300 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-900/60 px-3 py-2 text-[13px] font-sans leading-relaxed">
+        <button
+          onClick={() => onNavigate('categories')}
+          className="text-[#0645ad] dark:text-[#6b9eff] hover:underline cursor-pointer"
+          title="檢視全站分類索引"
+        >
+          分類
+        </button>
+        <span className="text-neutral-500 dark:text-neutral-400">：</span>
+        {[article.category, ...(article.categories || []), ...getDerivedCategories(article)]
+          .map((raw) => raw.split('/').map((part) => part.trim()).filter(Boolean))
+          .filter((parts, idx, arr) => parts.length > 0 && arr.findIndex((other) => other.join('/') === parts.join('/')) === idx)
+          .map((parts, idx, arr) => {
+            const leaf = parts[parts.length - 1];
+            return (
+              <span key={parts.join('/')}>
+                <button
+                  onClick={() => onNavigate('categories', leaf)}
+                  title={`分類:${leaf}（${parts.join(' / ')}，共 ${getArticlesInCategory(leaf, articles, true).length} 篇）`}
+                  className="text-[#0645ad] dark:text-[#6b9eff] hover:underline cursor-pointer"
+                >
+                  {leaf}
+                </button>
+                {idx < arr.length - 1 && (
+                  <span className="mx-1.5 text-neutral-400 dark:text-neutral-500">|</span>
+                )}
+              </span>
+            );
+          })}
       </div>
 
       {/* 9. Related Articles (Placed below Categories) */}

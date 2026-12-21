@@ -22,8 +22,18 @@ export function getDerivedCategories(article: Article): string[] {
     const year = yearMatch[1];
     if (row.label.includes('出生')) {
       derived.push(`出生年份/${year}年出生`);
-    } else if (['成立', '創立', '建立', '設立', '創黨', '創辦', '創校'].some((k) => row.label.includes(k))) {
+    } else if (['逝世', '去世', '逝'].some((k) => row.label.includes(k))) {
+      derived.push(`逝世年份/${year}年逝世`);
+    } else if (['成立', '創立', '建立', '設立', '創黨', '創辦', '創校', '發行', '推出', '上市', '開播', '首播'].some((k) => row.label.includes(k))) {
       derived.push(`建立年份/${year}年建立`);
+    }
+  }
+  for (const row of article.infobox?.rows || []) {
+    if (row.label.includes('出生地')) {
+      const place = row.value.split(/[，,、（(]/)[0].trim();
+      if (place && place.length >= 2 && place.length <= 12 && !/\d/.test(place)) {
+        derived.push(`出生地/${place}出生`);
+      }
     }
   }
   return Array.from(new Set(derived));

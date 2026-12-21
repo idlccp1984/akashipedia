@@ -262,6 +262,14 @@ import { vladimirLeninArticle } from './vladimir-lenin';
 import { josephStalinArticle } from './joseph-stalin';
 import { vladimirPutinArticle } from './vladimir-putin';
 
+import { arenaOfValorArticle } from './arena-of-valor';
+import { genshinImpactArticle } from './genshin-impact';
+import { petitPlanetArticle } from './petit-planet';
+import { honkaiStarRailArticle } from './honkai-star-rail';
+import { chiikawaArticle } from './chiikawa';
+import { battleCatsArticle } from './battle-cats';
+import { robloxArticle } from './roblox';
+
 const rawArticles: Article[] = [
   taiwanArticle,
   taiwanMdArticle,
@@ -457,6 +465,13 @@ const rawArticles: Article[] = [
   taiwanIndependenceArticle,
   crossStraitRelationsArticle,
   dcardArticle,
+  arenaOfValorArticle,
+  genshinImpactArticle,
+  petitPlanetArticle,
+  honkaiStarRailArticle,
+  chiikawaArticle,
+  battleCatsArticle,
+  robloxArticle,
 ];
 
 // 條目本身未設資訊框圖片時，套用自由授權圖片登記表（src/data/articleImages.ts）
@@ -477,6 +492,17 @@ export const articles: Article[] = rawArticles.map((article) => {
         image: { url: image.url, caption: image.caption, alt: article.title },
       },
     };
+  }
+  // 圖片來源併入參考資料欄（資訊框圖與橫幅圖）
+  const imageSources = [];
+  if (image && !article.infobox?.image) {
+    imageSources.push({ title: `資訊框圖片：${image.caption}`, url: image.page, publisher: 'Wikimedia Commons' });
+  }
+  if (banner && !article.banner) {
+    imageSources.push({ title: `橫幅圖片：${banner.caption}`, url: banner.page, publisher: 'Wikimedia Commons' });
+  }
+  if (imageSources.length > 0) {
+    result = { ...result, sources: [...(result.sources || []), ...imageSources] };
   }
   return result;
 });

@@ -184,7 +184,7 @@ export function CategoriesView({
           <div className="space-y-1">
             <h1 className="text-2xl sm:text-3xl font-serif font-bold text-neutral-900 dark:text-neutral-50 tracking-tight flex items-center gap-2.5">
               <FolderTree className="w-6 h-6 text-neutral-400 shrink-0" />
-              <span>分類：{selectedCategory}</span>
+              <span>分類:{selectedCategory}</span>
             </h1>
             <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-3xl">
               {currentNode?.description ||
@@ -214,7 +214,7 @@ export function CategoriesView({
       {isRoot && (
         <section
           aria-labelledby="wiki-root-categories-heading"
-          className="bg-white dark:bg-[#14181d] border border-neutral-200 dark:border-neutral-800 rounded-2xl p-5 sm:p-6 space-y-4"
+          className="bg-white dark:bg-[#14181d] border border-neutral-200 dark:border-neutral-800 p-5 sm:p-6 space-y-4"
         >
           <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-3 border-b border-neutral-200 dark:border-neutral-800">
             <h2
@@ -290,7 +290,7 @@ export function CategoriesView({
       {!isRoot && childCategories.length > 0 && (
         <section
           aria-labelledby="subcategories-heading"
-          className="bg-white dark:bg-[#14181d] border border-neutral-200 dark:border-neutral-800 rounded-2xl p-5 sm:p-6 space-y-3"
+          className="bg-white dark:bg-[#14181d] border border-neutral-200 dark:border-neutral-800 p-5 sm:p-6 space-y-3"
         >
           <div className="border-b border-neutral-200 dark:border-neutral-800 pb-2.5 space-y-0.5">
             <h2
@@ -333,7 +333,7 @@ export function CategoriesView({
       {(articles.length > 0 || !isRoot) && (
         <section
           aria-labelledby="pages-in-category-heading"
-          className="bg-white dark:bg-[#14181d] border border-neutral-200 dark:border-neutral-800 rounded-2xl p-5 sm:p-6 space-y-4"
+          className="bg-white dark:bg-[#14181d] border border-neutral-200 dark:border-neutral-800 p-5 sm:p-6 space-y-4"
         >
           <div className="border-b border-neutral-200 dark:border-neutral-800 pb-3 space-y-3">
             <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
