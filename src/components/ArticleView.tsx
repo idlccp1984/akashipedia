@@ -295,15 +295,6 @@ export function ArticleView({
               {speechButton(true)}
             </div>
           </div>
-          {article.banner?.caption && (
-            <a
-              href={`#article?id=${article.id}#${encodeURIComponent('圖片來源')}`}
-              title="點擊查看圖片來源"
-              className="absolute top-2 right-3 z-10 text-[10px] text-white/80 hover:text-white hover:underline drop-shadow-sm text-right max-w-[70%] cursor-pointer"
-            >
-              {article.banner.caption}
-            </a>
-          )}
         </header>
       ) : (
         <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14">
@@ -413,7 +404,7 @@ export function ArticleView({
                   </a>
                   {article.infobox.image.caption && (
                     <figcaption className="text-[11px] text-neutral-500 dark:text-neutral-400 leading-tight">
-                      {article.infobox.image.caption}
+                      {article.infobox.image.caption.split('（')[0].trim()}
                     </figcaption>
                   )}
                 </figure>
