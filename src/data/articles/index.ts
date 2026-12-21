@@ -285,6 +285,16 @@ import { worldWarIiArticle } from './world-war-ii';
 import { koreanWarArticle } from './korean-war';
 import { maleRapeMemeArticle } from './male-rape-meme';
 
+import { mustArticle } from './must';
+import { xiaohongshuArticle } from './xiaohongshu';
+import { douyinArticle } from './douyin';
+import { museAiArticle } from './muse-ai';
+import { zhihuArticle } from './zhihu';
+import { weiboArticle } from './weibo';
+import { bilibiliArticle } from './bilibili';
+import { kuaishouArticle } from './kuaishou';
+import { wechatArticle } from './wechat';
+
 const rawArticles: Article[] = [
   taiwanArticle,
   taiwanMdArticle,
@@ -500,6 +510,15 @@ const rawArticles: Article[] = [
   worldWarIiArticle,
   koreanWarArticle,
   maleRapeMemeArticle,
+  mustArticle,
+  xiaohongshuArticle,
+  douyinArticle,
+  museAiArticle,
+  zhihuArticle,
+  weiboArticle,
+  bilibiliArticle,
+  kuaishouArticle,
+  wechatArticle,
 ];
 
 // 條目本身未設資訊框圖片時，套用自由授權圖片登記表（src/data/articleImages.ts）

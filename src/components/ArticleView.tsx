@@ -404,7 +404,7 @@ export function ArticleView({
                   </a>
                   {article.infobox.image.caption && (
                     <figcaption className="text-[11px] text-neutral-500 dark:text-neutral-400 leading-tight">
-                      {article.infobox.image.caption.split('（')[0].trim()}
+                      {article.infobox.image.caption.split('（')[0].split('。圖片')[0].split('，圖片')[0].trim()}
                     </figcaption>
                   )}
                 </figure>
