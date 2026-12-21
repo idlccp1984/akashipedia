@@ -280,6 +280,11 @@ import { pokemonArticle } from './pokemon';
 import { marioArticle } from './mario';
 import { zeldaArticle } from './zelda';
 
+import { cnaArticle } from './cna';
+import { worldWarIiArticle } from './world-war-ii';
+import { koreanWarArticle } from './korean-war';
+import { maleRapeMemeArticle } from './male-rape-meme';
+
 const rawArticles: Article[] = [
   taiwanArticle,
   taiwanMdArticle,
@@ -491,6 +496,10 @@ const rawArticles: Article[] = [
   pokemonArticle,
   marioArticle,
   zeldaArticle,
+  cnaArticle,
+  worldWarIiArticle,
+  koreanWarArticle,
+  maleRapeMemeArticle,
 ];
 
 // 條目本身未設資訊框圖片時，套用自由授權圖片登記表（src/data/articleImages.ts）
