@@ -1,6 +1,18 @@
 import { HistoryEvent } from '../types';
 
 export const allHistoryEvents: HistoryEvent[] = [
+  { date: '2020-09-28', monthDay: '09-28', year: 2020, month: 9, day: 28, title: '原神全球同步上市', articleId: 'genshin-impact', articleTitle: '原神', category: '歷史' },
+  { date: '2023-04-26', monthDay: '04-26', year: 2023, month: 4, day: 26, title: '崩壞：星穹鐵道正式上線', articleId: 'honkai-star-rail', articleTitle: '崩壞：星穹鐵道', category: '歷史' },
+  { date: '2021-03-10', monthDay: '03-10', year: 2021, month: 3, day: 10, title: 'Roblox在紐約證券交易所直接上市', articleId: 'roblox', articleTitle: 'Roblox', category: '歷史' },
+  { date: '1996-02-27', monthDay: '02-27', year: 1996, month: 2, day: 27, title: '寶可夢紅／綠在日本發售', articleId: 'pokemon', articleTitle: '寶可夢', category: '歷史' },
+  { date: '1985-09-13', monthDay: '09-13', year: 1985, month: 9, day: 13, title: '超級瑪利歐兄弟在日本發售', articleId: 'mario', articleTitle: '瑪利歐', category: '歷史' },
+  { date: '1986-02-21', monthDay: '02-21', year: 1986, month: 2, day: 21, title: '薩爾達傳說首作在日本發售', articleId: 'zelda', articleTitle: '薩爾達傳說', category: '歷史' },
+  { date: '1939-09-01', monthDay: '09-01', year: 1939, month: 9, day: 1, title: '德國入侵波蘭，第二次世界大戰爆發', articleId: 'world-war-ii', articleTitle: '第二次世界大戰', category: '歷史' },
+  { date: '1950-06-25', monthDay: '06-25', year: 1950, month: 6, day: 25, title: '韓戰爆發', articleId: 'korean-war', articleTitle: '韓戰', category: '歷史' },
+  { date: '1953-07-27', monthDay: '07-27', year: 1953, month: 7, day: 27, title: '韓戰停戰協定簽署', articleId: 'korean-war', articleTitle: '韓戰', category: '歷史' },
+  { date: '2011-01-21', monthDay: '01-21', year: 2011, month: 1, day: 21, title: '微信正式發布', articleId: 'wechat', articleTitle: '微信', category: '歷史' },
+  { date: '2016-09-20', monthDay: '09-20', year: 2016, month: 9, day: 20, title: '抖音上線', articleId: 'douyin', articleTitle: '抖音', category: '歷史' },
+  { date: '2026-09-08', monthDay: '09-08', year: 2026, month: 9, day: 8, title: 'Meta個人AI助理Muse在美國上線', articleId: 'muse', articleTitle: 'Muse', category: '歷史' },
   { date: '2026-03-17', monthDay: '03-17', year: 2026, month: 3, day: 17, title: 'Taiwan.md發起', articleId: 'taiwan-md', articleTitle: 'Taiwan.md', category: '科技' },
   { date: '2026-07-13', monthDay: '07-13', year: 2026, month: 7, day: 13, title: '佀廣洋放棄國民黨提名', articleId: 'si-guang-yang', articleTitle: '佀廣洋', category: '政治' },
   { date: '2026-09-04', monthDay: '09-04', year: 2026, month: 9, day: 4, title: '王妃登記參選桃園市議員', articleId: 'wang-fei-tian-beng-kai-ju', articleTitle: '王妃天崩開局穿越整頓霸凌者佀廣洋', category: '政治' },

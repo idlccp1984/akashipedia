@@ -287,7 +287,6 @@ import { maleRapeMemeArticle } from './male-rape-meme';
 
 import { mustArticle } from './must';
 import { xiaohongshuArticle } from './xiaohongshu';
-import { douyinArticle } from './douyin';
 import { museAiArticle } from './muse-ai';
 import { zhihuArticle } from './zhihu';
 import { weiboArticle } from './weibo';
@@ -512,7 +511,6 @@ const rawArticles: Article[] = [
   maleRapeMemeArticle,
   mustArticle,
   xiaohongshuArticle,
-  douyinArticle,
   museAiArticle,
   zhihuArticle,
   weiboArticle,
