@@ -1,6 +1,8 @@
 import { StatItem, DidYouKnowItem } from '../types';
 
 export const statsData: StatItem[] = [
+  { value: '34國', label: 'Claim your country第一賽季台灣奪冠', articleId: 'claim-your-country', category: '網路', detail: '74.17百萬平方公里，2026年12月22日結算' },
+  { value: '2億+', label: 'Discord月活躍用戶', articleId: 'discord', category: '科技', detail: '2026年月活躍逾2億' },
   { value: '749萬人次', label: '五月天25週年巡演', articleId: 'mayday', category: '文化', detail: '162場巡演累計人次，2026年大巨蛋收官' },
   { value: '15座', label: '周杰倫金曲獎', articleId: 'jay-chou', category: '文化', detail: '歷年累計金曲獎座數' },
   { value: '3億+', label: '原神註冊帳號', articleId: 'genshin-impact', category: '科技', detail: '全平台玩家支出估計超過100億美元' },
@@ -80,6 +82,15 @@ export const statsData: StatItem[] = [
 ];
 
 export const didYouKnowData: DidYouKnowItem[] = [
+  { articleId: 'claim-your-country', fact: '第一賽季台灣以34個國家、74.17百萬平方公里奪冠的是**[[Claim your country|哪款遊戲]]**？', category: '網路' },
+  { articleId: 'pop-cat', fact: '2021年台灣超越芬蘭奪冠、點擊破90億的是**[[Pop Cat|哪個點擊遊戲]]**？', category: '網路' },
+  { articleId: 'eighty-billionth', fact: '依出生統計隨機投胎、推出兩個月玩家逾1,000萬的是**[[80億分之1|哪款遊戲]]**？', category: '網路' },
+  { articleId: 'websim', fact: '輸入虛構網址就能生成網頁的AI平台是**[[Websim|哪一個]]**？', category: '網路' },
+  { articleId: 'discord', fact: '2026年月活逾2億、秘密申請IPO的社群平台是**[[Discord|哪一個]]**？', category: '網路' },
+  { articleId: 'debi-debi-debiru', fact: '彩虹社所屬、設定為異世界惡魔的VTuber是**[[德比德比·德比魯|誰]]**？', category: '網路' },
+  { articleId: 'rd-english', fact: '2026年1月由阿滴英文改名為阿滴的頻道是**[[阿滴英文|哪一個]]**？', category: '網路' },
+  { articleId: 'tsai-a-ga', fact: '2026年12月徒步環島、雙頻道破百萬訂閱的是**[[蔡阿嘎|哪位YouTuber]]**？', category: '網路' },
+  { articleId: 'howhow', fact: '業配融入劇情、一人製作聞名的是**[[HowHow|哪位YouTuber]]**？', category: '網路' },
   { articleId: 'arco', fact: '1989年設立、管理錄音著作公開播送的是**[[錄音著作權人協會|哪個協會]]**？', category: '文化' },
   { articleId: 'copyright', fact: '保護期間為著作人終身加50年、採創作保護原則的是**[[著作權|哪種權利]]**？', category: '文化' },
   { articleId: 'golden-melody-awards', fact: '1990年首屆舉辦、2026年蔡依林與張震嶽各得3獎的是**[[金曲獎|哪個獎項]]**？', category: '文化' },

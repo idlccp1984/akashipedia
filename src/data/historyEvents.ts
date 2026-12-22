@@ -1,6 +1,9 @@
 import { HistoryEvent } from '../types';
 
 export const allHistoryEvents: HistoryEvent[] = [
+  { date: '2015-05-13', monthDay: '05-13', year: 2015, month: 5, day: 13, title: 'Discord推出', articleId: 'discord', articleTitle: 'Discord', category: '網路' },
+  { date: '2021-08-12', monthDay: '08-12', year: 2021, month: 8, day: 12, title: '台灣在Pop Cat超越芬蘭奪冠', articleId: 'pop-cat', articleTitle: 'Pop Cat', category: '網路' },
+  { date: '2026-12-22', monthDay: '12-22', year: 2026, month: 12, day: 22, title: 'Claim your country第一賽季結算，台灣奪冠', articleId: 'claim-your-country', articleTitle: 'Claim your country', category: '網路' },
   { date: '1990-01-06', monthDay: '01-06', year: 1990, month: 1, day: 6, title: '首屆金曲獎舉辦', articleId: 'golden-melody-awards', articleTitle: '金曲獎', category: '文化' },
   { date: '1995-05-08', monthDay: '05-08', year: 1995, month: 5, day: 8, title: '鄧麗君逝世', articleId: 'teresa-teng', articleTitle: '鄧麗君', category: '文化' },
   { date: '1997-03-29', monthDay: '03-29', year: 1997, month: 3, day: 29, title: '五月天成軍', articleId: 'mayday', articleTitle: '五月天', category: '文化' },
