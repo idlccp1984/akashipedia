@@ -1,6 +1,8 @@
 import { StatItem, DidYouKnowItem } from '../types';
 
 export const statsData: StatItem[] = [
+  { value: '749萬人次', label: '五月天25週年巡演', articleId: 'mayday', category: '文化', detail: '162場巡演累計人次，2026年大巨蛋收官' },
+  { value: '15座', label: '周杰倫金曲獎', articleId: 'jay-chou', category: '文化', detail: '歷年累計金曲獎座數' },
   { value: '3億+', label: '原神註冊帳號', articleId: 'genshin-impact', category: '科技', detail: '全平台玩家支出估計超過100億美元' },
   { value: '1.38億', label: 'Roblox日活用戶', articleId: 'roblox', category: '科技', detail: '2026年第3季每日活躍用戶' },
   { value: '5.15億套', label: '寶可夢遊戲出貨', articleId: 'pokemon', category: '科技', detail: '系列累計出貨量，卡牌逾850億張' },
@@ -78,6 +80,15 @@ export const statsData: StatItem[] = [
 ];
 
 export const didYouKnowData: DidYouKnowItem[] = [
+  { articleId: 'arco', fact: '1989年設立、管理錄音著作公開播送的是**[[錄音著作權人協會|哪個協會]]**？', category: '文化' },
+  { articleId: 'copyright', fact: '保護期間為著作人終身加50年、採創作保護原則的是**[[著作權|哪種權利]]**？', category: '文化' },
+  { articleId: 'golden-melody-awards', fact: '1990年首屆舉辦、2026年蔡依林與張震嶽各得3獎的是**[[金曲獎|哪個獎項]]**？', category: '文化' },
+  { articleId: 'mayday', fact: '25週年巡演162場749萬人次、2026年大巨蛋收官的是**[[五月天|哪個樂團]]**？', category: '文化' },
+  { articleId: 'jay-chou', fact: '專輯《最偉大的作品》獲IFPI全球最暢銷專輯的是**[[周杰倫|哪位歌手]]**？', category: '文化' },
+  { articleId: 'teresa-teng', fact: '日本有線大賞三連霸、被稱軍中情人的是**[[鄧麗君|哪位歌手]]**？', category: '文化' },
+  { articleId: 'jody-chiang', fact: '2015年封麥、2024年國慶晚會復出的是**[[江蕙|哪位歌手]]**？', category: '文化' },
+  { articleId: 'a-mei', fact: '以阿密特身分奪金曲六獎、三度封后的是**[[張惠妹|哪位歌手]]**？', category: '文化' },
+  { articleId: 'jolin-tsai', fact: '2026年金曲年度專輯與歌后雙得的是**[[蔡依林|哪位歌手]]**？', category: '文化' },
   { articleId: 'arena-of-valor', fact: '2026年十週年總決賽首度移師台北大巨蛋、由ANK以4比2奪冠的是**[[arena-of-valor|哪款5v5手機遊戲]]**？', category: '科技' },
   { articleId: 'genshin-impact', fact: '註冊帳號突破3億、全平台玩家支出估計超過100億美元的是**[[genshin-impact|哪款開放世界遊戲]]**？', category: '科技' },
   { articleId: 'petit-planet', fact: '米哈遊推出的生活模擬遊戲、玩家扮演「種星人」經營星球的是**[[petit-planet|哪款遊戲]]**？', category: '科技' },

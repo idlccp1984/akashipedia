@@ -1,6 +1,9 @@
 import { HistoryEvent } from '../types';
 
 export const allHistoryEvents: HistoryEvent[] = [
+  { date: '1990-01-06', monthDay: '01-06', year: 1990, month: 1, day: 6, title: '首屆金曲獎舉辦', articleId: 'golden-melody-awards', articleTitle: '金曲獎', category: '文化' },
+  { date: '1995-05-08', monthDay: '05-08', year: 1995, month: 5, day: 8, title: '鄧麗君逝世', articleId: 'teresa-teng', articleTitle: '鄧麗君', category: '文化' },
+  { date: '1997-03-29', monthDay: '03-29', year: 1997, month: 3, day: 29, title: '五月天成軍', articleId: 'mayday', articleTitle: '五月天', category: '文化' },
   { date: '2020-09-28', monthDay: '09-28', year: 2020, month: 9, day: 28, title: '原神全球同步上市', articleId: 'genshin-impact', articleTitle: '原神', category: '歷史' },
   { date: '2023-04-26', monthDay: '04-26', year: 2023, month: 4, day: 26, title: '崩壞：星穹鐵道正式上線', articleId: 'honkai-star-rail', articleTitle: '崩壞：星穹鐵道', category: '歷史' },
   { date: '2021-03-10', monthDay: '03-10', year: 2021, month: 3, day: 10, title: 'Roblox在紐約證券交易所直接上市', articleId: 'roblox', articleTitle: 'Roblox', category: '歷史' },

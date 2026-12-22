@@ -294,6 +294,16 @@ import { bilibiliArticle } from './bilibili';
 import { kuaishouArticle } from './kuaishou';
 import { wechatArticle } from './wechat';
 
+import { arcoArticle } from './arco';
+import { copyrightArticle } from './copyright';
+import { goldenMelodyAwardsArticle } from './golden-melody-awards';
+import { maydayArticle } from './mayday';
+import { jayChouArticle } from './jay-chou';
+import { teresaTengArticle } from './teresa-teng';
+import { jodyChiangArticle } from './jody-chiang';
+import { aMeiArticle } from './a-mei';
+import { jolinTsaiArticle } from './jolin-tsai';
+
 const rawArticles: Article[] = [
   taiwanArticle,
   taiwanMdArticle,
@@ -517,6 +527,15 @@ const rawArticles: Article[] = [
   bilibiliArticle,
   kuaishouArticle,
   wechatArticle,
+  arcoArticle,
+  copyrightArticle,
+  goldenMelodyAwardsArticle,
+  maydayArticle,
+  jayChouArticle,
+  teresaTengArticle,
+  jodyChiangArticle,
+  aMeiArticle,
+  jolinTsaiArticle,
 ];
 
 // 條目本身未設資訊框圖片時，套用自由授權圖片登記表（src/data/articleImages.ts）

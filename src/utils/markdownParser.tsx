@@ -6,6 +6,27 @@ import { plannedArticleLinks, articleAliases } from '../data/redLinks';
 
 const EXISTING_ARTICLE_IDS = new Set(articles.map((a) => a.id));
 
+// 中文標題連結：[[條目標題]] 或 [[中文標題|顯示文字]] 自動對應到該條目，
+// 避免條目已存在卻因 id 寫法不同變成紅色連結。
+const TITLE_TO_ID: Record<string, string> = (() => {
+  const map: Record<string, string> = {};
+  for (const a of articles) map[a.title] = a.id;
+  for (const [term, slug] of Object.entries(articleAliases)) {
+    if (!(term in map)) map[term] = slug;
+  }
+  for (const [term, slug] of Object.entries(plannedArticleLinks)) {
+    if (!(term in map)) map[term] = slug;
+  }
+  return map;
+})();
+
+export function resolveWikilinkSlug(raw: string, displayTitle?: string): string {
+  if (EXISTING_ARTICLE_IDS.has(raw)) return raw;
+  if (TITLE_TO_ID[raw]) return TITLE_TO_ID[raw];
+  if (displayTitle && TITLE_TO_ID[displayTitle]) return TITLE_TO_ID[displayTitle];
+  return raw;
+}
+
 const WIKILINK_ALIASES: Record<string, string> = {};
 
 // 自動內部連結：正文首次出現的條目名稱、別稱、即將製作條目（紅鏈）自動加上連結。
@@ -426,8 +447,11 @@ function renderInlineFormatting(
       );
     } else if (matchedStr.startsWith('[[')) {
       const rawSlug = match[3].trim();
-      const slug = WIKILINK_ALIASES[rawSlug.toLowerCase()] || rawSlug;
       const title = (match[4] || match[3]).trim();
+      const slug = resolveWikilinkSlug(
+        WIKILINK_ALIASES[rawSlug.toLowerCase()] || rawSlug,
+        title
+      );
       if (autoCtx) autoCtx.seen.add(slug);
       const isRedLink = !EXISTING_ARTICLE_IDS.has(slug);
       nodes.push(

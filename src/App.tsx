@@ -82,7 +82,11 @@ export const ARTICLE_ALIASES: Record<string, string> = {};
 function resolveArticleId(id: string): string {
   const key = id.trim();
   const lower = key.toLowerCase();
-  return ARTICLE_ALIASES[lower] || key;
+  if (ARTICLE_ALIASES[lower]) return ARTICLE_ALIASES[lower];
+  // 支援中文標題直接當 id：#article?id=台灣
+  const byTitle = articles.find((a) => a.title === key);
+  if (byTitle) return byTitle.id;
+  return key;
 }
 
 export default function App() {
