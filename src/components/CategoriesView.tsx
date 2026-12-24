@@ -144,22 +144,6 @@ export function CategoriesView({
                 ? `共 ${topLevelCategories.length} 個母分類、${getExistingCategoriesCount()} 個分類節點，收錄 ${articles.length} 篇條目。一個子分類可以同時掛在多個母分類下，篇數加總會超過條目總數。`
                 : `共收錄 ${getCategoryArticleCount(selectedPath)} 篇條目${childCategories.length ? `，有 ${childCategories.length} 個子分類` : ''}。`}
             </p>
-            {!isRoot && parentCategories.length > 0 && (
-              <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400">
-                上層分類：
-                {parentCategories.map((parent, i) => (
-                  <span key={parent.path}>
-                    {i > 0 && '、'}
-                    <button
-                      onClick={() => handleCategoryClick(parent.path)}
-                      className="text-[#0645ad] dark:text-[#6b9eff] hover:underline cursor-pointer"
-                    >
-                      {parent.name}
-                    </button>
-                  </span>
-                ))}
-              </p>
-            )}
           </div>
 
           <div className="relative w-full sm:w-64 shrink-0">
@@ -250,6 +234,24 @@ export function CategoriesView({
         </section>
       ) : (
         <>
+          {parentCategories.length > 0 && (
+            <section
+              aria-labelledby="parent-categories-heading"
+              className="bg-white dark:bg-[#14181d] border border-neutral-200 dark:border-neutral-800 rounded-2xl p-5 sm:p-6 space-y-3"
+            >
+              <h2
+                id="parent-categories-heading"
+                className="font-serif font-bold text-base sm:text-lg text-neutral-900 dark:text-neutral-100"
+              >
+                上層分類
+                <span className="ml-2 font-sans text-xs font-normal text-neutral-500 dark:text-neutral-400">
+                  此分類有以下 {parentCategories.length} 個上層分類，共 {parentCategories.length} 個上層分類
+                </span>
+              </h2>
+              <div className="flex flex-wrap gap-1.5">{parentCategories.map(subChip)}</div>
+            </section>
+          )}
+
           {childCategories.length > 0 && (
             <section
               aria-labelledby="subcategories-heading"
@@ -310,30 +312,18 @@ export function CategoriesView({
                 </button>
               </div>
             ) : (
-              <div className="columns-1 sm:columns-2 lg:columns-3 gap-x-8 space-y-5">
-                {groupedArticles.map((group) => (
-                  <div key={group.key} className="break-inside-avoid space-y-1.5">
-                    <h3 className="font-serif font-bold text-sm text-neutral-900 dark:text-neutral-100 border-b border-neutral-200 dark:border-neutral-800 pb-1">
-                      {group.key}
-                    </h3>
-                    <ul className="space-y-1">
-                      {group.items.map((art) => (
-                        <li key={art.id} className="text-sm leading-snug">
-                          <button
-                            onClick={() => onSelectArticle(art.id)}
-                            className="text-[#0645ad] dark:text-[#6b9eff] hover:underline text-left cursor-pointer"
-                          >
-                            {art.title}
-                          </button>
-                          {art.isDraft && (
-                            <span className="ml-1.5 text-[10px] text-amber-700 dark:text-amber-400">
-                              草稿
-                            </span>
-                          )}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+              <div className="flex flex-wrap gap-1.5">
+                {groupedArticles.flatMap((group) => group.items).map((art) => (
+                  <button
+                    key={art.id}
+                    onClick={() => onSelectArticle(art.id)}
+                    className="inline-flex items-center gap-1 rounded-full border border-neutral-200 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-800/60 hover:border-[#0645ad] dark:hover:border-[#6b9eff] px-2.5 py-1 text-xs text-neutral-700 dark:text-neutral-200 hover:text-[#0645ad] dark:hover:text-[#6b9eff] transition-colors cursor-pointer"
+                  >
+                    <span>{art.title}</span>
+                    {art.isDraft && (
+                      <span className="text-[10px] text-amber-700 dark:text-amber-400">草稿</span>
+                    )}
+                  </button>
                 ))}
               </div>
             )}
