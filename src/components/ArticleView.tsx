@@ -1,7 +1,7 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { Article } from '../types';
 import { articleMeta as articles } from '../data/articleMeta.generated';
-import { getDerivedCategories, getArticlesInCategory } from '../data/categories';
+import { getDerivedCategories, getCategoryArticleCount, normalizeCategoryPath } from '../data/categories';
 import {
   MarkdownRenderer,
   extractTocHeadings,
@@ -14,16 +14,21 @@ import {
   Play,
   Pause,
   FileText,
+  History,
+  PencilLine,
 } from 'lucide-react';
 
 interface ArticleViewProps {
   article?: Article;
+  /** 條目原始檔模組路徑（./articles/xxx.ts），用來連 GitHub 編輯歷史 */
+  modulePath?: string;
   onSelectArticle: (articleId: string) => void;
   onNavigate?: (route: string, param?: string) => void;
 }
 
 export function ArticleView({
   article,
+  modulePath,
   onSelectArticle,
   onNavigate = () => {},
 }: ArticleViewProps) {
@@ -250,6 +255,34 @@ export function ArticleView({
     </button>
   );
 
+  const sourceFilePath = modulePath
+    ? `src/data/${modulePath.replace(/^\.\//, '')}`
+    : null;
+  const historyButtons = sourceFilePath ? (
+    <span className="inline-flex items-center gap-1.5 shrink-0">
+      <a
+        href={`https://github.com/idlccp1984/akashipedia/commits/main/${sourceFilePath}`}
+        target="_blank"
+        rel="noreferrer"
+        title="在 GitHub 查看此條目的修訂紀錄"
+        className="inline-flex items-center gap-1 rounded-full border border-neutral-200 dark:border-neutral-700 bg-white/80 dark:bg-neutral-800/80 px-2.5 py-1.5 text-xs text-neutral-600 dark:text-neutral-300 hover:text-[#0645ad] dark:hover:text-[#6b9eff] hover:border-[#0645ad] dark:hover:border-[#6b9eff] transition-colors"
+      >
+        <History className="w-3.5 h-3.5" />
+        <span>編輯歷史</span>
+      </a>
+      <a
+        href={`https://github.com/idlccp1984/akashipedia/edit/main/${sourceFilePath}`}
+        target="_blank"
+        rel="noreferrer"
+        title="在 GitHub 編輯此條目原始檔"
+        className="inline-flex items-center gap-1 rounded-full border border-neutral-200 dark:border-neutral-700 bg-white/80 dark:bg-neutral-800/80 px-2.5 py-1.5 text-xs text-neutral-600 dark:text-neutral-300 hover:text-[#0645ad] dark:hover:text-[#6b9eff] hover:border-[#0645ad] dark:hover:border-[#6b9eff] transition-colors"
+      >
+        <PencilLine className="w-3.5 h-3.5" />
+        <span>編輯此頁</span>
+      </a>
+    </span>
+  ) : null;
+
   return (
     <article className="w-full">
       {/* 2. Borderless Full-Width Top Banner (when available) OR Standard Title Header */}
@@ -292,7 +325,10 @@ export function ArticleView({
               <h1 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-white tracking-tight leading-tight drop-shadow-md [text-shadow:0_1px_8px_rgba(0,0,0,0.55)] text-balance">
                 {article.title}
               </h1>
-              {speechButton(true)}
+              <span className="flex items-center gap-2 shrink-0">
+                {historyButtons}
+                {speechButton(true)}
+              </span>
             </div>
           </div>
         </header>
@@ -303,7 +339,10 @@ export function ArticleView({
               <h1 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-neutral-900 dark:text-neutral-50 tracking-tight leading-tight text-balance">
                 {article.title}
               </h1>
-              {speechButton(false)}
+              <span className="flex items-center gap-2 shrink-0">
+                {historyButtons}
+                {speechButton(false)}
+              </span>
             </div>
           </header>
         </div>
@@ -412,26 +451,33 @@ export function ArticleView({
             </div>
 
             {(() => {
-              const allPaths = [article.category, ...(article.categories || []), ...getDerivedCategories(article)]
-                .map((raw) => raw.split('/').map((part) => part.trim()).filter(Boolean))
-                .filter((parts, idx, arr) => parts.length > 0 && arr.findIndex((other) => other.join('/') === parts.join('/')) === idx);
+              const allPaths = Array.from(
+                new Set(
+                  [article.category, ...(article.categories || []), ...getDerivedCategories(article)]
+                    .map(normalizeCategoryPath)
+                    .filter(Boolean)
+                )
+              );
               if (allPaths.length === 0) return null;
               return (
                 <ul aria-label="條目分類" className="mt-4 flex flex-wrap gap-2 m-0 p-0 list-none">
-                  {allPaths.map((parts) => {
-                    const leaf = parts[parts.length - 1];
+                  {allPaths.map((path) => {
+                    const leaf = path.split('/').at(-1) || path;
+                    const leafDuplicated =
+                      allPaths.filter((p) => p.split('/').at(-1) === leaf).length > 1;
+                    const label = leafDuplicated ? path.replace('/', ' › ') : leaf;
                     return (
-                      <li key={parts.join('/')}>
+                      <li key={path}>
                         <button
-                          onClick={() => onNavigate('categories', leaf)}
-                          title={`分類:${leaf}（${parts.join(' / ')}）`}
+                          onClick={() => onNavigate('categories', path)}
+                          title={`分類:${path.replaceAll('/', ' › ')}`}
                           className="group inline-flex items-center gap-1 rounded-full bg-neutral-100 dark:bg-neutral-800/80 hover:bg-neutral-900 dark:hover:bg-neutral-100 px-3.5 py-1.5 text-[13px] leading-none shadow-xs hover:shadow-sm hover:-translate-y-px active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/60 transition-all cursor-pointer"
                         >
                           <span className="font-medium text-neutral-800 dark:text-neutral-100 group-hover:text-white dark:group-hover:text-neutral-900">
-                            {leaf}
+                            {label}
                           </span>
                           <span className="ml-1 rounded-full bg-neutral-200/80 dark:bg-neutral-700/80 group-hover:bg-neutral-700 dark:group-hover:bg-neutral-200 px-1.5 py-px text-[10px] font-mono tabular-nums text-neutral-500 dark:text-neutral-400 group-hover:text-neutral-200 dark:group-hover:text-neutral-600 transition-colors">
-                            {getArticlesInCategory(leaf, articles, true).length}
+                            {getCategoryArticleCount(path)}
                           </span>
                         </button>
                       </li>

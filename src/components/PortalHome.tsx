@@ -2,7 +2,7 @@ import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { articleMeta as articles } from '../data/articleMeta.generated';
 import { getTodayHistoryData, formatEventDate } from '../data/historyEvents';
 import { didYouKnowData, statsData } from '../data/stats';
-import { getTopLevelCategories, getArticlesInCategory } from '../data/categories';
+import { getTopLevelCategories } from '../data/categories';
 import { useArticleSearch } from '../utils/useArticleSearch';
 import { InlineMarkdown } from '../utils/markdownParser';
 import type { ArchiveTab } from './FactsAndTimelineView';
@@ -12,7 +12,6 @@ import {
   Calendar,
   HelpCircle,
   Search,
-  FolderTree,
   BarChart3,
   X,
   CornerDownLeft,
@@ -727,68 +726,6 @@ export function PortalHome({
               </div>
             </section>
 
-            {/* Box 6: Category Directory */}
-            <section className="bg-white dark:bg-[#14181d] border border-neutral-200 dark:border-neutral-800 rounded-2xl overflow-hidden">
-              <div className="px-5 py-3 border-b border-neutral-100 dark:border-neutral-800/80 flex items-center justify-between gap-2">
-                <h2 className="font-serif font-bold text-sm sm:text-base text-neutral-900 dark:text-neutral-100 flex items-center gap-2">
-                  <FolderTree className="w-4 h-4 text-neutral-500 dark:text-neutral-400 shrink-0" />
-                  <span>百科分類索引</span>
-                </h2>
-                <button
-                  onClick={() => onNavigateCategories()}
-                  className="text-xs text-[#0645ad] dark:text-[#6b9eff] hover:underline cursor-pointer whitespace-nowrap"
-                >
-                  總分類樹 »
-                </button>
-              </div>
-
-              <div className="p-5">
-                {topCategories.length === 0 ? (
-                  <p className="text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed">
-                    目前尚無現存分類；分類索引僅顯示已有條目收錄之分類。
-                  </p>
-                ) : (
-                  <div className="divide-y divide-neutral-100 dark:divide-neutral-800 text-xs">
-                    {topCategories.map((cat) => {
-                      const count = getArticlesInCategory(cat.name, articles, true).length;
-                      return (
-                        <div
-                          key={cat.id}
-                          className="py-2.5 first:pt-0 last:pb-0 space-y-1"
-                        >
-                          <div className="flex items-baseline justify-between gap-2">
-                            <button
-                              onClick={() => onNavigateCategories(cat.name)}
-                              className="font-serif font-bold text-xs sm:text-sm text-[#0645ad] dark:text-[#6b9eff] hover:underline cursor-pointer text-left"
-                            >
-                              {cat.name}
-                            </button>
-                            <span className="font-mono text-[11px] tabular-nums text-neutral-500 dark:text-neutral-400 shrink-0">
-                              {count} 篇
-                            </span>
-                          </div>
-                          {cat.subcategories.length > 0 && (
-                            <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] text-neutral-500 dark:text-neutral-400">
-                              {cat.subcategories.map((sub, sIdx) => (
-                                <React.Fragment key={sub}>
-                                  {sIdx > 0 && <span aria-hidden="true">·</span>}
-                                  <button
-                                    onClick={() => onNavigateCategories(sub)}
-                                    className="text-[#0645ad] dark:text-[#6b9eff] hover:underline cursor-pointer"
-                                  >
-                                    {sub}
-                                  </button>
-                                </React.Fragment>
-                              ))}
-                            </div>
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>
-                )}
-              </div>
-            </section>
           </div>
         </div>
       </div>

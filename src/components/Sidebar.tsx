@@ -121,6 +121,12 @@ export function Sidebar({
       icon: Layers,
     },
     {
+      id: 'redlinks',
+      label: '紅鏈（待建立條目）',
+      sublabel: '內文連到不存在條目的缺口清單，依被連次數排序',
+      icon: Link2Off,
+    },
+    {
       id: 'guide',
       label: '如何增加條目',
       sublabel: '新增檔案、資訊框設定與範本文件',

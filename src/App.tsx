@@ -4,6 +4,7 @@ import { Header } from './components/Header';
 import { PortalHome } from './components/PortalHome';
 import type { ArchiveTab } from './components/FactsAndTimelineView';
 import { Footer } from './components/Footer';
+import { BackToTop } from './components/BackToTop';
 
 // 非首頁畫面延遲載入，首頁不必先下載全部頁面的程式碼
 const Sidebar = lazy(() =>
@@ -29,7 +30,10 @@ const AboutView = lazy(() =>
 const DocsGuideView = lazy(() =>
   import('./components/DocsGuideView').then((m) => ({ default: m.DocsGuideView }))
 );
-import { articleMeta as articles } from './data/articleMeta.generated';
+const RedLinksView = lazy(() =>
+  import('./components/RedLinksView').then((m) => ({ default: m.RedLinksView }))
+);
+import { articleMeta as articles, articleModulePaths } from './data/articleMeta.generated';
 import { ROOT_CATEGORY_NAME } from './data/categories';
 import { updateDocumentSeo } from './utils/seo';
 import { Article, UserSettings, FontSizeSetting } from './types';
@@ -340,6 +344,17 @@ export default function App() {
         return;
       }
 
+      // Red links page (#redlinks)
+      if (hash === 'redlinks') {
+        setCurrentRoute('redlinks');
+        updateDocumentSeo({
+          title: '紅鏈（待建立條目）',
+          description: '內文連到尚不存在條目的紅鏈彙整，依被連次數排序。',
+          type: 'website',
+        });
+        return;
+      }
+
       // About & Stance page
       if (
         hash === 'about' ||
@@ -512,6 +527,9 @@ export default function App() {
       setArchiveInitialTab(tab);
       setCurrentRoute('archive');
       window.location.hash = tab === 'all' ? '#archive' : `#archive?tab=${tab}`;
+    } else if (route === 'redlinks') {
+      setCurrentRoute('redlinks');
+      window.location.hash = '#redlinks';
     } else if (route === 'search') {
       setCurrentRoute('search');
       window.location.hash = param ? `#search?q=${encodeURIComponent(param)}` : '#search';
@@ -637,6 +655,7 @@ export default function App() {
             (selectedArticle ? (
               <ArticleView
                 article={selectedArticle}
+                modulePath={articleModulePaths[selectedArticle.id]}
                 onSelectArticle={handleSelectArticle}
                 onNavigate={handleNavigate}
               />
@@ -650,6 +669,14 @@ export default function App() {
                 </p>
               </div>
             ))}
+
+          {currentRoute === 'redlinks' && (
+            <RedLinksView
+              onSelectArticle={handleSelectArticle}
+              onNavigateHome={() => handleNavigate('home')}
+              onNavigateGuide={() => handleNavigate('guide')}
+            />
+          )}
 
           {currentRoute === 'archive' && (
             <FactsAndTimelineView
@@ -686,6 +713,7 @@ export default function App() {
 
         {/* Footer */}
         <Footer onNavigate={handleNavigate} />
+        <BackToTop />
       </div>
     </AppErrorBoundary>
   );

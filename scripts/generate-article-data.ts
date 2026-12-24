@@ -90,6 +90,45 @@ for (const article of articles) {
 }
 writeFileSync(resolve(root, 'public/search-index.json'), JSON.stringify(searchIndex));
 
+// 紅鏈清單：內文連到尚不存在條目的目標，依被連次數排序，
+// 供「紅鏈（待建立條目）」頁面使用。紅鏈保留在內文中，這裡只是彙整。
+const existingIds = new Set(articles.map((a) => a.id));
+const redLinkMap = new Map<
+  string,
+  { slug: string; titles: Map<string, number>; count: number; linkedFrom: { id: string; title: string }[] }
+>();
+for (const article of articles) {
+  for (const match of article.markdown.matchAll(/\[\[([a-z0-9-]+)(?:\|([^\]]*))?\]\]/g)) {
+    const slug = match[1];
+    if (existingIds.has(slug)) continue;
+    const display = (match[2] || slug).trim();
+    let entry = redLinkMap.get(slug);
+    if (!entry) {
+      entry = { slug, titles: new Map(), count: 0, linkedFrom: [] };
+      redLinkMap.set(slug, entry);
+    }
+    entry.count += 1;
+    entry.titles.set(display, (entry.titles.get(display) || 0) + 1);
+    if (!entry.linkedFrom.some((from) => from.id === article.id)) {
+      entry.linkedFrom.push({ id: article.id, title: article.title });
+    }
+  }
+}
+const redLinks = Array.from(redLinkMap.values())
+  .map((entry) => ({
+    slug: entry.slug,
+    title: Array.from(entry.titles.entries()).sort((a, b) => b[1] - a[1])[0][0],
+    count: entry.count,
+    linkedFrom: entry.linkedFrom,
+  }))
+  .sort((a, b) => b.count - a.count || a.title.localeCompare(b.title, 'zh-Hant-TW-u-co-stroke'));
+writeFileSync(
+  resolve(root, 'src/data/redLinks.generated.ts'),
+  `// 自動產生，勿手改。來源：scripts/generate-article-data.ts\n` +
+    `export interface RedLink { slug: string; title: string; count: number; linkedFrom: { id: string; title: string }[] }\n\n` +
+    `export const redLinks: RedLink[] = ${JSON.stringify(redLinks, null, 1)};\n`
+);
+
 console.log(
   `generate-article-data: ${articleMeta.length} 篇條目索引已產生 ` +
     `(meta ${(metaFile.length / 1024).toFixed(0)} KB, search index ${(JSON.stringify(searchIndex).length / 1024).toFixed(0)} KB)`

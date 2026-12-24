@@ -4,15 +4,92 @@ import { articleMeta } from './articleMeta.generated';
 export const ROOT_CATEGORY_NAME = '總分類';
 
 /**
- * 動態分類索引系統（參考維基百科階層式分類結構）：
- * 僅收錄「實際存在於條目中」的分類，不預設任何空分類節點。
- * 若條目使用「母分類/子分類」或指定多層分類，將自動建立對應的階層關係；
- * 若後續需要自訂階層或分類說明，可在此擴充對應設定。
+ * 分類系統：
+ * - 條目原始分類寫法不一（「地方政治/台北市」「臺北市」「網路文化/…」），
+ *   顯示與索引前先正規化：頂層歸併到固定大類、臺/台統一，
+ *   原始條目資料不動，新條目寫舊寫法也會自動歸位。
+ * - 節點以「完整路徑」為身分，同名子分類在不同母分類下是不同節點，
+ *   不再互相覆蓋（舊版以名稱為鍵會合併，計數與階層都會錯）。
  */
 
+/** 頂層分類歸併表：左邊的舊寫法一律歸到右邊的大類。 */
+const TOP_LEVEL_ALIASES: Record<string, string> = {
+  地方政治: '政治',
+  地方治理: '政治',
+  地方: '政治',
+  選舉: '政治',
+  外交: '政治',
+  政治人物: '政治',
+  政黨: '政治',
+  網路文化: '文化',
+  音樂: '文化',
+  動畫: '文化',
+  影視: '文化',
+  藝術: '文化',
+  設計: '文化',
+  飲食: '文化',
+  文化資產: '文化',
+  語言: '文化',
+  宗教: '文化',
+  思想: '文化',
+  建築: '文化',
+  電子遊戲: '娛樂',
+  遊戲: '娛樂',
+  體育: '娛樂',
+  網路: '科技',
+  產品: '科技',
+  企業: '經濟',
+  商業: '經濟',
+  產業: '經濟',
+  觀光: '經濟',
+  醫療: '社會',
+  人權: '社會',
+  疫情: '社會',
+  組織: '社會',
+  亞洲: '地理',
+  美國: '地理',
+  台灣: '地理',
+  國防: '軍事',
+  學術: '教育',
+  職業: '人物',
+};
+
+/** 頂層大類顯示順序（未列出的排後面，依篇數）。 */
+const TOP_LEVEL_ORDER = [
+  '政治',
+  '文化',
+  '科技',
+  '社會',
+  '歷史',
+  '人物',
+  '地理',
+  '經濟',
+  '娛樂',
+  '媒體',
+  '教育',
+  '科學',
+  '法律',
+  '軍事',
+  '交通',
+  '出生年份',
+  '逝世年份',
+  '建立年份',
+  '出生地',
+];
+
+/** 把一條原始分類路徑正規化成標準路徑，例如「地方政治/臺北市」→「政治/台北市」。 */
+export function normalizeCategoryPath(raw: string): string {
+  const segments = raw
+    .split('/')
+    .map((s) => s.trim().replace(/臺/g, '台'))
+    .filter(Boolean);
+  if (segments.length === 0) return '';
+  segments[0] = TOP_LEVEL_ALIASES[segments[0]] || segments[0];
+  return segments.filter((seg, i) => i === 0 || seg !== segments[i - 1]).join('/');
+}
+
 /**
- * 由資訊框自動衍生的分類按鈕（比照維基百科「1995年出生」「2018年建立」式分類）：
- * 出生年份 → 「出生年份/YYYY年出生」；成立年份 → 「建立年份/YYYY年建立」。
+ * 由資訊框自動衍生的分類（比照維基百科「1995年出生」「2018年建立」式分類）。
  */
 export function getDerivedCategories(article: Pick<Article, 'infobox'>): string[] {
   const derived: string[] = [];
@@ -39,157 +116,154 @@ export function getDerivedCategories(article: Pick<Article, 'infobox'>): string[
   return Array.from(new Set(derived));
 }
 
+/** 條目的全部標準分類路徑（主分類＋附加分類＋衍生分類，已正規化、去重）。 */
 export function getArticleCategoryPaths(
   article: Pick<ArticleMeta, 'category' | 'categories' | 'derivedCategories'>
 ): string[] {
-  return [article.category, ...(article.categories || []), ...(article.derivedCategories || [])]
-    .map((c) => c.trim())
-    .filter(Boolean);
+  return Array.from(
+    new Set(
+      [article.category, ...(article.categories || []), ...(article.derivedCategories || [])]
+        .map(normalizeCategoryPath)
+        .filter(Boolean)
+    )
+  );
 }
 
-function buildExistingCategoryNodes(sourceArticles: ArticleMeta[]): CategoryNode[] {
-  if (sourceArticles.length === 0) {
-    return [];
-  }
-
+function buildCategoryNodes(sourceArticles: ArticleMeta[]): CategoryNode[] {
   const nodeMap = new Map<string, CategoryNode>();
 
-  const ensureNode = (name: string, parentId: string | null): CategoryNode => {
-    const existing = nodeMap.get(name);
-    if (existing) {
-      if (parentId && !existing.parentId) {
-        existing.parentId = parentId;
-      }
-      return existing;
-    }
-    const created: CategoryNode = {
-      id: encodeURIComponent(name),
+  const ensureNode = (path: string): CategoryNode => {
+    const existing = nodeMap.get(path);
+    if (existing) return existing;
+    const segments = path.split('/');
+    const name = segments[segments.length - 1];
+    const parentPath = segments.length > 1 ? segments.slice(0, -1).join('/') : ROOT_CATEGORY_NAME;
+    const node: CategoryNode = {
+      id: encodeURIComponent(path),
       name,
-      description: `收錄歸屬於「${name}」之現存百科條目。`,
-      parentId,
+      path,
+      description:
+        path === ROOT_CATEGORY_NAME
+          ? '阿卡西百科現存條目之頂層分類入口，僅顯示已有條目收錄的分類。'
+          : `收錄歸屬於「${name}」之現存百科條目。`,
+      parentId: path === ROOT_CATEGORY_NAME ? null : parentPath,
       subcategories: [],
     };
-    nodeMap.set(name, created);
-    return created;
-  };
-
-  const linkParentChild = (parentName: string, childName: string) => {
-    if (parentName === childName) return;
-    const parentNode = ensureNode(parentName, parentName === ROOT_CATEGORY_NAME ? null : ROOT_CATEGORY_NAME);
-    const childNode = ensureNode(childName, parentName);
-    if (!parentNode.subcategories.includes(childName)) {
-      parentNode.subcategories.push(childName);
+    nodeMap.set(path, node);
+    if (path !== ROOT_CATEGORY_NAME) {
+      const parent = ensureNode(parentPath);
+      if (!parent.subcategories.includes(path)) parent.subcategories.push(path);
     }
-    childNode.parentId = parentName;
+    return node;
   };
 
+  ensureNode(ROOT_CATEGORY_NAME);
   for (const art of sourceArticles) {
-    const rawCats = getArticleCategoryPaths(art);
-
-    for (const raw of rawCats) {
-      if (raw.includes('/')) {
-        const segments = raw.split('/').map((s) => s.trim()).filter(Boolean);
-        let prev = ROOT_CATEGORY_NAME;
-        for (const seg of segments) {
-          linkParentChild(prev, seg);
-          prev = seg;
-        }
-      } else {
-        linkParentChild(ROOT_CATEGORY_NAME, raw);
-      }
-    }
+    for (const path of getArticleCategoryPaths(art)) ensureNode(path);
   }
-
-  const root = nodeMap.get(ROOT_CATEGORY_NAME);
-  if (root) {
-    root.description = '阿卡西百科現存條目之頂層分類入口，僅顯示已有條目收錄的分類。';
-  }
-
   return Array.from(nodeMap.values());
 }
 
-export const wikiCategories: CategoryNode[] = buildExistingCategoryNodes(articleMeta);
+export const wikiCategories: CategoryNode[] = buildCategoryNodes(articleMeta);
 
-const categoryMap = new Map(wikiCategories.map((c) => [c.name, c]));
+const categoryByPath = new Map(wikiCategories.map((c) => [c.path, c]));
 
-export function getExistingCategoriesCount(): number {
-  return wikiCategories.filter((c) => c.name !== ROOT_CATEGORY_NAME).length;
+/** 每個分類路徑（含子分類）收錄的不重複條目數，建索引時一次算好。 */
+const articleCountByPath = new Map<string, number>();
+{
+  const idsByPath = new Map<string, Set<string>>();
+  for (const art of articleMeta) {
+    for (const path of getArticleCategoryPaths(art)) {
+      const segments = path.split('/');
+      for (let i = 1; i <= segments.length; i++) {
+        const prefix = segments.slice(0, i).join('/');
+        if (!idsByPath.has(prefix)) idsByPath.set(prefix, new Set());
+        idsByPath.get(prefix)!.add(art.id);
+      }
+    }
+  }
+  for (const [path, ids] of idsByPath) articleCountByPath.set(path, ids.size);
+  articleCountByPath.set(ROOT_CATEGORY_NAME, articleMeta.length);
 }
 
-export function getCategoryNode(name: string): CategoryNode | undefined {
-  if (name === ROOT_CATEGORY_NAME) {
-    return (
-      categoryMap.get(ROOT_CATEGORY_NAME) || {
-        id: 'root',
-        name: ROOT_CATEGORY_NAME,
-        description: '阿卡西百科分類索引僅收錄實際存在條目之分類。',
-        parentId: null,
-        subcategories: [],
-      }
-    );
+export function getCategoryArticleCount(path: string): number {
+  const node = getCategoryNode(path);
+  return node ? articleCountByPath.get(node.path) || 0 : 0;
+}
+
+export function getExistingCategoriesCount(): number {
+  return wikiCategories.filter((c) => c.path !== ROOT_CATEGORY_NAME).length;
+}
+
+/**
+ * 以完整路徑找分類；只給葉子名稱時（舊連結、條目頁標籤）找同名中篇數最多者。
+ */
+export function getCategoryNode(nameOrPath: string): CategoryNode | undefined {
+  if (!nameOrPath || nameOrPath === '全部' || nameOrPath === 'all') {
+    return categoryByPath.get(ROOT_CATEGORY_NAME);
   }
-  return categoryMap.get(name);
+  const normalized = normalizeCategoryPath(nameOrPath);
+  const byPath = categoryByPath.get(normalized);
+  if (byPath) return byPath;
+  const sameName = wikiCategories.filter((c) => c.name === normalized);
+  if (sameName.length === 0) return undefined;
+  return sameName.sort(
+    (a, b) => (articleCountByPath.get(b.path) || 0) - (articleCountByPath.get(a.path) || 0)
+  )[0];
 }
 
 export function getTopLevelCategories(): CategoryNode[] {
-  const root = categoryMap.get(ROOT_CATEGORY_NAME);
+  const root = categoryByPath.get(ROOT_CATEGORY_NAME);
   if (!root) return [];
   return root.subcategories
-    .map((name) => categoryMap.get(name))
-    .filter((c): c is CategoryNode => Boolean(c));
+    .map((path) => categoryByPath.get(path))
+    .filter((c): c is CategoryNode => Boolean(c))
+    .sort((a, b) => {
+      const ia = TOP_LEVEL_ORDER.indexOf(a.name);
+      const ib = TOP_LEVEL_ORDER.indexOf(b.name);
+      if (ia !== -1 || ib !== -1) return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
+      return (articleCountByPath.get(b.path) || 0) - (articleCountByPath.get(a.path) || 0);
+    });
 }
 
-export function getCategoryBreadcrumbs(name: string): CategoryNode[] {
-  if (name === ROOT_CATEGORY_NAME) {
-    return [getCategoryNode(ROOT_CATEGORY_NAME)!];
-  }
-  const trail: CategoryNode[] = [];
-  let current = categoryMap.get(name);
-  const visited = new Set<string>();
-  while (current && !visited.has(current.name)) {
-    visited.add(current.name);
-    trail.unshift(current);
-    current = current.parentId ? categoryMap.get(current.parentId) : undefined;
-  }
-  if (trail.length > 0 && trail[0].name !== ROOT_CATEGORY_NAME) {
-    trail.unshift(getCategoryNode(ROOT_CATEGORY_NAME)!);
+/** 子分類節點，依收錄篇數多到少、同篇數依筆劃。 */
+export function getChildCategories(path: string): CategoryNode[] {
+  const node = getCategoryNode(path);
+  if (!node) return [];
+  return node.subcategories
+    .map((p) => categoryByPath.get(p))
+    .filter((c): c is CategoryNode => Boolean(c))
+    .sort(
+      (a, b) =>
+        (articleCountByPath.get(b.path) || 0) - (articleCountByPath.get(a.path) || 0) ||
+        a.name.localeCompare(b.name, 'zh-Hant-TW-u-co-stroke')
+    );
+}
+
+export function getCategoryBreadcrumbs(nameOrPath: string): CategoryNode[] {
+  const node = getCategoryNode(nameOrPath);
+  if (!node) return [];
+  if (node.path === ROOT_CATEGORY_NAME) return [node];
+  const segments = node.path.split('/');
+  const trail = [categoryByPath.get(ROOT_CATEGORY_NAME)!];
+  for (let i = 1; i <= segments.length; i++) {
+    const n = categoryByPath.get(segments.slice(0, i).join('/'));
+    if (n) trail.push(n);
   }
   return trail;
 }
 
-export function getDescendantCategoryNames(name: string): string[] {
-  const result = new Set<string>([name]);
-  const queue = [name];
-  while (queue.length > 0) {
-    const currName = queue.shift()!;
-    const node = categoryMap.get(currName);
-    if (!node) continue;
-    for (const sub of node.subcategories) {
-      if (!result.has(sub)) {
-        result.add(sub);
-        queue.push(sub);
-      }
-    }
-  }
-  return Array.from(result);
-}
-
 export function getArticlesInCategory(
-  categoryName: string,
+  categoryNameOrPath: string,
   allArticles: ArticleMeta[],
   includeSubcategories = true
 ): ArticleMeta[] {
-  if (categoryName === ROOT_CATEGORY_NAME || categoryName === '全部') {
-    return allArticles;
-  }
-  const allowed = includeSubcategories
-    ? new Set(getDescendantCategoryNames(categoryName))
-    : new Set([categoryName]);
-
-  return allArticles.filter((art) => {
-    const artCats = getArticleCategoryPaths(art)
-      .flatMap((c) => c.split('/').map((s) => s.trim()))
-      .filter(Boolean);
-    return artCats.some((c) => allowed.has(c));
-  });
+  const node = getCategoryNode(categoryNameOrPath);
+  if (!node || node.path === ROOT_CATEGORY_NAME) return allArticles;
+  const prefix = node.path + '/';
+  return allArticles.filter((art) =>
+    getArticleCategoryPaths(art).some((p) =>
+      includeSubcategories ? p === node.path || p.startsWith(prefix) : p === node.path
+    )
+  );
 }

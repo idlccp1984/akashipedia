@@ -36,6 +36,12 @@ export function Footer({ onNavigate }: FooterProps) {
               維基分類索引
             </button>
             <button
+              onClick={() => onNavigate('redlinks')}
+              className="hover:text-neutral-900 dark:hover:text-neutral-200 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            >
+              紅鏈（待建立條目）
+            </button>
+            <button
               onClick={() => onNavigate('archive')}
               className="hover:text-neutral-900 dark:hover:text-neutral-200 transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >

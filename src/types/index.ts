@@ -19,6 +19,7 @@ export type ArticleCategory = string;
 export interface CategoryNode {
   id: string;
   name: string;
+  path: string;
   description: string;
   parentId: string | null;
   subcategories: string[];
