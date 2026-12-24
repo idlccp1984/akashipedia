@@ -1,6 +1,7 @@
 import React, { useState, useEffect, Component, ReactNode, Suspense, lazy } from 'react';
 import type { User } from 'firebase/auth';
 import { Header } from './components/Header';
+import { ArticleSkeleton, PageSkeleton } from './components/ArticleSkeleton';
 import { PortalHome } from './components/PortalHome';
 import type { ArchiveTab } from './components/FactsAndTimelineView';
 import { Footer } from './components/Footer';
@@ -625,11 +626,7 @@ export default function App() {
         {/* Main Content Router */}
         <main className="flex-1 w-full">
           <Suspense
-            fallback={
-              <div className="max-w-4xl mx-auto px-4 sm:px-6 py-16 text-center text-sm text-neutral-500 dark:text-neutral-400">
-                載入中…
-              </div>
-            }
+            fallback={<PageSkeleton />}
           >
           {currentRoute === 'home' && (
             <PortalHome
@@ -661,14 +658,11 @@ export default function App() {
                 onNavigate={handleNavigate}
               />
             ) : (
-              <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-16">
-                <h1 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-neutral-900 dark:text-neutral-50 tracking-tight leading-tight">
-                  {selectedArticleMeta?.title}
-                </h1>
-                <p className="mt-4 text-sm text-neutral-500 dark:text-neutral-400">
-                  載入條目中…
-                </p>
-              </div>
+              <ArticleSkeleton
+                title={selectedArticleMeta?.title}
+                excerpt={selectedArticleMeta?.excerpt}
+                categories={selectedArticleMeta?.categories}
+              />
             ))}
 
           {currentRoute === 'redlinks' && (

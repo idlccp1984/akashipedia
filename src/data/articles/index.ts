@@ -314,6 +314,26 @@ import { debiArticle } from './debi';
 import { rdEnglishArticle } from './rd-english';
 import { tsaiAGaArticle } from './tsai-a-ga';
 import { howhowArticle } from './howhow';
+import { nintendoSwitchArticle } from './nintendo-switch';
+import { taipeiMetroArticle } from './taipei-metro';
+import { matsuArticle } from './matsu';
+import { tencentArticle } from './tencent';
+import { tiktokArticle } from './tiktok';
+import { ericChuArticle } from './eric-chu';
+import { nationalScienceAndTechnologyCouncilArticle } from './national-science-and-technology-council';
+import { taiwaneseHokkienArticle } from './taiwanese-hokkien';
+import { taiwaneseHakkaArticle } from './taiwanese-hakka';
+import { taiwaneseMandarinArticle } from './taiwanese-mandarin';
+import { penghuArticle } from './penghu';
+import { lineArticle } from './line';
+import { aiHallucinationArticle } from './ai-hallucination';
+import { nationalCentralUniversityArticle } from './national-central-university';
+import { publicOfficialsElectionAndRecallActArticle } from './public-officials-election-and-recall-act';
+import { ministryOfCultureArticle } from './ministry-of-culture';
+import { karlMarxArticle } from './karl-marx';
+import { taihuBenchmarkArticle } from './taihu-benchmark';
+import { nationalTaiwanNormalUniversityArticle } from './national-taiwan-normal-university';
+import { historicalSourcesArticle } from './historical-sources';
 
 const rawArticles: Article[] = [
   taiwanArticle,
@@ -557,6 +577,26 @@ const rawArticles: Article[] = [
   rdEnglishArticle,
   tsaiAGaArticle,
   howhowArticle,
+  nintendoSwitchArticle,
+  taipeiMetroArticle,
+  matsuArticle,
+  tencentArticle,
+  tiktokArticle,
+  ericChuArticle,
+  nationalScienceAndTechnologyCouncilArticle,
+  taiwaneseHokkienArticle,
+  taiwaneseHakkaArticle,
+  taiwaneseMandarinArticle,
+  penghuArticle,
+  lineArticle,
+  aiHallucinationArticle,
+  nationalCentralUniversityArticle,
+  publicOfficialsElectionAndRecallActArticle,
+  ministryOfCultureArticle,
+  karlMarxArticle,
+  taihuBenchmarkArticle,
+  nationalTaiwanNormalUniversityArticle,
+  historicalSourcesArticle,
 ];
 
 // 條目本身未設資訊框圖片時，套用自由授權圖片登記表（src/data/articleImages.ts）

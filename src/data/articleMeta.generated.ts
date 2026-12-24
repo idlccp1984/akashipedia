@@ -4077,23 +4077,27 @@ export const articleMeta: ArticleMeta[] = [
    "網路/YouTube頻道",
    "社會/華語社群"
   ],
-  "date": "2026-12-17",
+  "date": "2026-12-25",
   "excerpt": "零度解說是華語科技教學YouTube頻道，分享網路知識、免費軟體與AI工具教學，2026年12月訂閱約116萬。",
   "icon": "🌡️",
   "relatedIds": [
    "youtube"
   ],
   "outgoingLinks": [
+   "youtube",
+   "artificial-intelligence",
    "vpn",
    "windows",
    "microsoft",
    "gemini",
+   "google",
    "comfyui",
-   "youtube",
+   "stable-diffusion",
+   "chatgpt",
+   "openai",
    "telegram"
   ],
-  "sourceCount": 10,
-  "isDraft": true
+  "sourceCount": 18
  },
  {
   "id": "wu-zheyu",
@@ -4299,7 +4303,7 @@ export const articleMeta: ArticleMeta[] = [
    "社會/社群媒體",
    "科技/深偽技術"
   ],
-  "date": "2026-12-17",
+  "date": "2026-12-25",
   "excerpt": "馬一龍是中國網路創作者，因長相酷似伊隆·馬斯克在抖音走紅，英文暱稱Yi Long Musk，真實身分、是否使用換臉技術長期未獲證實。",
   "icon": "🎭",
   "relatedIds": [
@@ -4315,8 +4319,7 @@ export const articleMeta: ArticleMeta[] = [
    "mark-zuckerberg",
    "instagram"
   ],
-  "sourceCount": 8,
-  "isDraft": true
+  "sourceCount": 17
  },
  {
   "id": "mark-zuckerberg",
@@ -5455,7 +5458,7 @@ export const articleMeta: ArticleMeta[] = [
   "derivedCategories": [
    "建立年份/2018年建立"
   ],
-  "date": "2026-12-19",
+  "date": "2026-12-25",
   "excerpt": "鵝肉麵是台灣圖文動畫YouTuber，頻道名稱為CFABC 鵝肉麵，2018年4月創立，內容以生活故事與美國生活圖文動畫為主，2020年提出卡比寶寶吃水餃的聲調笑話。",
   "icon": "🍜",
   "relatedIds": [
@@ -5473,8 +5476,7 @@ export const articleMeta: ArticleMeta[] = [
    "threads",
    "youtube"
   ],
-  "sourceCount": 9,
-  "isDraft": true
+  "sourceCount": 17
  },
  {
   "id": "ceylon",
@@ -5963,7 +5965,7 @@ export const articleMeta: ArticleMeta[] = [
    "社會/非營利組織",
    "科技/開放內容"
   ],
-  "date": "2026-12-20",
+  "date": "2026-12-25",
   "excerpt": "求真百科是中文線上百科全書，英文名Factpedia，由成立於美國加州的非營利組織Factpedia Association Incorporated營運，條目以中文為主。",
   "icon": "🔎",
   "relatedIds": [
@@ -5984,8 +5986,7 @@ export const articleMeta: ArticleMeta[] = [
    "conservapedia",
    "grokipedia"
   ],
-  "sourceCount": 9,
-  "isDraft": true
+  "sourceCount": 13
  },
  {
   "id": "uncyclopedia",
@@ -7803,13 +7804,12 @@ export const articleMeta: ArticleMeta[] = [
    "娛樂/音樂",
    "文化/網路文化"
   ],
-  "date": "2026-12-22",
+  "date": "2026-12-25",
   "excerpt": "Lunlun是日本彩虹社旗下虛擬YouTuber，2024年6月以組合いずれ菖蒲か杜若成員身分出道，白色動物造型與禮貌語氣為其特色，2026年12月頻道訂閱約93.7萬人。",
   "icon": "🐰",
   "relatedIds": [],
   "outgoingLinks": [],
-  "sourceCount": 10,
-  "isDraft": true
+  "sourceCount": 15
  },
  {
   "id": "debi-debi-debiru",
@@ -7890,6 +7890,673 @@ export const articleMeta: ArticleMeta[] = [
   "relatedIds": [],
   "outgoingLinks": [],
   "sourceCount": 17
+ },
+ {
+  "id": "nintendo-switch",
+  "title": "Nintendo Switch",
+  "aliases": [
+   "Switch",
+   "任天堂Switch",
+   "NS"
+  ],
+  "category": "文化/電子遊戲",
+  "categories": [
+   "科技/電子遊戲",
+   "娛樂/電子遊戲",
+   "文化/日本文化"
+  ],
+  "date": "2026-12-25",
+  "excerpt": "Nintendo Switch是任天堂於2017年推出的家用與掌上混合型遊戲主機，可接電視遊玩也可攜帶外出。截至2026年9月，全球累計銷量達1億5,720萬台，為任天堂歷來銷量最高的主機。",
+  "icon": "🕹️",
+  "relatedIds": [
+   "nintendo",
+   "animal-crossing-new-horizons",
+   "mario",
+   "zelda",
+   "pokemon",
+   "japan"
+  ],
+  "outgoingLinks": [
+   "japan",
+   "nintendo",
+   "zelda",
+   "mario",
+   "pokemon",
+   "animal-crossing-new-horizons"
+  ],
+  "sourceCount": 13
+ },
+ {
+  "id": "taipei-metro",
+  "title": "台北捷運",
+  "aliases": [
+   "北捷",
+   "臺北捷運",
+   "Taipei Metro",
+   "臺北都會區大眾捷運系統"
+  ],
+  "category": "交通/捷運",
+  "categories": [
+   "交通/大眾運輸",
+   "台灣/交通建設",
+   "台北/公共運輸"
+  ],
+  "date": "2026-12-25",
+  "excerpt": "台北捷運是服務臺北市與新北市的都市軌道運輸系統，1996年通車，現由臺北大眾捷運股份有限公司經營5條路線、118個車站。",
+  "icon": "🚇",
+  "relatedIds": [
+   "taipei",
+   "new-taipei",
+   "taipei-101",
+   "taiwan"
+  ],
+  "outgoingLinks": [
+   "taipei",
+   "new-taipei",
+   "taiwan",
+   "taipei-101"
+  ],
+  "sourceCount": 12
+ },
+ {
+  "id": "matsu",
+  "title": "馬祖",
+  "aliases": [
+   "馬祖列島",
+   "連江縣",
+   "Matsu",
+   "四鄉五島"
+  ],
+  "category": "地理/台灣地理",
+  "categories": [
+   "歷史/台灣史",
+   "文化/閩東文化",
+   "政治/地方政治"
+  ],
+  "date": "2026-12-25",
+  "excerpt": "馬祖是位於閩江口外、台灣海峽西北方的列島，行政上為中華民國福建省連江縣，轄南竿、北竿、莒光、東引四鄉。列島曾長期實施戰地政務，1992年終止後轉向地方自治與觀光發展。",
+  "icon": "🏝️",
+  "relatedIds": [
+   "taiwan",
+   "kinmen",
+   "taiwan-strait",
+   "republic-of-china"
+  ],
+  "outgoingLinks": [
+   "taiwan-strait",
+   "republic-of-china",
+   "kinmen",
+   "taiwan"
+  ],
+  "sourceCount": 12
+ },
+ {
+  "id": "tencent",
+  "title": "騰訊",
+  "aliases": [
+   "Tencent",
+   "騰訊控股",
+   "Tencent Holdings"
+  ],
+  "category": "科技/網路企業",
+  "categories": [
+   "經濟/中國企業",
+   "科技/遊戲",
+   "媒體/社交平台"
+  ],
+  "derivedCategories": [
+   "建立年份/1998年建立"
+  ],
+  "date": "2026-12-25",
+  "excerpt": "騰訊是總部設於深圳的網際網路與科技控股公司，1998年由馬化騰等五人創立，旗下有微信、QQ與大型遊戲業務。2024年其收入為人民幣6,603億元，微信與WeChat合併月活躍帳戶達13.85億個。",
+  "icon": "🐧",
+  "relatedIds": [
+   "wechat",
+   "china",
+   "arena-of-valor",
+   "honor-of-kings",
+   "bilibili"
+  ],
+  "outgoingLinks": [
+   "china",
+   "wechat",
+   "honor-of-kings",
+   "arena-of-valor",
+   "bilibili"
+  ],
+  "sourceCount": 12
+ },
+ {
+  "id": "tiktok",
+  "title": "TikTok",
+  "aliases": [
+   "抖音國際版",
+   "國際版抖音"
+  ],
+  "category": "科技/社群平台",
+  "categories": [
+   "文化/網路文化",
+   "科技/人工智慧",
+   "政治/兩岸關係"
+  ],
+  "date": "2026-12-25",
+  "excerpt": "TikTok是字節跳動面向中國以外市場的短影音社群平台，以演算法推薦的「為你推薦」動態消息聞名，2021年公司公布全球月活躍用戶逾10億。",
+  "icon": "🎵",
+  "relatedIds": [
+   "douyin",
+   "china",
+   "youtube",
+   "threads",
+   "virtual-youtuber"
+  ],
+  "outgoingLinks": [
+   "china",
+   "douyin",
+   "youtube",
+   "threads",
+   "virtual-youtuber"
+  ],
+  "sourceCount": 14
+ },
+ {
+  "id": "eric-chu",
+  "title": "朱立倫",
+  "aliases": [
+   "Eric Chu"
+  ],
+  "category": "政治/政治人物",
+  "categories": [
+   "政治/中國國民黨",
+   "地方政治/新北市",
+   "地方政治/桃園市"
+  ],
+  "derivedCategories": [
+   "出生年份/1961年出生"
+  ],
+  "date": "2026-12-25",
+  "excerpt": "朱立倫是中國國民黨籍政治人物，曾任桃園縣縣長、行政院副院長、新北市市長與兩度中國國民黨主席，並代表國民黨參選2016年總統。",
+  "icon": "🏛️",
+  "relatedIds": [
+   "kuomintang",
+   "new-taipei",
+   "taoyuan",
+   "hou-yu-ih",
+   "cheng-li-wun",
+   "ma-ying-jeou",
+   "tsai-ing-wen"
+  ],
+  "outgoingLinks": [
+   "taiwan",
+   "kuomintang",
+   "taoyuan",
+   "executive-yuan",
+   "new-taipei",
+   "cheng-li-wun",
+   "lai-ching-te",
+   "legislative-yuan",
+   "tsai-ing-wen",
+   "hou-yu-ih",
+   "ma-ying-jeou",
+   "han-kuo-yu",
+   "chiang-wan-an"
+  ],
+  "sourceCount": 17
+ },
+ {
+  "id": "national-science-and-technology-council",
+  "title": "國家科學及技術委員會",
+  "aliases": [
+   "國科會",
+   "NSTC"
+  ],
+  "category": "政治/政府機關",
+  "categories": [
+   "科技/科技政策",
+   "政治/行政院",
+   "科技/科學園區"
+  ],
+  "derivedCategories": [
+   "建立年份/1959年建立"
+  ],
+  "date": "2026-12-25",
+  "excerpt": "國家科學及技術委員會是行政院所屬的科技主管機關，負責推動與協調國家科技發展、支援學術研究及發展科學園區，2022年由科技部改制成立。",
+  "icon": "🔬",
+  "relatedIds": [
+   "taide",
+   "taihu",
+   "semiconductor",
+   "executive-yuan"
+  ],
+  "outgoingLinks": [
+   "taiwan",
+   "executive-yuan",
+   "artificial-intelligence",
+   "taide",
+   "semiconductor",
+   "taihu"
+  ],
+  "sourceCount": 10
+ },
+ {
+  "id": "taiwanese-hokkien",
+  "title": "臺灣台語",
+  "aliases": [
+   "台語",
+   "臺灣閩南語",
+   "臺灣話"
+  ],
+  "category": "文化/語言",
+  "categories": [
+   "文化/台灣文化",
+   "社會/語言",
+   "文化/本土語言"
+  ],
+  "date": "2026-12-25",
+  "excerpt": "臺灣台語是閩南語泉漳片在台灣在地化形成的語言，為《國家語言發展法》所定的國家語言之一，2020年普查中31.7%的6歲以上本國籍常住人口以其為主要使用語言。",
+  "icon": "🗣️",
+  "relatedIds": [
+   "taiwan",
+   "min-nan-lang",
+   "taiwanese-hakka",
+   "taiwanese-mandarin"
+  ],
+  "outgoingLinks": [
+   "min-nan-lang",
+   "taiwan",
+   "kinmen",
+   "taiwanese-hakka",
+   "taiwanese-mandarin",
+   "taide"
+  ],
+  "sourceCount": 12
+ },
+ {
+  "id": "taiwanese-hakka",
+  "title": "臺灣客語",
+  "aliases": [
+   "客語",
+   "臺灣客家語",
+   "客家話"
+  ],
+  "category": "文化/語言",
+  "categories": [
+   "文化/客家文化",
+   "社會/語言",
+   "文化/本土語言"
+  ],
+  "date": "2026-12-25",
+  "excerpt": "臺灣客語是客家族群在台灣使用的語言，主要腔調為四縣、海陸、大埔、饒平、詔安五腔，為《客家基本法》與《國家語言發展法》所定的國家語言之一。",
+  "icon": "🌿",
+  "relatedIds": [
+   "taiwan",
+   "taiwanese-hokkien",
+   "taiwanese-mandarin",
+   "taoyuan"
+  ],
+  "outgoingLinks": [
+   "taiwan",
+   "taiwanese-hokkien",
+   "taiwanese-mandarin"
+  ],
+  "sourceCount": 13
+ },
+ {
+  "id": "taiwanese-mandarin",
+  "title": "臺灣華語",
+  "aliases": [
+   "台灣華語",
+   "國語",
+   "華語"
+  ],
+  "category": "文化/語言",
+  "categories": [
+   "文化/台灣文化",
+   "社會/語言",
+   "教育/語言教育"
+  ],
+  "date": "2026-12-25",
+  "excerpt": "臺灣華語是現代標準漢語在台灣長期發展形成的在地變體，通稱國語或華語，為台灣各族群間的共同語言，2020年普查中96.8%的6歲以上本國籍常住人口以其為主要或次要使用語言。",
+  "icon": "📖",
+  "relatedIds": [
+   "taiwan",
+   "taiwanese-hokkien",
+   "taiwanese-hakka",
+   "taide"
+  ],
+  "outgoingLinks": [
+   "taiwan",
+   "taiwanese-hokkien",
+   "taiwanese-hakka",
+   "taide"
+  ],
+  "sourceCount": 11
+ },
+ {
+  "id": "penghu",
+  "title": "澎湖",
+  "aliases": [
+   "澎湖群島",
+   "澎湖縣",
+   "菊島"
+  ],
+  "category": "地理/澎湖",
+  "categories": [
+   "地理/澎湖",
+   "社會/台灣",
+   "文化/島嶼",
+   "歷史/台灣"
+  ],
+  "date": "2026-12-25",
+  "excerpt": "澎湖是位於台灣海峽的群島與縣，由90座島嶼組成，是台灣唯一的島縣，縣治在馬公市。",
+  "icon": "🏝️",
+  "relatedIds": [
+   "taiwan",
+   "taiwan-strait",
+   "kinmen"
+  ],
+  "outgoingLinks": [
+   "taiwan-strait",
+   "taiwan",
+   "kinmen"
+  ],
+  "sourceCount": 14
+ },
+ {
+  "id": "line",
+  "title": "LINE",
+  "aliases": [
+   "連我"
+  ],
+  "category": "科技/通訊軟體",
+  "categories": [
+   "科技/通訊軟體",
+   "科技/社群平台",
+   "社會/台灣"
+  ],
+  "derivedCategories": [
+   "建立年份/2011年建立"
+  ],
+  "date": "2026-12-25",
+  "excerpt": "LINE是2011年在日本推出的即時通訊軟體，現由LY Corporation經營，在台灣用戶約2,200萬，是台灣最普及的通訊平台。",
+  "icon": "💬",
+  "relatedIds": [
+   "taiwan",
+   "facebook",
+   "instagram",
+   "wechat",
+   "discord"
+  ],
+  "outgoingLinks": [
+   "taiwan"
+  ],
+  "sourceCount": 10
+ },
+ {
+  "id": "ai-hallucination",
+  "title": "人工智慧幻覺",
+  "aliases": [
+   "AI幻覺",
+   "幻覺（人工智慧）",
+   "AI hallucination",
+   "confabulation"
+  ],
+  "category": "科技/人工智慧",
+  "categories": [
+   "科技/人工智慧",
+   "科技/大型語言模型"
+  ],
+  "date": "2026-12-25",
+  "excerpt": "人工智慧幻覺指生成式AI以自信流暢的語氣產生錯誤或無依據的內容，是大型語言模型的主要可靠性問題之一。",
+  "icon": "🌀",
+  "relatedIds": [
+   "artificial-intelligence",
+   "large-language-model",
+   "chatgpt",
+   "taihu",
+   "taide"
+  ],
+  "outgoingLinks": [
+   "artificial-intelligence",
+   "large-language-model",
+   "openai",
+   "chatgpt",
+   "taihu",
+   "taide"
+  ],
+  "sourceCount": 11
+ },
+ {
+  "id": "national-central-university",
+  "title": "中央大學",
+  "aliases": [
+   "國立中央大學",
+   "中大",
+   "NCU"
+  ],
+  "category": "教育/大學",
+  "categories": [
+   "教育/大學",
+   "社會/台灣",
+   "地理/桃園市"
+  ],
+  "derivedCategories": [
+   "建立年份/1915年建立"
+  ],
+  "date": "2026-12-25",
+  "excerpt": "國立中央大學是位於桃園市中壢區的公立研究型大學，1915年創校於南京，1962年在台復校，以地球科學、太空與客家研究見長。",
+  "icon": "🎓",
+  "relatedIds": [
+   "taiwan",
+   "taoyuan",
+   "national-taiwan-university"
+  ],
+  "outgoingLinks": [
+   "taoyuan",
+   "taiwan",
+   "national-taiwan-university"
+  ],
+  "sourceCount": 11
+ },
+ {
+  "id": "public-officials-election-and-recall-act",
+  "title": "公職人員選舉罷免法",
+  "aliases": [
+   "選罷法",
+   "公職選罷法"
+  ],
+  "category": "政治/法律",
+  "categories": [
+   "政治/法律",
+   "政治/選舉",
+   "社會/台灣"
+  ],
+  "date": "2026-12-25",
+  "excerpt": "公職人員選舉罷免法是規範台灣公職人員選舉與罷免程序的法律，1980年制定，罷免分為提議、連署、投票三階段。",
+  "icon": "🗳️",
+  "relatedIds": [
+   "central-election-commission",
+   "legislative-yuan",
+   "taiwan"
+  ],
+  "outgoingLinks": [
+   "taiwan",
+   "legislative-yuan",
+   "central-election-commission"
+  ],
+  "sourceCount": 12
+ },
+ {
+  "id": "ministry-of-culture",
+  "title": "文化部",
+  "category": "政治/中央部會",
+  "categories": [
+   "政治/中央部會",
+   "文化/文化政策",
+   "文化/文化資產",
+   "文化/影視音樂",
+   "台灣/政府機關"
+  ],
+  "derivedCategories": [
+   "建立年份/2012年建立"
+  ],
+  "date": "2026-12-25",
+  "excerpt": "文化部是中華民國行政院主管全國文化事務的部會，2012年由行政院文化建設委員會改制成立，業務涵蓋文化資產、藝術、出版、影視與流行音樂等領域。",
+  "icon": "🏛️",
+  "relatedIds": [
+   "taiwan",
+   "executive-yuan",
+   "legislative-yuan",
+   "national-cultural-memory-bank",
+   "golden-melody-awards",
+   "pts"
+  ],
+  "outgoingLinks": [
+   "taiwan",
+   "executive-yuan",
+   "national-cultural-memory-bank",
+   "copyright",
+   "golden-melody-awards",
+   "pts",
+   "legislative-yuan"
+  ],
+  "sourceCount": 15
+ },
+ {
+  "id": "karl-marx",
+  "title": "卡爾·馬克思",
+  "aliases": [
+   "馬克思",
+   "Karl Marx"
+  ],
+  "category": "歷史/思想家",
+  "categories": [
+   "歷史/思想家",
+   "哲學/政治哲學",
+   "經濟/經濟思想"
+  ],
+  "derivedCategories": [
+   "出生地/普魯士萊茵省特里爾出生"
+  ],
+  "date": "2026-12-25",
+  "excerpt": "卡爾·馬克思（1818—1883）是德國哲學家、經濟學家與記者，與恩格斯合著《共產黨宣言》，並著有《資本論》，其歷史唯物論、階級鬥爭與剩餘價值學說成為馬克思主義的基礎。",
+  "icon": "📕",
+  "relatedIds": [
+   "communist-party",
+   "soviet-union",
+   "vladimir-lenin",
+   "joseph-stalin",
+   "mao-zedong",
+   "germany"
+  ],
+  "outgoingLinks": [
+   "united-kingdom",
+   "vladimir-lenin",
+   "joseph-stalin",
+   "soviet-union",
+   "communist-party",
+   "mao-zedong",
+   "china",
+   "cultural-revolution"
+  ],
+  "sourceCount": 18
+ },
+ {
+  "id": "taihu-benchmark",
+  "title": "台灣人文知識評測基準",
+  "aliases": [
+   "TAIHU Benchmark",
+   "臺灣人文知識評測基準",
+   "TAIHU RAG Benchmark"
+  ],
+  "category": "科技/人工智慧",
+  "categories": [
+   "科技/人工智慧",
+   "學術/數位人文",
+   "文化/歷史",
+   "科技/檢索增強生成",
+   "台灣/研究計畫"
+  ],
+  "date": "2026-12-25",
+  "excerpt": "台灣人文知識評測基準是臺鵠團隊建立的評測基準，用明清檔案、省議會公報、熱蘭遮城日誌等史料檢驗人工智慧系統的檢索品質與證據支持。",
+  "icon": "📏",
+  "relatedIds": [
+   "taihu",
+   "taide",
+   "taiwan-md"
+  ],
+  "outgoingLinks": [
+   "taihu",
+   "artificial-intelligence",
+   "large-language-model",
+   "taide",
+   "national-cultural-memory-bank"
+  ],
+  "sourceCount": 9
+ },
+ {
+  "id": "national-taiwan-normal-university",
+  "title": "台灣師範大學",
+  "aliases": [
+   "國立臺灣師範大學",
+   "臺師大",
+   "台師大"
+  ],
+  "category": "教育/大學",
+  "categories": [
+   "教育/大學",
+   "教育/師資培育",
+   "地理/臺北市",
+   "社會/台北市"
+  ],
+  "derivedCategories": [
+   "建立年份/1946年建立"
+  ],
+  "date": "2026-12-25",
+  "excerpt": "台灣師範大學（國立臺灣師範大學）是位於臺北市的國立綜合大學，1946年以臺灣省立師範學院創立，現有和平、公館、林口三校區，以師資培育與華語教學聞名。",
+  "icon": "🎓",
+  "relatedIds": [
+   "taipei",
+   "taiwan",
+   "national-taiwan-university"
+  ],
+  "outgoingLinks": [
+   "taipei",
+   "taiwan",
+   "national-taiwan-university"
+  ],
+  "sourceCount": 16
+ },
+ {
+  "id": "historical-sources",
+  "title": "史料",
+  "aliases": [
+   "歷史資料",
+   "historical sources",
+   "primary source"
+  ],
+  "category": "歷史/史學方法",
+  "categories": [
+   "歷史/史學方法",
+   "文化/檔案",
+   "歷史/史學史",
+   "文化/數位典藏"
+  ],
+  "date": "2026-12-25",
+  "excerpt": "史料是過去遺留、可用來認識與重建歷史的痕跡，包括文書、口述、影像與實物；其價值取決於來源、脈絡與批判考證，而非年代久遠或形式本身。",
+  "icon": "📜",
+  "relatedIds": [
+   "taiwan",
+   "national-cultural-memory-bank",
+   "wikipedia",
+   "artificial-intelligence"
+  ],
+  "outgoingLinks": [
+   "wikipedia",
+   "artificial-intelligence",
+   "taiwan",
+   "national-cultural-memory-bank"
+  ],
+  "sourceCount": 12
  }
 ];
 
@@ -8134,5 +8801,25 @@ export const articleModulePaths: Record<string, string> = {
  "debi-debi-debiru": "./articles/debi.ts",
  "rd-english": "./articles/rd-english.ts",
  "tsai-a-ga": "./articles/tsai-a-ga.ts",
- "howhow": "./articles/howhow.ts"
+ "howhow": "./articles/howhow.ts",
+ "nintendo-switch": "./articles/nintendo-switch.ts",
+ "taipei-metro": "./articles/taipei-metro.ts",
+ "matsu": "./articles/matsu.ts",
+ "tencent": "./articles/tencent.ts",
+ "tiktok": "./articles/tiktok.ts",
+ "eric-chu": "./articles/eric-chu.ts",
+ "national-science-and-technology-council": "./articles/national-science-and-technology-council.ts",
+ "taiwanese-hokkien": "./articles/taiwanese-hokkien.ts",
+ "taiwanese-hakka": "./articles/taiwanese-hakka.ts",
+ "taiwanese-mandarin": "./articles/taiwanese-mandarin.ts",
+ "penghu": "./articles/penghu.ts",
+ "line": "./articles/line.ts",
+ "ai-hallucination": "./articles/ai-hallucination.ts",
+ "national-central-university": "./articles/national-central-university.ts",
+ "public-officials-election-and-recall-act": "./articles/public-officials-election-and-recall-act.ts",
+ "ministry-of-culture": "./articles/ministry-of-culture.ts",
+ "karl-marx": "./articles/karl-marx.ts",
+ "taihu-benchmark": "./articles/taihu-benchmark.ts",
+ "national-taiwan-normal-university": "./articles/national-taiwan-normal-university.ts",
+ "historical-sources": "./articles/historical-sources.ts"
 };
