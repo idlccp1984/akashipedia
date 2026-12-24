@@ -28,11 +28,12 @@ export function ArticleSkeleton({
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-16 animate-[skeleton-fade_0.45s_ease-out]">
         {categories && categories.length > 0 && (
-          <div className="flex flex-wrap gap-1.5 mb-4">
-            {categories.slice(0, 4).map((cat) => (
+          <div className="flex flex-wrap items-center gap-1.5 mb-4">
+            <span className="text-xs text-neutral-500 dark:text-neutral-400">分類：</span>
+            {categories.map((cat) => (
               <span
                 key={cat}
-                className="px-2 py-0.5 text-[11px] tracking-wide text-neutral-500 dark:text-neutral-400 border border-neutral-200 dark:border-neutral-800 rounded-full"
+                className="inline-flex items-center rounded-full border border-neutral-200 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-800/60 px-2.5 py-1 text-xs text-neutral-700 dark:text-neutral-200"
               >
                 {cat.split('/').join(' › ')}
               </span>

@@ -626,7 +626,23 @@ export default function App() {
         {/* Main Content Router */}
         <main className="flex-1 w-full">
           <Suspense
-            fallback={<PageSkeleton />}
+            fallback={
+              currentRoute === 'article' ? (
+                <ArticleSkeleton
+                  title={selectedArticleMeta?.title}
+                  excerpt={selectedArticleMeta?.excerpt}
+                  categories={
+                    selectedArticleMeta?.categories?.length
+                      ? selectedArticleMeta.categories
+                      : selectedArticleMeta?.category
+                        ? [selectedArticleMeta.category]
+                        : undefined
+                  }
+                />
+              ) : (
+                <PageSkeleton />
+              )
+            }
           >
           {currentRoute === 'home' && (
             <PortalHome
