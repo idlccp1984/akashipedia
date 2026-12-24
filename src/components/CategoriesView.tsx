@@ -9,6 +9,7 @@ import {
   getChildCategories,
   getCategoryArticleCount,
   getArticlesInCategory,
+  getParentCategories,
 } from '../data/categories';
 import { ArticleMeta, CategoryNode } from '../types';
 
@@ -54,6 +55,10 @@ export function CategoriesView({
   const topLevelCategories = useMemo(() => getTopLevelCategories(), []);
   const childCategories = useMemo(
     () => (isRoot ? [] : getChildCategories(selectedPath)),
+    [isRoot, selectedPath]
+  );
+  const parentCategories = useMemo(
+    () => (isRoot ? [] : getParentCategories(selectedPath)),
     [isRoot, selectedPath]
   );
 
@@ -153,6 +158,22 @@ export function CategoriesView({
                 ? `共 ${topLevelCategories.length} 個母分類、${getExistingCategoriesCount()} 個分類節點，收錄 ${articles.length} 篇條目。一個子分類可以同時掛在多個母分類下，篇數加總會超過條目總數。`
                 : `共收錄 ${getCategoryArticleCount(selectedPath)} 篇條目${childCategories.length ? `，有 ${childCategories.length} 個子分類` : ''}。`}
             </p>
+            {!isRoot && parentCategories.length > 0 && (
+              <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400">
+                上層分類：
+                {parentCategories.map((parent, i) => (
+                  <span key={parent.path}>
+                    {i > 0 && '、'}
+                    <button
+                      onClick={() => handleCategoryClick(parent.path)}
+                      className="text-[#0645ad] dark:text-[#6b9eff] hover:underline cursor-pointer"
+                    >
+                      {parent.name}
+                    </button>
+                  </span>
+                ))}
+              </p>
+            )}
           </div>
 
           <div className="relative w-full sm:w-64 shrink-0">
@@ -254,7 +275,7 @@ export function CategoriesView({
               >
                 子分類
                 <span className="ml-2 font-sans text-xs font-normal text-neutral-500 dark:text-neutral-400">
-                  {childCategories.length} 個，依篇數排序
+                  此分類有以下 {childCategories.length} 個子分類，共 {childCategories.length} 個子分類
                 </span>
               </h2>
               <div className="flex flex-wrap gap-1.5">{childCategories.map(subChip)}</div>
@@ -270,9 +291,9 @@ export function CategoriesView({
                 id="pages-in-category-heading"
                 className="font-serif font-bold text-base sm:text-lg text-neutral-900 dark:text-neutral-100"
               >
-                條目
+                分類「{currentNode?.name || selectedPath}」中的頁面
                 <span className="ml-2 font-sans text-xs font-normal text-neutral-500 dark:text-neutral-400 tabular-nums">
-                  {categoryArticles.length} 篇（依筆劃排列）
+                  此分類共收錄以下 {categoryArticles.length} 個頁面（依筆劃排列）
                 </span>
               </h2>
               {childCategories.length > 0 && (
@@ -331,6 +352,28 @@ export function CategoriesView({
               </div>
             )}
           </section>
+
+          {parentCategories.length > 0 && (
+            <nav
+              aria-label="本分類所屬分類"
+              className="border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-[#14181d] px-4 py-3 text-xs sm:text-sm text-neutral-600 dark:text-neutral-400"
+            >
+              <span className="font-medium text-neutral-800 dark:text-neutral-200">
+                本分類屬於 {parentCategories.length} 個分類：
+              </span>
+              {parentCategories.map((parent, i) => (
+                <span key={parent.path}>
+                  {i > 0 && <span className="mx-1 text-neutral-300 dark:text-neutral-600">|</span>}
+                  <button
+                    onClick={() => handleCategoryClick(parent.path)}
+                    className="text-[#0645ad] dark:text-[#6b9eff] hover:underline cursor-pointer"
+                  >
+                    {parent.name}
+                  </button>
+                </span>
+              ))}
+            </nav>
+          )}
         </>
       )}
     </div>

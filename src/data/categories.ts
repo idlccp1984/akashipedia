@@ -220,3 +220,24 @@ export function getArticlesInCategory(
     )
   );
 }
+
+/**
+ * 一個分類的全部上層分類（維基百科式）：同名子分類可掛在多個母分類下，
+ * 例如「台灣」同時在社會、經濟之下，兩邊都列出來。
+ * 回傳母分類節點（去重、依篇數排序），根分類不列。
+ */
+export function getParentCategories(path: string): CategoryNode[] {
+  const node = getCategoryNode(path);
+  if (!node || node.path === ROOT_CATEGORY_NAME) return [];
+  const parents = new Map<string, CategoryNode>();
+  for (const candidate of wikiCategories) {
+    if (candidate.name !== node.name || candidate.path === ROOT_CATEGORY_NAME) continue;
+    const parentPath = candidate.parentId;
+    if (!parentPath || parentPath === ROOT_CATEGORY_NAME) continue;
+    const parent = categoryByPath.get(parentPath);
+    if (parent) parents.set(parent.path, parent);
+  }
+  return Array.from(parents.values()).sort(
+    (a, b) => (articleCountByPath.get(b.path) || 0) - (articleCountByPath.get(a.path) || 0)
+  );
+}
