@@ -5,54 +5,12 @@ export const ROOT_CATEGORY_NAME = '總分類';
 
 /**
  * 分類系統：
- * - 條目原始分類寫法不一（「地方政治/台北市」「臺北市」「網路文化/…」），
- *   顯示與索引前先正規化：頂層歸併到固定大類、臺/台統一，
- *   原始條目資料不動，新條目寫舊寫法也會自動歸位。
+ * - 不設固定大主題：母分類照條目原寫法，一個子分類可以同時掛在
+ *   多個母分類下（例如「台灣」同時在社會、經濟、地理之下）。
+ *   只做寫法正規化：臺/台統一、分類同義詞歸併（VTuber→虛擬YouTuber）。
  * - 節點以「完整路徑」為身分，同名子分類在不同母分類下是不同節點，
  *   不再互相覆蓋（舊版以名稱為鍵會合併，計數與階層都會錯）。
  */
-
-/** 頂層分類歸併表：左邊的舊寫法一律歸到右邊的大類。 */
-const TOP_LEVEL_ALIASES: Record<string, string> = {
-  地方政治: '政治',
-  地方治理: '政治',
-  地方: '政治',
-  選舉: '政治',
-  外交: '政治',
-  政治人物: '政治',
-  政黨: '政治',
-  網路文化: '文化',
-  音樂: '文化',
-  動畫: '文化',
-  影視: '文化',
-  藝術: '文化',
-  設計: '文化',
-  飲食: '文化',
-  文化資產: '文化',
-  語言: '文化',
-  宗教: '文化',
-  思想: '文化',
-  建築: '文化',
-  電子遊戲: '娛樂',
-  遊戲: '娛樂',
-  體育: '娛樂',
-  網路: '科技',
-  產品: '科技',
-  企業: '經濟',
-  商業: '經濟',
-  產業: '經濟',
-  觀光: '經濟',
-  醫療: '社會',
-  人權: '社會',
-  疫情: '社會',
-  組織: '社會',
-  亞洲: '地理',
-  美國: '地理',
-  台灣: '地理',
-  國防: '軍事',
-  學術: '教育',
-  職業: '人物',
-};
 
 /** 分類同義詞：子分類寫法不同但指同一概念時，歸併到標準寫法。 */
 const LEAF_ALIASES: Record<string, string> = {
@@ -65,36 +23,15 @@ const LEAF_ALIASES: Record<string, string> = {
 };
 
 /** 頂層大類顯示順序（未列出的排後面，依篇數）。 */
-const TOP_LEVEL_ORDER = [
-  '政治',
-  '文化',
-  '科技',
-  '社會',
-  '歷史',
-  '人物',
-  '地理',
-  '經濟',
-  '娛樂',
-  '媒體',
-  '教育',
-  '科學',
-  '法律',
-  '軍事',
-  '交通',
-  '出生年份',
-  '逝世年份',
-  '建立年份',
-  '出生地',
-];
+const DERIVED_TOPS = ['出生年份', '逝世年份', '建立年份', '出生地'];
 
-/** 把一條原始分類路徑正規化成標準路徑，例如「地方政治/臺北市」→「政治/台北市」。 */
+/** 把一條原始分類路徑正規化：臺/台統一、子分類同義詞歸併，母分類照原寫法。 */
 export function normalizeCategoryPath(raw: string): string {
   const segments = raw
     .split('/')
     .map((s) => s.trim().replace(/臺/g, '台'))
     .filter(Boolean);
   if (segments.length === 0) return '';
-  segments[0] = TOP_LEVEL_ALIASES[segments[0]] || segments[0];
   for (let i = 1; i < segments.length; i++) {
     segments[i] = LEAF_ALIASES[segments[i]] || segments[i];
   }
@@ -232,10 +169,13 @@ export function getTopLevelCategories(): CategoryNode[] {
     .map((path) => categoryByPath.get(path))
     .filter((c): c is CategoryNode => Boolean(c))
     .sort((a, b) => {
-      const ia = TOP_LEVEL_ORDER.indexOf(a.name);
-      const ib = TOP_LEVEL_ORDER.indexOf(b.name);
-      if (ia !== -1 || ib !== -1) return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
-      return (articleCountByPath.get(b.path) || 0) - (articleCountByPath.get(a.path) || 0);
+      const da = DERIVED_TOPS.includes(a.name) ? 1 : 0;
+      const db = DERIVED_TOPS.includes(b.name) ? 1 : 0;
+      if (da !== db) return da - db;
+      return (
+        (articleCountByPath.get(b.path) || 0) - (articleCountByPath.get(a.path) || 0) ||
+        a.name.localeCompare(b.name, 'zh-Hant-TW-u-co-stroke')
+      );
     });
 }
 

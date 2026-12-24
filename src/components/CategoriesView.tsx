@@ -41,6 +41,7 @@ export function CategoriesView({
   );
   const [filterQuery, setFilterQuery] = useState('');
   const [includeSubcategories, setIncludeSubcategories] = useState<boolean>(true);
+  const [showAllTop, setShowAllTop] = useState(false);
 
   useEffect(() => {
     setSelectedPath(
@@ -157,7 +158,7 @@ export function CategoriesView({
             </h1>
             <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
               {isRoot
-                ? `共 ${topLevelCategories.length} 個大類、${getExistingCategoriesCount()} 個分類節點，收錄 ${articles.length} 篇條目。一篇條目可同時屬於多個分類，各分類篇數加總會超過條目總數。`
+                ? `共 ${topLevelCategories.length} 個母分類、${getExistingCategoriesCount()} 個分類節點，收錄 ${articles.length} 篇條目。一個子分類可以同時掛在多個母分類下，篇數加總會超過條目總數。`
                 : `「${selectedPath.replaceAll('/', ' › ')}」共收錄 ${getCategoryArticleCount(selectedPath)} 篇條目${childCategories.length ? `，有 ${childCategories.length} 個子分類` : ''}。`}
             </p>
           </div>
@@ -186,8 +187,8 @@ export function CategoriesView({
       </header>
 
       {isRoot ? (
-        <section aria-label="大類列表" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {visibleTopCategories.map((cat) => {
+        <section aria-label="母分類列表" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {(showAllTop || filterQuery.trim() ? visibleTopCategories : visibleTopCategories.slice(0, 24)).map((cat) => {
             const subs = getChildCategories(cat.path);
             const q = filterQuery.trim().toLowerCase();
             const shownSubs = q
@@ -230,6 +231,18 @@ export function CategoriesView({
               </article>
             );
           })}
+          {!filterQuery.trim() && visibleTopCategories.length > 24 && (
+            <div className="col-span-full text-center">
+              <button
+                onClick={() => setShowAllTop((v) => !v)}
+                className="px-4 py-2 text-sm rounded-lg border border-neutral-200 dark:border-neutral-700 text-neutral-700 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800 cursor-pointer"
+              >
+                {showAllTop
+                  ? '收起，只顯示篇數最多的 24 個母分類'
+                  : `顯示全部 ${visibleTopCategories.length} 個母分類`}
+              </button>
+            </div>
+          )}
           {visibleTopCategories.length === 0 && (
             <p className="col-span-full py-10 text-center text-sm text-neutral-500 dark:text-neutral-400">
               找不到符合「{filterQuery}」的分類。

@@ -33,7 +33,7 @@ const DocsGuideView = lazy(() =>
 const RedLinksView = lazy(() =>
   import('./components/RedLinksView').then((m) => ({ default: m.RedLinksView }))
 );
-import { articleMeta as articles, articleModulePaths } from './data/articleMeta.generated';
+import { articleMeta as articles } from './data/articleMeta.generated';
 import { ROOT_CATEGORY_NAME } from './data/categories';
 import { updateDocumentSeo } from './utils/seo';
 import { Article, UserSettings, FontSizeSetting } from './types';
@@ -657,7 +657,6 @@ export default function App() {
             (selectedArticle ? (
               <ArticleView
                 article={selectedArticle}
-                modulePath={articleModulePaths[selectedArticle.id]}
                 onSelectArticle={handleSelectArticle}
                 onNavigate={handleNavigate}
               />

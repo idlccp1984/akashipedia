@@ -14,21 +14,16 @@ import {
   Play,
   Pause,
   FileText,
-  History,
-  PencilLine,
 } from 'lucide-react';
 
 interface ArticleViewProps {
   article?: Article;
-  /** 條目原始檔模組路徑（./articles/xxx.ts），用來連 GitHub 編輯歷史 */
-  modulePath?: string;
   onSelectArticle: (articleId: string) => void;
   onNavigate?: (route: string, param?: string) => void;
 }
 
 export function ArticleView({
   article,
-  modulePath,
   onSelectArticle,
   onNavigate = () => {},
 }: ArticleViewProps) {
@@ -255,34 +250,6 @@ export function ArticleView({
     </button>
   );
 
-  const sourceFilePath = modulePath
-    ? `src/data/${modulePath.replace(/^\.\//, '')}`
-    : null;
-  const historyButtons = sourceFilePath ? (
-    <span className="inline-flex items-center gap-1.5 shrink-0">
-      <a
-        href={`https://github.com/idlccp1984/akashipedia/commits/main/${sourceFilePath}`}
-        target="_blank"
-        rel="noreferrer"
-        title="在 GitHub 查看此條目的修訂紀錄"
-        className="inline-flex items-center gap-1 rounded-full border border-neutral-200 dark:border-neutral-700 bg-white/80 dark:bg-neutral-800/80 px-2.5 py-1.5 text-xs text-neutral-600 dark:text-neutral-300 hover:text-[#0645ad] dark:hover:text-[#6b9eff] hover:border-[#0645ad] dark:hover:border-[#6b9eff] transition-colors"
-      >
-        <History className="w-3.5 h-3.5" />
-        <span>編輯歷史</span>
-      </a>
-      <a
-        href={`https://github.com/idlccp1984/akashipedia/edit/main/${sourceFilePath}`}
-        target="_blank"
-        rel="noreferrer"
-        title="在 GitHub 編輯此條目原始檔"
-        className="inline-flex items-center gap-1 rounded-full border border-neutral-200 dark:border-neutral-700 bg-white/80 dark:bg-neutral-800/80 px-2.5 py-1.5 text-xs text-neutral-600 dark:text-neutral-300 hover:text-[#0645ad] dark:hover:text-[#6b9eff] hover:border-[#0645ad] dark:hover:border-[#6b9eff] transition-colors"
-      >
-        <PencilLine className="w-3.5 h-3.5" />
-        <span>編輯此頁</span>
-      </a>
-    </span>
-  ) : null;
-
   return (
     <article className="w-full">
       {/* 2. Borderless Full-Width Top Banner (when available) OR Standard Title Header */}
@@ -325,10 +292,7 @@ export function ArticleView({
               <h1 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-white tracking-tight leading-tight drop-shadow-md [text-shadow:0_1px_8px_rgba(0,0,0,0.55)] text-balance">
                 {article.title}
               </h1>
-              <span className="flex items-center gap-2 shrink-0">
-                {historyButtons}
-                {speechButton(true)}
-              </span>
+              {speechButton(true)}
             </div>
           </div>
         </header>
@@ -339,10 +303,7 @@ export function ArticleView({
               <h1 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-neutral-900 dark:text-neutral-50 tracking-tight leading-tight text-balance">
                 {article.title}
               </h1>
-              <span className="flex items-center gap-2 shrink-0">
-                {historyButtons}
-                {speechButton(false)}
-              </span>
+              {speechButton(false)}
             </div>
           </header>
         </div>
