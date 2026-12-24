@@ -132,20 +132,6 @@ export function CategoriesView({
             </button>
           </div>
         )}
-        {!isRoot && currentNode?.parentId && (
-          <div>
-            <button
-              onClick={() => handleCategoryClick(currentNode.parentId!)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-[#14181d] px-3 py-1.5 text-xs font-medium text-neutral-700 dark:text-neutral-200 hover:text-[#0645ad] dark:hover:text-[#6b9eff] hover:border-[#0645ad] dark:hover:border-[#6b9eff] transition-colors cursor-pointer"
-            >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span>
-                主上層分類：
-                {currentNode.parentId.split('/').at(-1)}
-              </span>
-            </button>
-          </div>
-        )}
 
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 pb-5">
           <div className="space-y-1">
@@ -158,34 +144,20 @@ export function CategoriesView({
                 ? `共 ${topLevelCategories.length} 個母分類、${getExistingCategoriesCount()} 個分類節點，收錄 ${articles.length} 篇條目。一個子分類可以同時掛在多個母分類下，篇數加總會超過條目總數。`
                 : `共收錄 ${getCategoryArticleCount(selectedPath)} 篇條目${childCategories.length ? `，有 ${childCategories.length} 個子分類` : ''}。`}
             </p>
-            {!isRoot && currentNode?.parentId && (
+            {!isRoot && parentCategories.length > 0 && (
               <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400">
-                主上層分類：
-                <button
-                  onClick={() => handleCategoryClick(currentNode.parentId!)}
-                  className="font-semibold text-[#0645ad] dark:text-[#6b9eff] hover:underline cursor-pointer"
-                >
-                  {currentNode.parentId.split('/').at(-1)}
-                </button>
-                {parentCategories.filter((parent) => parent.path !== currentNode.parentId).length > 0 && (
-                  <>
-                    <span className="mx-1.5 text-neutral-300 dark:text-neutral-600">|</span>
-                    其他上層分類：
-                    {parentCategories
-                      .filter((parent) => parent.path !== currentNode.parentId)
-                      .map((parent, i) => (
-                        <span key={parent.path}>
-                          {i > 0 && '、'}
-                          <button
-                            onClick={() => handleCategoryClick(parent.path)}
-                            className="text-[#0645ad] dark:text-[#6b9eff] hover:underline cursor-pointer"
-                          >
-                            {parent.name}
-                          </button>
-                        </span>
-                      ))}
-                  </>
-                )}
+                上層分類：
+                {parentCategories.map((parent, i) => (
+                  <span key={parent.path}>
+                    {i > 0 && '、'}
+                    <button
+                      onClick={() => handleCategoryClick(parent.path)}
+                      className="text-[#0645ad] dark:text-[#6b9eff] hover:underline cursor-pointer"
+                    >
+                      {parent.name}
+                    </button>
+                  </span>
+                ))}
               </p>
             )}
           </div>
