@@ -34,7 +34,7 @@ export function ArticleSkeleton({
                 key={cat}
                 className="px-2 py-0.5 text-[11px] tracking-wide text-neutral-500 dark:text-neutral-400 border border-neutral-200 dark:border-neutral-800 rounded-full"
               >
-                {cat.split('/').pop()}
+                {cat.split('/').join(' › ')}
               </span>
             ))}
           </div>
@@ -81,6 +81,23 @@ export function ArticleSkeleton({
             ))}
           </aside>
         </div>
+
+        {categories && categories.length > 0 && (
+          <nav
+            aria-label="本條目所屬分類"
+            className="mt-10 border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-[#14181d] px-4 py-3 text-xs sm:text-sm text-neutral-600 dark:text-neutral-400"
+          >
+            <span className="font-medium text-neutral-800 dark:text-neutral-200">
+              本條目屬於 {categories.length} 個分類：
+            </span>
+            {categories.map((cat, i) => (
+              <span key={cat}>
+                {i > 0 && <span className="mx-1 text-neutral-300 dark:text-neutral-600">|</span>}
+                <span className="text-[#0645ad] dark:text-[#6b9eff]">{cat.split('/').at(-1)}</span>
+              </span>
+            ))}
+          </nav>
+        )}
 
         <p className="mt-10 flex items-center gap-2 text-xs tracking-[0.2em] text-neutral-400 dark:text-neutral-500">
           <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#b08d3e] animate-pulse" />

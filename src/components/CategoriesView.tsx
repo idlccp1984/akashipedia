@@ -140,7 +140,7 @@ export function CategoriesView({
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>
-                上層分類：
+                主上層分類：
                 {currentNode.parentId.split('/').at(-1)}
               </span>
             </button>
@@ -151,27 +151,41 @@ export function CategoriesView({
           <div className="space-y-1">
             <h1 className="text-2xl sm:text-3xl font-serif font-bold text-neutral-900 dark:text-neutral-50 tracking-tight flex items-center gap-2.5">
               <FolderTree className="w-6 h-6 text-neutral-400 shrink-0" />
-              <span>{isRoot ? '分類索引' : `分類：${currentNode?.name || selectedPath}`}</span>
+              <span>{isRoot ? '分類：總分類' : `分類：${currentNode?.name || selectedPath}`}</span>
             </h1>
             <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
               {isRoot
                 ? `共 ${topLevelCategories.length} 個母分類、${getExistingCategoriesCount()} 個分類節點，收錄 ${articles.length} 篇條目。一個子分類可以同時掛在多個母分類下，篇數加總會超過條目總數。`
                 : `共收錄 ${getCategoryArticleCount(selectedPath)} 篇條目${childCategories.length ? `，有 ${childCategories.length} 個子分類` : ''}。`}
             </p>
-            {!isRoot && parentCategories.length > 0 && (
+            {!isRoot && currentNode?.parentId && (
               <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400">
-                上層分類：
-                {parentCategories.map((parent, i) => (
-                  <span key={parent.path}>
-                    {i > 0 && '、'}
-                    <button
-                      onClick={() => handleCategoryClick(parent.path)}
-                      className="text-[#0645ad] dark:text-[#6b9eff] hover:underline cursor-pointer"
-                    >
-                      {parent.name}
-                    </button>
-                  </span>
-                ))}
+                主上層分類：
+                <button
+                  onClick={() => handleCategoryClick(currentNode.parentId!)}
+                  className="font-semibold text-[#0645ad] dark:text-[#6b9eff] hover:underline cursor-pointer"
+                >
+                  {currentNode.parentId.split('/').at(-1)}
+                </button>
+                {parentCategories.filter((parent) => parent.path !== currentNode.parentId).length > 0 && (
+                  <>
+                    <span className="mx-1.5 text-neutral-300 dark:text-neutral-600">|</span>
+                    其他上層分類：
+                    {parentCategories
+                      .filter((parent) => parent.path !== currentNode.parentId)
+                      .map((parent, i) => (
+                        <span key={parent.path}>
+                          {i > 0 && '、'}
+                          <button
+                            onClick={() => handleCategoryClick(parent.path)}
+                            className="text-[#0645ad] dark:text-[#6b9eff] hover:underline cursor-pointer"
+                          >
+                            {parent.name}
+                          </button>
+                        </span>
+                      ))}
+                  </>
+                )}
               </p>
             )}
           </div>

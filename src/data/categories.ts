@@ -233,8 +233,12 @@ export function getParentCategories(path: string): CategoryNode[] {
   for (const candidate of wikiCategories) {
     if (candidate.name !== node.name || candidate.path === ROOT_CATEGORY_NAME) continue;
     const parentPath = candidate.parentId;
-    if (!parentPath || parentPath === ROOT_CATEGORY_NAME) continue;
-    const parent = categoryByPath.get(parentPath);
+    if (!parentPath) continue;
+    // 母分類的主上層分類是總分類（維基百科式），也要列出來
+    const parent =
+      parentPath === ROOT_CATEGORY_NAME
+        ? ({ id: ROOT_CATEGORY_NAME, name: ROOT_CATEGORY_NAME, path: ROOT_CATEGORY_NAME } as CategoryNode)
+        : categoryByPath.get(parentPath);
     if (parent) parents.set(parent.path, parent);
   }
   return Array.from(parents.values()).sort(

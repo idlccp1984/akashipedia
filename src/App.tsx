@@ -661,7 +661,7 @@ export default function App() {
               <ArticleSkeleton
                 title={selectedArticleMeta?.title}
                 excerpt={selectedArticleMeta?.excerpt}
-                categories={selectedArticleMeta?.categories}
+                categories={selectedArticleMeta?.categories?.length ? selectedArticleMeta.categories : selectedArticleMeta?.category ? [selectedArticleMeta.category] : undefined}
               />
             ))}
 
