@@ -98,8 +98,10 @@ function resolveArticleId(id: string): string {
   const key = id.trim();
   const lower = key.toLowerCase();
   if (ARTICLE_ALIASES[lower]) return ARTICLE_ALIASES[lower];
-  // 支援中文標題直接當 id：#article?id=台灣
-  const byTitle = articles.find((a) => a.title === key);
+  // 支援中文標題或別名直接當 id：#article?id=台灣、#article?id=VTuber
+  const byTitle = articles.find(
+    (a) => a.title === key || (a.aliases || []).some((alias) => alias.toLowerCase() === lower)
+  );
   if (byTitle) return byTitle.id;
   return key;
 }

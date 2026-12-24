@@ -54,6 +54,16 @@ const TOP_LEVEL_ALIASES: Record<string, string> = {
   職業: '人物',
 };
 
+/** 分類同義詞：子分類寫法不同但指同一概念時，歸併到標準寫法。 */
+const LEAF_ALIASES: Record<string, string> = {
+  VTuber: '虛擬YouTuber',
+  Vtuber: '虛擬YouTuber',
+  vtuber: '虛擬YouTuber',
+  虛擬主播: '虛擬YouTuber',
+  AI: '人工智慧',
+  TSMC: '台積電',
+};
+
 /** 頂層大類顯示順序（未列出的排後面，依篇數）。 */
 const TOP_LEVEL_ORDER = [
   '政治',
@@ -85,6 +95,9 @@ export function normalizeCategoryPath(raw: string): string {
     .filter(Boolean);
   if (segments.length === 0) return '';
   segments[0] = TOP_LEVEL_ALIASES[segments[0]] || segments[0];
+  for (let i = 1; i < segments.length; i++) {
+    segments[i] = LEAF_ALIASES[segments[i]] || segments[i];
+  }
   return segments.filter((seg, i) => i === 0 || seg !== segments[i - 1]).join('/');
 }
 

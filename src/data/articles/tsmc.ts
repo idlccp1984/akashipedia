@@ -3,6 +3,7 @@ import { Article } from '../../types';
 export const tsmcArticle: Article = {
   id: 'tsmc',
   title: '台積電',
+  aliases: ['TSMC', '台灣積體電路製造'],
   category: '科技/半導體',
   categories: ['科技/半導體', '企業/台灣企業', '科技/晶圓代工', '企業/上市公司'],
   date: '2026-12-16',

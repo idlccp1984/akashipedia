@@ -53,6 +53,8 @@ export interface ArticleBanner {
 export interface Article {
   id: string;
   title: string;
+  /** 別名／同義詞：搜尋別名可找到本條目，條目頁也會顯示。例：虛擬YouTuber 的別名 VTuber */
+  aliases?: string[];
   category: ArticleCategory;
   categories?: string[];
   date: string; // YYYY-MM-DD
@@ -76,6 +78,7 @@ export interface Article {
 export interface ArticleMeta {
   id: string;
   title: string;
+  aliases?: string[];
   category: ArticleCategory;
   categories?: string[];
   derivedCategories?: string[];

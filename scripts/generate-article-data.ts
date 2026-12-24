@@ -53,6 +53,7 @@ articles.forEach((article, i) => {
 const articleMeta: ArticleMeta[] = articles.map((article) => ({
   id: article.id,
   title: article.title,
+  ...(article.aliases?.length ? { aliases: article.aliases } : {}),
   category: article.category,
   ...(article.categories?.length ? { categories: article.categories } : {}),
   ...(() => {

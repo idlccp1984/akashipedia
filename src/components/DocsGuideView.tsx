@@ -25,7 +25,8 @@ const ARTICLE_TEMPLATE = `import { Article } from '../../types';
 export const myTopicArticle: Article = {
   id: 'my-topic-slug',
   title: '條目標題',
-  category: '母分類/子分類',
+  aliases: ['別名或同義詞', '英文縮寫'], // 選填：搜尋別名可找到本條目，條目頁顯示「別名：…」。例：虛擬YouTuber 的別名 VTuber、虛擬主播
+  category: '母分類/子分類', // 分類同義詞會自動歸併，如 VTuber／虛擬主播 → 虛擬YouTuber
   categories: ['補充母分類/補充子分類'],
   date: '2026-12-14',
   // isDraft: true, // 草稿條目標示「這是草稿」，可加 draftNote 說明尚缺事項；達標後移除
@@ -296,6 +297,7 @@ export function DocsGuideView({ mode, onNavigate }: DocsGuideViewProps) {
             </h2>
             <ul className="space-y-2 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 list-disc pl-5 leading-relaxed">
               <li>確認 <code className="font-mono">id</code> 全站唯一且不含空白或特殊符號。</li>
+              <li>條目若有常用別名、同義詞或英文縮寫，填入 <code className="font-mono">aliases</code>（例：虛擬YouTuber 填 VTuber、虛擬主播）；搜尋別名會找到本條目，條目頁也會顯示。分類同義詞會自動歸併（如 VTuber／虛擬主播 → 虛擬YouTuber），分類寫法擇一即可。</li>
               <li>確認第一個 <code className="font-mono">##</code> 之前已撰寫清晰導言，且正文不再重複寫 <code className="font-mono"># 條目標題</code>。</li>
               <li>確認 <code className="font-mono">infobox.title</code> 與 <code className="font-mono">subtitle</code> 皆使用中文（外文名稱改置於欄位列），<code className="font-mono">rows</code> 精煉準確（建議 4～8 列），不包含站內收錄日期或分類。</li>
               <li>確認重要事實斷言皆透過 <code className="font-mono">[^1]</code> 等腳註語法對應至 <code className="font-mono">sources</code> 內的公開查證連結（可使用《大紀元》，正常情況下應避免引用親中共或獨裁國家媒體）。</li>

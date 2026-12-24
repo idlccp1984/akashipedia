@@ -19,6 +19,7 @@ interface SearchResultsViewProps {
 
 const MATCH_LABELS: Record<SearchMatchLocation, string> = {
   title: '標題命中',
+  alias: '別名命中',
   excerpt: '摘要命中',
   content: '內文命中',
   category: '分類命中',

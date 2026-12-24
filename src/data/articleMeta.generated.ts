@@ -5,6 +5,9 @@ export const articleMeta: ArticleMeta[] = [
  {
   "id": "taiwan",
   "title": "台灣",
+  "aliases": [
+   "臺灣"
+  ],
   "category": "地理/國家",
   "categories": [
    "地理/國家",
@@ -817,6 +820,10 @@ export const articleMeta: ArticleMeta[] = [
  {
   "id": "artificial-intelligence",
   "title": "人工智慧",
+  "aliases": [
+   "AI",
+   "Artificial Intelligence"
+  ],
   "category": "科技/人工智慧",
   "categories": [
    "科技/人工智慧",
@@ -1714,6 +1721,10 @@ export const articleMeta: ArticleMeta[] = [
  {
   "id": "tsmc",
   "title": "台積電",
+  "aliases": [
+   "TSMC",
+   "台灣積體電路製造"
+  ],
   "category": "科技/半導體",
   "categories": [
    "科技/半導體",
@@ -2165,6 +2176,11 @@ export const articleMeta: ArticleMeta[] = [
  {
   "id": "virtual-youtuber",
   "title": "虛擬YouTuber",
+  "aliases": [
+   "VTuber",
+   "虛擬主播",
+   "Virtual YouTuber"
+  ],
   "category": "文化/網路文化",
   "categories": [
    "文化/網路文化",

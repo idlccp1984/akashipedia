@@ -3,6 +3,7 @@ import { Article } from '../../types';
 export const taiwanArticle: Article = {
   id: 'taiwan',
   title: '台灣',
+  aliases: ['臺灣'],
   category: '地理/國家',
   categories: ['地理/國家', '政治/中華民國', '亞洲/東亞', '社會/台灣', '經濟/台灣'],
   date: '2026-12-16',

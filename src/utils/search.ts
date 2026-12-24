@@ -1,6 +1,6 @@
 import { ArticleMeta } from '../types';
 
-export type SearchMatchLocation = 'title' | 'excerpt' | 'content' | 'category' | 'source';
+export type SearchMatchLocation = 'title' | 'alias' | 'excerpt' | 'content' | 'category' | 'source';
 
 export interface SearchMatchResult {
   article: ArticleMeta;
@@ -85,11 +85,12 @@ export function searchArticles(
     const titleLower = article.title.toLowerCase();
     const excerptLower = article.excerpt.toLowerCase();
     const categoryLower = article.category.toLowerCase();
+    const aliasesLower = (article.aliases || []).map((a) => a.toLowerCase());
     const plainBody = fullText?.[article.id]?.body || '';
     const bodyLower = plainBody.toLowerCase();
     const sourcesText = (fullText?.[article.id]?.sourceTitles || '').toLowerCase();
 
-    const combined = `${titleLower}\n${excerptLower}\n${categoryLower}\n${bodyLower}\n${sourcesText}`;
+    const combined = `${titleLower}\n${aliasesLower.join('\n')}\n${excerptLower}\n${categoryLower}\n${bodyLower}\n${sourcesText}`;
 
     // When multiple space-separated keywords are given, require every keyword to appear across the article
     const allTermsMatch = terms.every((term) => combined.includes(term));
@@ -99,6 +100,7 @@ export function searchArticles(
     let matchIn: SearchMatchLocation = 'content';
 
     const titleHit = titleLower.includes(q) || terms.every((t) => titleLower.includes(t));
+    const aliasHit = aliasesLower.some((a) => a === q || a.includes(q));
     const excerptHit = excerptLower.includes(q) || terms.every((t) => excerptLower.includes(t));
     const categoryHit = categoryLower.includes(q);
     const bodyHit = bodyLower.includes(q) || terms.some((t) => bodyLower.includes(t));
@@ -106,6 +108,8 @@ export function searchArticles(
 
     if (titleLower === q) score += 120;
     else if (titleLower.includes(q)) score += 65;
+    if (aliasesLower.includes(q)) score += 140;
+    else if (aliasHit) score += 60;
 
     if (excerptLower.includes(q)) score += 30;
     if (categoryHit) score += 18;
@@ -124,6 +128,8 @@ export function searchArticles(
 
     if (titleHit) {
       matchIn = 'title';
+    } else if (aliasHit) {
+      matchIn = 'alias';
     } else if (excerptHit) {
       matchIn = 'excerpt';
     } else if (bodyHit) {

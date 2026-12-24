@@ -2,6 +2,7 @@ import { Article } from '../../types';
 export const virtualYoutuberArticle: Article = {
   id: 'virtual-youtuber',
   title: '虛擬YouTuber',
+  aliases: ['VTuber', '虛擬主播', 'Virtual YouTuber'],
   category: '文化/網路文化',
   categories: ['文化/網路文化', '媒體/直播', '科技/動作捕捉'],
   date: '2026-12-17',

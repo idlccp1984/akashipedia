@@ -3,6 +3,7 @@ import { Article } from '../../types';
 export const artificialIntelligenceArticle: Article = {
   id: 'artificial-intelligence',
   title: '人工智慧',
+  aliases: ['AI', 'Artificial Intelligence'],
   category: '科技/人工智慧',
   categories: ['科技/人工智慧', '科學/計算機科學', '科技/機器學習'],
   date: '2026-12-16',

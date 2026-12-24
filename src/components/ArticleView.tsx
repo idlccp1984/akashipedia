@@ -368,6 +368,18 @@ export function ArticleView({
         </div>
       )}
 
+      {article.aliases && article.aliases.length > 0 && (
+        <p className="mb-4 text-xs sm:text-sm text-neutral-500 dark:text-neutral-400">
+          別名：
+          {article.aliases.map((alias, i) => (
+            <span key={alias}>
+              {i > 0 && '、'}
+              <span className="text-neutral-700 dark:text-neutral-200">{alias}</span>
+            </span>
+          ))}
+        </p>
+      )}
+
       {/* 3. Lead Section */}
       <div className="font-serif text-base text-neutral-800 dark:text-neutral-200 leading-relaxed space-y-4">
         <MarkdownRenderer
