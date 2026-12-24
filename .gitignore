@@ -6,3 +6,5 @@ coverage/
 *.log
 .env*
 !.env.example
+# 全文搜尋索引由 scripts/generate-article-data.ts 在 dev/build 時產生
+public/search-index.json

@@ -8,7 +8,7 @@ import {
   FileText,
   X,
 } from 'lucide-react';
-import { articles } from '../data/articles';
+import { articleMeta as articles } from '../data/articleMeta.generated';
 import {
   ROOT_CATEGORY_NAME,
   getExistingCategoriesCount,
@@ -17,7 +17,7 @@ import {
   getCategoryBreadcrumbs,
   getArticlesInCategory,
 } from '../data/categories';
-import { Article } from '../types';
+import { ArticleMeta } from '../types';
 
 interface CategoriesViewProps {
   initialCategory?: string;
@@ -28,7 +28,7 @@ interface CategoriesViewProps {
 
 interface ArticleGroup {
   key: string;
-  items: Article[];
+  items: ArticleMeta[];
 }
 
 function getGroupKey(title: string): string {
@@ -118,7 +118,7 @@ export function CategoriesView({
   }, [selectedCategory, filterQuery, includeSubcategories]);
 
   const groupedArticles = useMemo<ArticleGroup[]>(() => {
-    const groups = new Map<string, Article[]>();
+    const groups = new Map<string, ArticleMeta[]>();
     for (const art of categoryArticles) {
       const key = getGroupKey(art.title);
       const bucket = groups.get(key);

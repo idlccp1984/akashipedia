@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { User } from 'firebase/auth';
+import type { User } from 'firebase/auth';
 import {
   X,
   Home,
@@ -25,7 +25,7 @@ import {
   EyeOff,
   Link2Off,
 } from 'lucide-react';
-import { articles } from '../data/articles';
+import { articleMeta as articles } from '../data/articleMeta.generated';
 import { getTopLevelCategories } from '../data/categories';
 import {
   UserSettings,

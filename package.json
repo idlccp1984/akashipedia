@@ -4,11 +4,12 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite --port=3000 --host=0.0.0.0",
-    "build": "vite build",
+    "dev": "tsx scripts/generate-article-data.ts && vite --port=3000 --host=0.0.0.0",
+    "build": "tsx scripts/generate-article-data.ts && vite build",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "generate": "tsx scripts/generate-article-data.ts"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

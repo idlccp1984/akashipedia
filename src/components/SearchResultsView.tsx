@@ -7,8 +7,9 @@ import {
   ChevronRight,
   Home,
 } from 'lucide-react';
-import { articles } from '../data/articles';
-import { searchArticles, SearchMatchLocation } from '../utils/search';
+import { articleMeta as articles } from '../data/articleMeta.generated';
+import { SearchMatchLocation } from '../utils/search';
+import { useArticleSearch } from '../utils/useArticleSearch';
 
 interface SearchResultsViewProps {
   initialQuery?: string;
@@ -39,9 +40,9 @@ export function SearchResultsView({
     }
   }, [initialQuery]);
 
+  const searched = useArticleSearch(query);
   const allMatched = useMemo(() => {
-    const q = query.trim();
-    if (!q) {
+    if (!query.trim()) {
       return articles.map((a) => ({
         article: a,
         score: 1,
@@ -49,8 +50,8 @@ export function SearchResultsView({
         snippet: a.excerpt,
       }));
     }
-    return searchArticles(articles, q);
-  }, [query]);
+    return searched;
+  }, [query, searched]);
 
   const searchResults = useMemo(() => {
     let filtered = [...allMatched];

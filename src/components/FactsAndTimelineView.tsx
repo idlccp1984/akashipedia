@@ -17,7 +17,7 @@ import {
   MonthEventsGroup,
 } from '../data/historyEvents';
 import { didYouKnowData, statsData } from '../data/stats';
-import { articles } from '../data/articles';
+import { articleMeta as articles } from '../data/articleMeta.generated';
 import { MarkdownRenderer, InlineMarkdown } from '../utils/markdownParser';
 
 export type ArchiveTab = 'all' | 'history' | 'dyk' | 'numbers';
@@ -37,6 +37,7 @@ export function FactsAndTimelineView({
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [expandedArticleId, setExpandedArticleId] = useState<string | null>(null);
+  const [previewMarkdown, setPreviewMarkdown] = useState<Record<string, string>>({});
 
   useEffect(() => {
     setActiveTab(initialTab);
@@ -149,8 +150,19 @@ export function FactsAndTimelineView({
     }
   };
 
-  const toggleExpand = (articleId: string) => {
-    setExpandedArticleId((prev) => (prev === articleId ? null : articleId));
+  const toggleExpand = (expandKey: string, articleId: string) => {
+    setExpandedArticleId((prev) => (prev === expandKey ? null : expandKey));
+    // 快速預覽的全文在點開時才載入，不隨頁面一起打包
+    if (!previewMarkdown[articleId]) {
+      import('../data/loadArticle')
+        .then(({ loadArticle }) => loadArticle(articleId))
+        .then((full) => {
+          if (full) {
+            setPreviewMarkdown((prev) => ({ ...prev, [articleId]: full.markdown }));
+          }
+        })
+        .catch(() => {});
+    }
   };
 
   const totalCount = allHistoryEvents.length + didYouKnowData.length + statsData.length;
@@ -446,7 +458,7 @@ export function FactsAndTimelineView({
                                   <div className="pt-2 border-t border-neutral-200/60 dark:border-neutral-800 flex flex-wrap items-center justify-between gap-2">
                                     <button
                                       onClick={() =>
-                                        toggleExpand(`${event.articleId}-${event.date}`)
+                                        toggleExpand(`${event.articleId}-${event.date}`, event.articleId)
                                       }
                                       className="text-xs font-medium text-neutral-600 dark:text-neutral-300 hover:text-blue-600 dark:hover:text-blue-400 flex items-center gap-1 transition-colors cursor-pointer"
                                     >
@@ -474,10 +486,14 @@ export function FactsAndTimelineView({
 
                                   {isExpanded && article && (
                                     <div className="mt-2 pt-3 border-t border-neutral-200 dark:border-neutral-800 text-xs sm:text-sm">
-                                      <MarkdownRenderer
-                                        content={article.markdown}
-                                        skipFirstH1={true}
-                                      />
+                                      {previewMarkdown[event.articleId] ? (
+                                        <MarkdownRenderer
+                                          content={previewMarkdown[event.articleId]}
+                                          skipFirstH1={true}
+                                        />
+                                      ) : (
+                                        <p className="text-neutral-500 dark:text-neutral-400">載入預覽中…</p>
+                                      )}
                                     </div>
                                   )}
                                 </div>

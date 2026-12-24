@@ -1,7 +1,7 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Search, Menu, Shuffle } from 'lucide-react';
-import { articles } from '../data/articles';
-import { searchArticles } from '../utils/search';
+import { articleMeta as articles } from '../data/articleMeta.generated';
+import { useArticleSearch } from '../utils/useArticleSearch';
 
 interface HeaderProps {
   currentRoute: string;
@@ -33,10 +33,7 @@ export function Header({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  const searchResults = useMemo(
-    () => searchArticles(articles, searchQuery),
-    [searchQuery]
-  );
+  const searchResults = useArticleSearch(searchQuery);
 
   const navLinks = [
     { id: 'home', label: '首頁' },
@@ -93,6 +90,7 @@ export function Header({
 
         {/* Zone 3: Search & Settings Menu Control */}
         <div className="flex items-center gap-2 flex-1 md:flex-initial justify-end max-w-xs sm:max-w-sm">
+          {currentRoute !== 'home' && (
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -181,6 +179,7 @@ export function Header({
               </div>
             )}
           </form>
+          )}
 
           {articles.length > 0 && (
             <button

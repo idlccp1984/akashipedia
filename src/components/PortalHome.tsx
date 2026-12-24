@@ -1,12 +1,11 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
-import { Article } from '../types';
-import { articles } from '../data/articles';
+import { articleMeta as articles } from '../data/articleMeta.generated';
 import { getTodayHistoryData, formatEventDate } from '../data/historyEvents';
 import { didYouKnowData, statsData } from '../data/stats';
 import { getTopLevelCategories, getArticlesInCategory } from '../data/categories';
-import { searchArticles } from '../utils/search';
+import { useArticleSearch } from '../utils/useArticleSearch';
 import { InlineMarkdown } from '../utils/markdownParser';
-import { ArchiveTab } from './FactsAndTimelineView';
+import type { ArchiveTab } from './FactsAndTimelineView';
 import {
   ChevronDown,
   RefreshCw,
@@ -67,7 +66,7 @@ export function PortalHome({
   const danmakuRows = useMemo(() => {
     if (articles.length === 0) return [];
     const rowCount = 7;
-    const minItemsPerHalf = 18;
+    const totalPicked = 120;
     const durations = ['108s', '132s', '116s', '144s', '124s', '136s', '112s'];
     const delays = ['-6s', '-24s', '-14s', '-38s', '-20s', '-45s', '-11s'];
     const opacities = [
@@ -80,33 +79,43 @@ export function PortalHome({
       'opacity-55',
     ];
 
+    // 彈幕只抽一部分條目（每天輪替），不把全部條目塞進首頁：
+    // 以日期為種子洗牌，同一天看到的組合固定，隔天換一批。
+    const now = new Date();
+    let seed = now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate();
+    const rand = () => {
+      seed |= 0;
+      seed = (seed + 0x6d2b79f5) | 0;
+      let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+    const shuffled = [...articles];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(rand() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    const picked = shuffled.slice(0, totalPicked);
+
+    // 120 篇平均分到 7 列（每列 17–18 篇）
+    const basePerRow = Math.floor(picked.length / rowCount);
+    const remainder = picked.length % rowCount;
+    let cursor = 0;
     return Array.from({ length: rowCount }, (_, idx) => {
-      const offset = (idx * 3) % articles.length;
-      const rotated = [
-        ...articles.slice(offset),
-        ...articles.slice(0, offset),
-      ];
-      const ordered = idx % 2 === 1 ? [...rotated].reverse() : rotated;
-
-      const baseItems: Article[] = [];
-      while (baseItems.length < minItemsPerHalf) {
-        baseItems.push(...ordered);
-      }
-
+      const count = basePerRow + (idx < remainder ? 1 : 0);
+      const rowItems = picked.slice(cursor, cursor + count);
+      cursor += count;
       return {
-        items: baseItems,
+        items: idx % 2 === 1 ? [...rowItems].reverse() : rowItems,
         direction: idx % 2 === 0 ? 'left' : 'right',
         duration: durations[idx],
         delay: delays[idx],
         opacityClass: opacities[idx],
       };
-    });
+    }).filter((row) => row.items.length > 0);
   }, []);
 
-  const heroAllResults = useMemo(
-    () => searchArticles(articles, heroQuery),
-    [heroQuery]
-  );
+  const heroAllResults = useArticleSearch(heroQuery);
   const heroLiveResults = useMemo(
     () => heroAllResults.slice(0, 7),
     [heroAllResults]
@@ -175,7 +184,7 @@ export function PortalHome({
 
           {danmakuRows.length > 0 && (
             <div
-              aria-label="全站條目名稱動態彈幕"
+              aria-hidden="true"
               className="absolute inset-0 z-10 flex flex-col justify-between py-5 sm:py-7 select-none"
             >
               {danmakuRows.map((row, rowIdx) => (
@@ -198,6 +207,7 @@ export function PortalHome({
                       <button
                         key={`${art.id}-${itemIdx}`}
                         type="button"
+                        tabIndex={-1}
                         onClick={() => onSelectArticle(art.id)}
                         title={`點擊閱讀：${art.title}`}
                         className="danmaku-item inline-flex items-center px-3 py-1 rounded-xl text-xs sm:text-sm font-medium text-neutral-600/75 dark:text-sky-100/45 hover:text-neutral-950 dark:hover:text-white hover:bg-white/75 dark:hover:bg-white/12 hover:backdrop-blur-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
@@ -525,7 +535,7 @@ export function PortalHome({
                           <span>·</span>
                           <span>{featuredArticle.date}</span>
                           <span>·</span>
-                          <span>{featuredArticle.sources?.length || 0} 則來源</span>
+                          <span>{featuredArticle.sourceCount || 0} 則來源</span>
                         </div>
                       </div>
                     </div>

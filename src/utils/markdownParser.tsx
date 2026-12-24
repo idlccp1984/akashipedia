@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Volume2, Play, Pause, Film, ExternalLink, ImageOff } from 'lucide-react';
 import { NewsSource } from '../types';
-import { articles } from '../data/articles';
+import { articleMeta as articles } from '../data/articleMeta.generated';
 import { plannedArticleLinks, articleAliases } from '../data/redLinks';
 
 const EXISTING_ARTICLE_IDS = new Set(articles.map((a) => a.id));

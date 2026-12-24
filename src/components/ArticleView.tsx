@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { Article } from '../types';
-import { articles } from '../data/articles';
+import { articleMeta as articles } from '../data/articleMeta.generated';
 import { getDerivedCategories, getArticlesInCategory } from '../data/categories';
 import {
   MarkdownRenderer,
@@ -129,7 +129,7 @@ export function ArticleView({
         }
         if (other.category.split('/')[0]?.trim() === myTop) score += 1;
         if (linkedIds.has(other.id)) score += 5;
-        if (other.markdown.includes(`[[${article.id}|`) || other.markdown.includes(`[[${article.id}]]`)) score += 5;
+        if (other.outgoingLinks.includes(article.id)) score += 5;
         return { other, score };
       })
       .filter(({ score }) => score > 0)

@@ -1,6 +1,6 @@
 import React from 'react';
 import { ArrowLeft, ShieldCheck, FileCheck2, BookOpen } from 'lucide-react';
-import { articles } from '../data/articles';
+import { articleMeta as articles } from '../data/articleMeta.generated';
 import { EditorialStanceSection } from './EditorialStanceSection';
 
 interface AboutViewProps {

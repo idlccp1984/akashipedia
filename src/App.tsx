@@ -1,27 +1,38 @@
-import React, { useState, useEffect, Component, ReactNode } from 'react';
-import { onAuthStateChanged, User } from 'firebase/auth';
+import React, { useState, useEffect, Component, ReactNode, Suspense, lazy } from 'react';
+import type { User } from 'firebase/auth';
 import { Header } from './components/Header';
-import { Sidebar } from './components/Sidebar';
 import { PortalHome } from './components/PortalHome';
-import { ArticleView } from './components/ArticleView';
-import { CategoriesView } from './components/CategoriesView';
-import { FactsAndTimelineView, ArchiveTab } from './components/FactsAndTimelineView';
-import { SearchResultsView } from './components/SearchResultsView';
-import { AboutView } from './components/AboutView';
-import { DocsGuideView } from './components/DocsGuideView';
+import type { ArchiveTab } from './components/FactsAndTimelineView';
 import { Footer } from './components/Footer';
-import { articles } from './data/articles';
+
+// 非首頁畫面延遲載入，首頁不必先下載全部頁面的程式碼
+const Sidebar = lazy(() =>
+  import('./components/Sidebar').then((m) => ({ default: m.Sidebar }))
+);
+const ArticleView = lazy(() =>
+  import('./components/ArticleView').then((m) => ({ default: m.ArticleView }))
+);
+const CategoriesView = lazy(() =>
+  import('./components/CategoriesView').then((m) => ({ default: m.CategoriesView }))
+);
+const FactsAndTimelineView = lazy(() =>
+  import('./components/FactsAndTimelineView').then((m) => ({
+    default: m.FactsAndTimelineView,
+  }))
+);
+const SearchResultsView = lazy(() =>
+  import('./components/SearchResultsView').then((m) => ({ default: m.SearchResultsView }))
+);
+const AboutView = lazy(() =>
+  import('./components/AboutView').then((m) => ({ default: m.AboutView }))
+);
+const DocsGuideView = lazy(() =>
+  import('./components/DocsGuideView').then((m) => ({ default: m.DocsGuideView }))
+);
+import { articleMeta as articles } from './data/articleMeta.generated';
 import { ROOT_CATEGORY_NAME } from './data/categories';
 import { updateDocumentSeo } from './utils/seo';
-import { UserSettings, FontSizeSetting } from './types';
-import {
-  auth,
-  signInWithGoogle,
-  signOutAccount,
-  syncUserProfile,
-  fetchUserDisplaySettings,
-  saveUserDisplaySettings,
-} from './firebase';
+import { Article, UserSettings, FontSizeSetting } from './types';
 
 class AppErrorBoundary extends Component<
   { children: ReactNode },
@@ -118,24 +129,46 @@ export default function App() {
     return DEFAULT_SETTINGS;
   });
 
-  // Subscribe to Firebase Auth state and sync user profile + display preferences
+  // Firebase（登入與設定同步）延遲到閒置時才載入，不擋首頁顯示
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
-      setUser(firebaseUser);
-      setAuthReady(true);
-      if (firebaseUser && firebaseUser.emailVerified) {
-        try {
-          await syncUserProfile(firebaseUser);
-          const remote = await fetchUserDisplaySettings(firebaseUser.uid);
-          if (remote) {
-            setSettings((prev) => ({ ...prev, ...remote }));
-          }
-        } catch (err) {
-          console.error('Failed to sync user settings:', err);
-        }
+    let unsubscribe: (() => void) | undefined;
+    let cancelled = false;
+    const start = () => {
+      import('./firebase')
+        .then(async (fb) => {
+          const { onAuthStateChanged } = await import('firebase/auth');
+          if (cancelled) return;
+          unsubscribe = onAuthStateChanged(fb.auth, async (firebaseUser) => {
+            setUser(firebaseUser);
+            setAuthReady(true);
+            if (firebaseUser && firebaseUser.emailVerified) {
+              try {
+                await fb.syncUserProfile(firebaseUser);
+                const remote = await fb.fetchUserDisplaySettings(firebaseUser.uid);
+                if (remote) {
+                  setSettings((prev) => ({ ...prev, ...remote }));
+                }
+              } catch (err) {
+                console.error('Failed to sync user settings:', err);
+              }
+            }
+          });
+        })
+        .catch(() => setAuthReady(true));
+    };
+    const idleId =
+      typeof window.requestIdleCallback === 'function'
+        ? window.requestIdleCallback(start, { timeout: 3000 })
+        : window.setTimeout(start, 1500);
+    return () => {
+      cancelled = true;
+      if (typeof window.cancelIdleCallback === 'function') {
+        window.cancelIdleCallback(idleId as number);
+      } else {
+        window.clearTimeout(idleId as number);
       }
-    });
-    return () => unsubscribe();
+      unsubscribe?.();
+    };
   }, []);
 
   // Apply theme, monochrome, font family, font size, and line height to <html>
@@ -175,7 +208,9 @@ export default function App() {
     setSettings((prev) => {
       const next = { ...prev, ...partial };
       if (authReady && user?.uid && user.emailVerified) {
-        void saveUserDisplaySettings(user.uid, next).catch((err) => {
+        void import('./firebase')
+          .then((fb) => fb.saveUserDisplaySettings(user.uid, next))
+          .catch((err) => {
           console.error('Failed to save display preferences:', err);
         });
       }
@@ -186,7 +221,9 @@ export default function App() {
   const handleResetSettings = () => {
     setSettings(DEFAULT_SETTINGS);
     if (authReady && user?.uid && user.emailVerified) {
-      void saveUserDisplaySettings(user.uid, DEFAULT_SETTINGS).catch((err) => {
+      void import('./firebase')
+        .then((fb) => fb.saveUserDisplaySettings(user.uid, DEFAULT_SETTINGS))
+        .catch((err) => {
         console.error('Failed to reset display preferences:', err);
       });
     }
@@ -196,7 +233,8 @@ export default function App() {
     setAuthError(null);
     setAuthLoading(true);
     try {
-      await signInWithGoogle();
+      const fb = await import('./firebase');
+      await fb.signInWithGoogle();
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
       if (!msg.includes('popup-closed-by-user')) {
@@ -211,7 +249,8 @@ export default function App() {
     setAuthError(null);
     setAuthLoading(true);
     try {
-      await signOutAccount();
+      const fb = await import('./firebase');
+      await fb.signOutAccount();
     } catch {
       setAuthError('登出失敗，請稍後再試。');
     } finally {
@@ -507,7 +546,25 @@ export default function App() {
     window.location.hash = `#search?q=${encodeURIComponent(query)}`;
   };
 
-  const selectedArticle = articles.find((a) => a.id === selectedArticleId) || articles[0];
+  const selectedArticleMeta =
+    articles.find((a) => a.id === selectedArticleId) || articles[0];
+  const [fullArticle, setFullArticle] = useState<Article | undefined>(undefined);
+  useEffect(() => {
+    if (currentRoute !== 'article' || !selectedArticleMeta) return;
+    if (fullArticle?.id === selectedArticleMeta.id) return;
+    let cancelled = false;
+    import('./data/loadArticle')
+      .then(({ loadArticle }) => loadArticle(selectedArticleMeta.id))
+      .then((full) => {
+        if (!cancelled) setFullArticle(full);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [currentRoute, selectedArticleMeta?.id, fullArticle?.id]);
+  const selectedArticle =
+    fullArticle?.id === selectedArticleMeta?.id ? fullArticle : undefined;
 
   return (
     <AppErrorBoundary>
@@ -523,6 +580,8 @@ export default function App() {
         />
 
         {/* Left Sidebar Navigation, Settings & Login Drawer */}
+        {isSidebarOpen && (
+        <Suspense fallback={null}>
         <Sidebar
           isOpen={isSidebarOpen}
           onClose={() => setIsSidebarOpen(false)}
@@ -540,9 +599,18 @@ export default function App() {
           onSignIn={handleSignIn}
           onSignOut={handleSignOut}
         />
+        </Suspense>
+        )}
 
         {/* Main Content Router */}
         <main className="flex-1 w-full">
+          <Suspense
+            fallback={
+              <div className="max-w-4xl mx-auto px-4 sm:px-6 py-16 text-center text-sm text-neutral-500 dark:text-neutral-400">
+                載入中…
+              </div>
+            }
+          >
           {currentRoute === 'home' && (
             <PortalHome
               onSelectArticle={handleSelectArticle}
@@ -565,13 +633,23 @@ export default function App() {
             />
           )}
 
-          {currentRoute === 'article' && (
-            <ArticleView
-              article={selectedArticle}
-              onSelectArticle={handleSelectArticle}
-              onNavigate={handleNavigate}
-            />
-          )}
+          {currentRoute === 'article' &&
+            (selectedArticle ? (
+              <ArticleView
+                article={selectedArticle}
+                onSelectArticle={handleSelectArticle}
+                onNavigate={handleNavigate}
+              />
+            ) : (
+              <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-16">
+                <h1 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-neutral-900 dark:text-neutral-50 tracking-tight leading-tight">
+                  {selectedArticleMeta?.title}
+                </h1>
+                <p className="mt-4 text-sm text-neutral-500 dark:text-neutral-400">
+                  載入條目中…
+                </p>
+              </div>
+            ))}
 
           {currentRoute === 'archive' && (
             <FactsAndTimelineView
@@ -603,6 +681,7 @@ export default function App() {
           {currentRoute === 'style-guide' && (
             <DocsGuideView mode="style-guide" onNavigate={handleNavigate} />
           )}
+          </Suspense>
         </main>
 
         {/* Footer */}

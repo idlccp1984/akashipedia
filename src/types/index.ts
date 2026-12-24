@@ -67,6 +67,26 @@ export interface Article {
   draftNote?: string; // 草稿尚缺事項說明，顯示於草稿標示內
 }
 
+/**
+ * 輕量條目索引：首頁、分類、搜尋標題列只需要這些欄位，
+ * 不含 markdown 全文與完整來源，條目全文在開啟條目時才載入。
+ * 由 scripts/generate-article-data.ts 從條目檔自動產生，勿手改。
+ */
+export interface ArticleMeta {
+  id: string;
+  title: string;
+  category: ArticleCategory;
+  categories?: string[];
+  derivedCategories?: string[];
+  date: string;
+  excerpt: string;
+  icon: string;
+  relatedIds: string[];
+  outgoingLinks: string[];
+  sourceCount: number;
+  isDraft?: boolean;
+}
+
 export interface HistoryEvent {
   date: string; // YYYY-MM-DD
   monthDay: string; // MM-DD

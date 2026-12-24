@@ -1,5 +1,5 @@
-import { Article, CategoryNode } from '../types';
-import { articles } from './articles';
+import { Article, ArticleMeta, CategoryNode } from '../types';
+import { articleMeta } from './articleMeta.generated';
 
 export const ROOT_CATEGORY_NAME = '總分類';
 
@@ -14,7 +14,7 @@ export const ROOT_CATEGORY_NAME = '總分類';
  * 由資訊框自動衍生的分類按鈕（比照維基百科「1995年出生」「2018年建立」式分類）：
  * 出生年份 → 「出生年份/YYYY年出生」；成立年份 → 「建立年份/YYYY年建立」。
  */
-export function getDerivedCategories(article: Article): string[] {
+export function getDerivedCategories(article: Pick<Article, 'infobox'>): string[] {
   const derived: string[] = [];
   for (const row of article.infobox?.rows || []) {
     const yearMatch = row.value.trim().match(/^(\d{4})年/);
@@ -39,13 +39,15 @@ export function getDerivedCategories(article: Article): string[] {
   return Array.from(new Set(derived));
 }
 
-export function getArticleCategoryPaths(article: Article): string[] {
-  return [article.category, ...(article.categories || []), ...getDerivedCategories(article)]
+export function getArticleCategoryPaths(
+  article: Pick<ArticleMeta, 'category' | 'categories' | 'derivedCategories'>
+): string[] {
+  return [article.category, ...(article.categories || []), ...(article.derivedCategories || [])]
     .map((c) => c.trim())
     .filter(Boolean);
 }
 
-function buildExistingCategoryNodes(sourceArticles: Article[]): CategoryNode[] {
+function buildExistingCategoryNodes(sourceArticles: ArticleMeta[]): CategoryNode[] {
   if (sourceArticles.length === 0) {
     return [];
   }
@@ -106,7 +108,7 @@ function buildExistingCategoryNodes(sourceArticles: Article[]): CategoryNode[] {
   return Array.from(nodeMap.values());
 }
 
-export const wikiCategories: CategoryNode[] = buildExistingCategoryNodes(articles);
+export const wikiCategories: CategoryNode[] = buildExistingCategoryNodes(articleMeta);
 
 const categoryMap = new Map(wikiCategories.map((c) => [c.name, c]));
 
@@ -174,9 +176,9 @@ export function getDescendantCategoryNames(name: string): string[] {
 
 export function getArticlesInCategory(
   categoryName: string,
-  allArticles: Article[],
+  allArticles: ArticleMeta[],
   includeSubcategories = true
-): Article[] {
+): ArticleMeta[] {
   if (categoryName === ROOT_CATEGORY_NAME || categoryName === '全部') {
     return allArticles;
   }

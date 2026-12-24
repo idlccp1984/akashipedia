@@ -1,9 +1,9 @@
-import { Article } from '../types';
+import { ArticleMeta } from '../types';
 
 export type SearchMatchLocation = 'title' | 'excerpt' | 'content' | 'category' | 'source';
 
 export interface SearchMatchResult {
-  article: Article;
+  article: ArticleMeta;
   score: number;
   matchIn: SearchMatchLocation;
   snippet: string;
@@ -60,7 +60,20 @@ function buildContextualSnippet(
   return `${prefix}${plainBody.slice(start, end).trim()}${suffix}`;
 }
 
-export function searchArticles(articles: Article[], rawQuery: string): SearchMatchResult[] {
+export interface ArticleFullText {
+  body: string;
+  sourceTitles: string;
+}
+
+/**
+ * 以輕量索引搜尋；fullText（全文搜尋索引）載入後傳入，
+ * 才會連內文與來源標題一起比對，載入前先回標題／摘要／分類命中。
+ */
+export function searchArticles(
+  articles: ArticleMeta[],
+  rawQuery: string,
+  fullText?: Record<string, ArticleFullText>
+): SearchMatchResult[] {
   const q = rawQuery.trim().toLowerCase();
   if (!q) return [];
 
@@ -72,9 +85,9 @@ export function searchArticles(articles: Article[], rawQuery: string): SearchMat
     const titleLower = article.title.toLowerCase();
     const excerptLower = article.excerpt.toLowerCase();
     const categoryLower = article.category.toLowerCase();
-    const plainBody = stripMarkdownForSearch(article.markdown);
+    const plainBody = fullText?.[article.id]?.body || '';
     const bodyLower = plainBody.toLowerCase();
-    const sourcesText = (article.sources || []).map((s) => s.title).join(' ').toLowerCase();
+    const sourcesText = (fullText?.[article.id]?.sourceTitles || '').toLowerCase();
 
     const combined = `${titleLower}\n${excerptLower}\n${categoryLower}\n${bodyLower}\n${sourcesText}`;
 
