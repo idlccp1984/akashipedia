@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { ArrowLeft, Search, FolderTree, ChevronRight, X } from 'lucide-react';
+import { ArrowLeft, Search, FolderTree, X } from 'lucide-react';
 import { articleMeta as articles } from '../data/articleMeta.generated';
 import {
   ROOT_CATEGORY_NAME,
@@ -7,7 +7,6 @@ import {
   getCategoryNode,
   getTopLevelCategories,
   getChildCategories,
-  getCategoryBreadcrumbs,
   getCategoryArticleCount,
   getArticlesInCategory,
 } from '../data/categories';
@@ -52,7 +51,6 @@ export function CategoriesView({
 
   const isRoot = selectedPath === ROOT_CATEGORY_NAME;
   const currentNode = getCategoryNode(selectedPath);
-  const breadcrumbs = useMemo(() => getCategoryBreadcrumbs(selectedPath), [selectedPath]);
   const topLevelCategories = useMemo(() => getTopLevelCategories(), []);
   const childCategories = useMemo(
     () => (isRoot ? [] : getChildCategories(selectedPath)),
@@ -117,38 +115,32 @@ export function CategoriesView({
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-6">
       <header className="space-y-3">
-        <nav
-          aria-label="分類階層路徑"
-          className="flex flex-wrap items-center gap-1.5 text-xs text-neutral-500 dark:text-neutral-400"
-        >
-          <button
-            onClick={onNavigateHome}
-            className="inline-flex items-center gap-1 hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors cursor-pointer"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>首頁</span>
-          </button>
-          {breadcrumbs.map((node, idx) => {
-            const isLast = idx === breadcrumbs.length - 1;
-            return (
-              <React.Fragment key={node.path}>
-                <ChevronRight className="w-3.5 h-3.5 text-neutral-400 shrink-0" />
-                {isLast ? (
-                  <span className="font-medium text-neutral-900 dark:text-neutral-100">
-                    {node.name}
-                  </span>
-                ) : (
-                  <button
-                    onClick={() => handleCategoryClick(node.path)}
-                    className="text-[#0645ad] dark:text-[#6b9eff] hover:underline cursor-pointer"
-                  >
-                    {node.name}
-                  </button>
-                )}
-              </React.Fragment>
-            );
-          })}
-        </nav>
+
+        {isRoot && (
+          <div>
+            <button
+              onClick={onNavigateHome}
+              className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-[#14181d] px-3 py-1.5 text-xs font-medium text-neutral-700 dark:text-neutral-200 hover:text-[#0645ad] dark:hover:text-[#6b9eff] hover:border-[#0645ad] dark:hover:border-[#6b9eff] transition-colors cursor-pointer"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>首頁</span>
+            </button>
+          </div>
+        )}
+        {!isRoot && currentNode?.parentId && (
+          <div>
+            <button
+              onClick={() => handleCategoryClick(currentNode.parentId!)}
+              className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-[#14181d] px-3 py-1.5 text-xs font-medium text-neutral-700 dark:text-neutral-200 hover:text-[#0645ad] dark:hover:text-[#6b9eff] hover:border-[#0645ad] dark:hover:border-[#6b9eff] transition-colors cursor-pointer"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>
+                上層分類：
+                {currentNode.parentId.split('/').at(-1)}
+              </span>
+            </button>
+          </div>
+        )}
 
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 pb-5">
           <div className="space-y-1">
@@ -159,7 +151,7 @@ export function CategoriesView({
             <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
               {isRoot
                 ? `共 ${topLevelCategories.length} 個母分類、${getExistingCategoriesCount()} 個分類節點，收錄 ${articles.length} 篇條目。一個子分類可以同時掛在多個母分類下，篇數加總會超過條目總數。`
-                : `「${selectedPath.replaceAll('/', ' › ')}」共收錄 ${getCategoryArticleCount(selectedPath)} 篇條目${childCategories.length ? `，有 ${childCategories.length} 個子分類` : ''}。`}
+                : `共收錄 ${getCategoryArticleCount(selectedPath)} 篇條目${childCategories.length ? `，有 ${childCategories.length} 個子分類` : ''}。`}
             </p>
           </div>
 
