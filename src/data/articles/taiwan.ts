@@ -39,9 +39,17 @@ export const taiwanArticle: Article = {
 
 [[yushan|玉山]]主峰海拔3,952公尺，是台灣最高峰[^4]。玉山國家公園面積103,121.4公頃，是台灣陸域面積最大的國家公園，範圍涵蓋南投縣、嘉義縣、高雄市、花蓮縣[^4]。[[central-mountain-range|中央山脈]]為台灣河系的主要分水嶺，西側河系流路較長，東側河系短促[^5]。
 
+### 離島與海域
+
+中華民國實際管轄範圍除台灣本島外，還包括[[penghu|澎湖]]、[[kinmen|金門]]、[[matsu|馬祖]]等離島。澎湖群島位於台灣海峽，是台灣唯一的島縣，由90座島嶼組成，北回歸線穿過群島中的虎井嶼之南[^17]。金門縣由金門島、烈嶼、大膽、二膽等12座島嶼組成，總面積約151平方公里，島上多花岡岩丘陵與紅土台地，最高峰太武山海拔253公尺[^19]。[[matsu|馬祖]]列島位於台灣海峽西北方，由30餘個島嶼組成，主要島嶼為南竿、北竿、東莒、西莒與東引，合稱「四鄉五島」，陸域面積29.6平方公里[^18]。這些離島與本島之間以海空運輸連結，行政上分屬澎湖縣、金門縣與連江縣[^3]。
+
 ### 行政區劃
 
 台灣行政區劃為6個直轄市、13個縣、3個市[^3][^6]。六個直轄市為[[taipei|臺北市]]、[[new-taipei|新北市]]、[[taoyuan|桃園市]]、[[taichung|臺中市]]、[[tainan|臺南市]]、[[kaohsiung|高雄市]][^1][^6]。縣轄下有146鄉、38鎮、14縣轄市，直轄市和市轄下有170區[^6]。
+
+### 氣候
+
+北回歸線通過花蓮、嘉義、澎湖三縣境，台灣南部屬熱帶、北部屬副熱帶[^20]。台灣地屬季風氣候區，冬季吹東北季風、夏季吹西南季風，山地涼濕、迎風山坡雨量豐沛[^20]。夏秋兩季時有颱風侵襲，常帶來豪雨並形成災害，高溫、多雨、多颱風為台灣氣候三大特色[^20]。地形與季風共同塑造南北與東西差異明顯的降雨分布，西部平原夏雨冬乾，東北部則雨季較長[^20]。
 
 ## 歷史
 
@@ -81,6 +89,10 @@ export const taiwanArticle: Article = {
 
 [[tsmc|台積電]]2022年在臺南科學園區舉行3奈米量產暨擴廠典禮，經濟部稱3奈米為全球最先進[[semiconductor|半導體]]製程[^14]。經濟部推估，2030年台灣仍掌握台積電約85%的先進製程產能，2036年比例維持在80%左右[^15]。
 
+### 貨幣
+
+[[new-taiwan-dollar|新臺幣]]為中華民國法定貨幣，由中央銀行發行，基本單位為圓，輔幣為角、分[^21]。現行鈔券有100元、200元、500元、1000元及2000元五種面額，硬幣有1元、5元、10元、20元及50元五種面額[^22]。鈔券設計融入歷史、生態保育與未來展望等觀點，並以浮凸點、凹版浮凸印紋及尺寸、顏色差異協助視障者辨識面額[^22]。新臺幣在台澎金馬均可流通，是台灣日常交易、薪資與物價計價的單位[^21]。
+
 ## 人口
 
 ### 族群
@@ -89,7 +101,14 @@ export const taiwanArticle: Article = {
 
 ### 語言
 
-《[[national-languages-development-act|國家語言發展法]]》2019年公布施行，台灣固有族群語言和[[taiwan-sign-language|臺灣手語]]皆為國家語言[^16]。國家語言包含[[taiwanese-mandarin|臺灣華語]]、[[taiwanese-hokkien|臺灣台語]]、[[taiwanese-hakka|臺灣客語]]、原住民族諸語、平埔族群語言、馬祖語、金門語[^16]。`,
+《[[national-languages-development-act|國家語言發展法]]》2019年公布施行，台灣固有族群語言和[[taiwan-sign-language|臺灣手語]]皆為國家語言[^16]。國家語言包含[[taiwanese-mandarin|臺灣華語]]、[[taiwanese-hokkien|臺灣台語]]、[[taiwanese-hakka|臺灣客語]]、原住民族諸語、平埔族群語言、馬祖語、金門語[^16]。
+
+## 語言與族群
+
+政府認定的原住民族共有16族，包括[[amis|阿美族]]、[[atayal|泰雅族]]、[[paiwan|排灣族]]、[[bunun|布農族]]、卑南族、魯凱族、鄒族、賽夏族、雅美族、邵族、噶瑪蘭族、太魯閣族、撒奇萊雅族、賽德克族、拉阿魯哇族及卡那卡那富族[^23]。各族擁有自己的語言、祭典與社會制度，分布從北部山區、中央山脈兩側到東部縱谷與蘭嶼，構成台灣最早的族群與文化層次[^23]。原住民族地區共有55個山地及平地原住民鄉（鎮、市、區），約占台灣土地面積46%[^23]。
+
+語言方面，《[[national-languages-development-act|國家語言發展法]]》把[[taiwanese-mandarin|臺灣華語]]、[[taiwanese-hokkien|臺灣台語]]、[[taiwanese-hakka|臺灣客語]]、原住民族諸語、平埔族群語言、馬祖語、金門語與[[taiwan-sign-language|臺灣手語]]都列為國家語言[^16]。這表示台語、客語、原住民族語言與手語在法制上與華語同為國家語言，不再只是方言或地方語言，政府推動國家語言的傳承、復振與發展也有了法律依據[^16]。
+`,
   sources: [
     { title: 'Taiwan at a Glance 2024-2025', url: 'https://ws.mofa.gov.tw/001/upload/402/relfile/20/422/8ba84b6a-62e8-413a-8cb7-d42947d0ef27.pdf', publisher: '外交部', date: '2025-03', accessDate: '2026-12-16' },
     { title: 'Taiwan', url: 'https://www.britannica.com/place/Taiwan', publisher: 'Encyclopaedia Britannica', accessDate: '2026-12-16' },
@@ -107,6 +126,13 @@ export const taiwanArticle: Article = {
     { title: '台積電3奈米量產暨擴廠典禮', url: 'https://www.moea.gov.tw/Mns/populace/news/News.aspx?kind=1&menu_id=40&news_id=104168', publisher: '經濟部', date: '2022-12-29', accessDate: '2026-12-16' },
     { title: '台積電如何主導全球晶片版圖？', url: 'https://www.wealth.com.tw/articles/64939a57-0ce0-420b-a7a2-8b4c9a633341', publisher: '財訊雙週刊', date: '2026-04-09', accessDate: '2026-12-16' },
     { title: '國家語言發展報告（修正版）', url: 'https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NjgvOTU3NDQvNjEyMTFjNWYtZmZkMi00ZDdmLThjMWQtZmQzMTkxNzhiYWUzLnBkZg%3d%3d&n=6Kqe55m85aCx5ZGKMTE0LjAzLjEy5aCx6Zmi5L%2bu5q2jKDExNC4wNi4xNuihjOaUv%2bmZouaguOWumikucGRm', publisher: '文化部', date: '2023-03-06', accessDate: '2026-12-16' },
+    { title: '地理位置', url: 'http://www.penghu.gov.tw/ch/home.jsp?id=5', publisher: '澎湖縣政府', accessDate: '2026-12-25' },
+    { title: '連江縣第二期溫室氣體減量執行方案（核定本）', url: 'https://service.cca.gov.tw/File/Get/cca/zh-tw/KQvaJV2JKzlvecE', publisher: '連江縣政府', date: '2023-04', accessDate: '2026-12-25' },
+    { title: 'Kinmen Battlefield Culture', url: 'https://twh.boch.gov.tw/taiwan/intro.aspx?id=18&lang=en_us', publisher: '文化部文化資產局', accessDate: '2026-12-25' },
+    { title: '臺灣的氣候', url: 'https://south.cwa.gov.tw/inner/raMT1572423889ELUy', publisher: '交通部中央氣象署', accessDate: '2026-12-25' },
+    { title: '中央銀行在臺灣地區委託臺灣銀行發行新臺幣辦法', url: 'https://www.law.cbc.gov.tw/Law/ShowAllPrint?SerialNumber=True&LawID=LA05006005&useSimplePrint=True', publisher: '中央銀行', accessDate: '2026-12-25' },
+    { title: '中央銀行兩公約教育訓練教材', url: 'https://www.cbc.gov.tw/tw/dl-206038-74a26dcc686f47248d250b296577da4f.html', publisher: '中央銀行', date: '2024-05', accessDate: '2026-12-25' },
+    { title: '原住民族委員會111年度施政績效報告', url: 'https://www.cip.gov.tw/data/news/202303/T-57148550.pdf?s=83CF021665D89597&c=5803D3989244110F6659B02B90588A1F&fn=6650D72E0C971224E9DA03C207E7EC8F676A27E1ED121575A662F353304E4B3A8610A8D7EBA8F51CD0636733C6861689', publisher: '原住民族委員會', date: '2023-03', accessDate: '2026-12-25' },
   ],
   relatedIds: ['taiwan-md', 'taihu', 'taide'],
 };

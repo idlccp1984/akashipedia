@@ -66,7 +66,7 @@ export const articleMeta: ArticleMeta[] = [
    "taiwanese-hokkien",
    "taiwanese-hakka"
   ],
-  "sourceCount": 16
+  "sourceCount": 23
  },
  {
   "id": "taiwan-md",
@@ -154,7 +154,7 @@ export const articleMeta: ArticleMeta[] = [
    "google",
    "mind-map"
   ],
-  "sourceCount": 12
+  "sourceCount": 15
  },
  {
   "id": "taide",
@@ -200,7 +200,7 @@ export const articleMeta: ArticleMeta[] = [
    "national-center-for-high-performance-computing",
    "hugging-face"
   ],
-  "sourceCount": 12
+  "sourceCount": 14
  },
  {
   "id": "you-yi-cun-incident",

@@ -49,6 +49,21 @@ export const redLinks: RedLink[] = [
   ]
  },
  {
+  "slug": "matsu",
+  "title": "馬祖",
+  "count": 4,
+  "linkedFrom": [
+   {
+    "id": "taiwan",
+    "title": "台灣"
+   },
+   {
+    "id": "taiwan-strait",
+    "title": "台灣海峽"
+   }
+  ]
+ },
+ {
   "slug": "tencent",
   "title": "騰訊",
   "count": 4,
@@ -110,6 +125,81 @@ export const redLinks: RedLink[] = [
   ]
  },
  {
+  "slug": "national-science-and-technology-council",
+  "title": "國家科學及技術委員會",
+  "count": 3,
+  "linkedFrom": [
+   {
+    "id": "taihu",
+    "title": "臺鵠"
+   },
+   {
+    "id": "taide",
+    "title": "TAIDE"
+   }
+  ]
+ },
+ {
+  "slug": "taiwanese-hokkien",
+  "title": "臺灣台語",
+  "count": 3,
+  "linkedFrom": [
+   {
+    "id": "taiwan",
+    "title": "台灣"
+   },
+   {
+    "id": "taide",
+    "title": "TAIDE"
+   }
+  ]
+ },
+ {
+  "slug": "taiwanese-hakka",
+  "title": "臺灣客語",
+  "count": 3,
+  "linkedFrom": [
+   {
+    "id": "taiwan",
+    "title": "台灣"
+   },
+   {
+    "id": "taide",
+    "title": "TAIDE"
+   }
+  ]
+ },
+ {
+  "slug": "taiwanese-mandarin",
+  "title": "臺灣華語",
+  "count": 3,
+  "linkedFrom": [
+   {
+    "id": "taiwan",
+    "title": "台灣"
+   },
+   {
+    "id": "taide",
+    "title": "TAIDE"
+   }
+  ]
+ },
+ {
+  "slug": "penghu",
+  "title": "澎湖",
+  "count": 3,
+  "linkedFrom": [
+   {
+    "id": "taiwan",
+    "title": "台灣"
+   },
+   {
+    "id": "taiwan-strait",
+    "title": "台灣海峽"
+   }
+  ]
+ },
+ {
   "slug": "line",
   "title": "LINE",
   "count": 3,
@@ -125,6 +215,28 @@ export const redLinks: RedLink[] = [
    {
     "id": "sunny-pili",
     "title": "晴天P莉"
+   }
+  ]
+ },
+ {
+  "slug": "ai-hallucination",
+  "title": "人工智慧幻覺",
+  "count": 2,
+  "linkedFrom": [
+   {
+    "id": "taihu",
+    "title": "臺鵠"
+   }
+  ]
+ },
+ {
+  "slug": "national-central-university",
+  "title": "中央大學",
+  "count": 2,
+  "linkedFrom": [
+   {
+    "id": "taihu",
+    "title": "臺鵠"
    }
   ]
  },
@@ -174,6 +286,39 @@ export const redLinks: RedLink[] = [
   ]
  },
  {
+  "slug": "taihu-benchmark",
+  "title": "台灣人文知識評測基準",
+  "count": 2,
+  "linkedFrom": [
+   {
+    "id": "taihu",
+    "title": "臺鵠"
+   }
+  ]
+ },
+ {
+  "slug": "national-taiwan-normal-university",
+  "title": "台灣師範大學",
+  "count": 2,
+  "linkedFrom": [
+   {
+    "id": "taihu",
+    "title": "臺鵠"
+   }
+  ]
+ },
+ {
+  "slug": "historical-sources",
+  "title": "史料",
+  "count": 2,
+  "linkedFrom": [
+   {
+    "id": "taihu",
+    "title": "臺鵠"
+   }
+  ]
+ },
+ {
   "slug": "steve-jobs",
   "title": "史蒂夫·賈伯斯",
   "count": 2,
@@ -185,6 +330,28 @@ export const redLinks: RedLink[] = [
    {
     "id": "bill-gates",
     "title": "比爾·蓋茲"
+   }
+  ]
+ },
+ {
+  "slug": "bunun",
+  "title": "布農族",
+  "count": 2,
+  "linkedFrom": [
+   {
+    "id": "taiwan",
+    "title": "台灣"
+   }
+  ]
+ },
+ {
+  "slug": "natural-language",
+  "title": "自然語言",
+  "count": 2,
+  "linkedFrom": [
+   {
+    "id": "taihu",
+    "title": "臺鵠"
    }
   ]
  },
@@ -279,6 +446,17 @@ export const redLinks: RedLink[] = [
   ]
  },
  {
+  "slug": "amis",
+  "title": "阿美族",
+  "count": 2,
+  "linkedFrom": [
+   {
+    "id": "taiwan",
+    "title": "台灣"
+   }
+  ]
+ },
+ {
   "slug": "convenience-store",
   "title": "便利商店",
   "count": 2,
@@ -290,6 +468,17 @@ export const redLinks: RedLink[] = [
    {
     "id": "bugcat-capoo",
     "title": "貓貓蟲咖波"
+   }
+  ]
+ },
+ {
+  "slug": "atayal",
+  "title": "泰雅族",
+  "count": 2,
+  "linkedFrom": [
+   {
+    "id": "taiwan",
+    "title": "台灣"
    }
   ]
  },
@@ -324,21 +513,6 @@ export const redLinks: RedLink[] = [
   ]
  },
  {
-  "slug": "matsu",
-  "title": "馬祖",
-  "count": 2,
-  "linkedFrom": [
-   {
-    "id": "taiwan",
-    "title": "台灣"
-   },
-   {
-    "id": "taiwan-strait",
-    "title": "台灣海峽"
-   }
-  ]
- },
- {
   "slug": "national-chengchi-university",
   "title": "國立政治大學",
   "count": 2,
@@ -369,17 +543,13 @@ export const redLinks: RedLink[] = [
   ]
  },
  {
-  "slug": "national-science-and-technology-council",
-  "title": "國家科學及技術委員會",
+  "slug": "national-languages-development-act",
+  "title": "國家語言發展法",
   "count": 2,
   "linkedFrom": [
    {
-    "id": "taihu",
-    "title": "臺鵠"
-   },
-   {
-    "id": "taide",
-    "title": "TAIDE"
+    "id": "taiwan",
+    "title": "台灣"
    }
   ]
  },
@@ -399,6 +569,28 @@ export const redLinks: RedLink[] = [
   ]
  },
  {
+  "slug": "paiwan",
+  "title": "排灣族",
+  "count": 2,
+  "linkedFrom": [
+   {
+    "id": "taiwan",
+    "title": "台灣"
+   }
+  ]
+ },
+ {
+  "slug": "fu-li-chen",
+  "title": "傅立成",
+  "count": 2,
+  "linkedFrom": [
+   {
+    "id": "taihu",
+    "title": "臺鵠"
+   }
+  ]
+ },
+ {
   "slug": "creative-commons",
   "title": "創用CC",
   "count": 2,
@@ -410,6 +602,17 @@ export const redLinks: RedLink[] = [
    {
     "id": "national-cultural-memory-bank",
     "title": "國家文化記憶庫"
+   }
+  ]
+ },
+ {
+  "slug": "prompt-engineering",
+  "title": "提示工程",
+  "count": 2,
+  "linkedFrom": [
+   {
+    "id": "taihu",
+    "title": "臺鵠"
    }
   ]
  },
@@ -485,6 +688,39 @@ export const redLinks: RedLink[] = [
   ]
  },
  {
+  "slug": "new-taiwan-dollar",
+  "title": "新臺幣",
+  "count": 2,
+  "linkedFrom": [
+   {
+    "id": "taiwan",
+    "title": "台灣"
+   }
+  ]
+ },
+ {
+  "slug": "yeh-su-ling",
+  "title": "葉素玲",
+  "count": 2,
+  "linkedFrom": [
+   {
+    "id": "taihu",
+    "title": "臺鵠"
+   }
+  ]
+ },
+ {
+  "slug": "taiwan-nichinichi-shimpo",
+  "title": "漢文台灣日日新報",
+  "count": 2,
+  "linkedFrom": [
+   {
+    "id": "taihu",
+    "title": "臺鵠"
+   }
+  ]
+ },
+ {
   "slug": "super-mario",
   "title": "瑪利歐",
   "count": 2,
@@ -530,47 +766,13 @@ export const redLinks: RedLink[] = [
   ]
  },
  {
-  "slug": "taiwanese-hokkien",
-  "title": "臺灣台語",
+  "slug": "taiwan-sign-language",
+  "title": "臺灣手語",
   "count": 2,
   "linkedFrom": [
    {
     "id": "taiwan",
     "title": "台灣"
-   },
-   {
-    "id": "taide",
-    "title": "TAIDE"
-   }
-  ]
- },
- {
-  "slug": "taiwanese-hakka",
-  "title": "臺灣客語",
-  "count": 2,
-  "linkedFrom": [
-   {
-    "id": "taiwan",
-    "title": "台灣"
-   },
-   {
-    "id": "taide",
-    "title": "TAIDE"
-   }
-  ]
- },
- {
-  "slug": "taiwanese-mandarin",
-  "title": "臺灣華語",
-  "count": 2,
-  "linkedFrom": [
-   {
-    "id": "taiwan",
-    "title": "台灣"
-   },
-   {
-    "id": "taide",
-    "title": "TAIDE"
    }
   ]
  },
@@ -605,17 +807,13 @@ export const redLinks: RedLink[] = [
   ]
  },
  {
-  "slug": "penghu",
-  "title": "澎湖群島",
+  "slug": "dagregister-van-het-kasteel-zeelandia",
+  "title": "熱蘭遮城日誌",
   "count": 2,
   "linkedFrom": [
    {
-    "id": "taiwan",
-    "title": "台灣"
-   },
-   {
-    "id": "taiwan-strait",
-    "title": "台灣海峽"
+    "id": "taihu",
+    "title": "臺鵠"
    }
   ]
  },
@@ -631,6 +829,17 @@ export const redLinks: RedLink[] = [
    {
     "id": "chiang-kai-shek",
     "title": "蔣介石"
+   }
+  ]
+ },
+ {
+  "slug": "retrieval-augmented-generation",
+  "title": "檢索增強生成",
+  "count": 2,
+  "linkedFrom": [
+   {
+    "id": "taihu",
+    "title": "臺鵠"
    }
   ]
  },
@@ -754,17 +963,6 @@ export const redLinks: RedLink[] = [
    {
     "id": "seoul",
     "title": "首爾"
-   }
-  ]
- },
- {
-  "slug": "ai-hallucination",
-  "title": "人工智慧幻覺",
-  "count": 1,
-  "linkedFrom": [
-   {
-    "id": "taihu",
-    "title": "臺鵠"
    }
   ]
  },
@@ -908,17 +1106,6 @@ export const redLinks: RedLink[] = [
    {
     "id": "goose-noodle",
     "title": "鵝肉麵"
-   }
-  ]
- },
- {
-  "slug": "national-central-university",
-  "title": "中央大學",
-  "count": 1,
-  "linkedFrom": [
-   {
-    "id": "taihu",
-    "title": "臺鵠"
    }
   ]
  },
@@ -1363,17 +1550,6 @@ export const redLinks: RedLink[] = [
   ]
  },
  {
-  "slug": "taihu-benchmark",
-  "title": "台灣人文知識評測基準",
-  "count": 1,
-  "linkedFrom": [
-   {
-    "id": "taihu",
-    "title": "臺鵠"
-   }
-  ]
- },
- {
   "slug": "cpc",
   "title": "台灣中油",
   "count": 1,
@@ -1418,17 +1594,6 @@ export const redLinks: RedLink[] = [
   ]
  },
  {
-  "slug": "national-taiwan-normal-university",
-  "title": "台灣師範大學",
-  "count": 1,
-  "linkedFrom": [
-   {
-    "id": "taihu",
-    "title": "臺鵠"
-   }
-  ]
- },
- {
   "slug": "taiwan-high-speed-rail",
   "title": "台灣高鐵",
   "count": 1,
@@ -1447,17 +1612,6 @@ export const redLinks: RedLink[] = [
    {
     "id": "bedtime-story",
     "title": "床編故事"
-   }
-  ]
- },
- {
-  "slug": "historical-sources",
-  "title": "史料",
-  "count": 1,
-  "linkedFrom": [
-   {
-    "id": "taihu",
-    "title": "臺鵠"
    }
   ]
  },
@@ -1491,17 +1645,6 @@ export const redLinks: RedLink[] = [
    {
     "id": "mozart",
     "title": "莫札特"
-   }
-  ]
- },
- {
-  "slug": "bunun",
-  "title": "布農族",
-  "count": 1,
-  "linkedFrom": [
-   {
-    "id": "taiwan",
-    "title": "台灣"
    }
   ]
  },
@@ -1799,17 +1942,6 @@ export const redLinks: RedLink[] = [
    {
     "id": "examination-yuan",
     "title": "考試院"
-   }
-  ]
- },
- {
-  "slug": "natural-language",
-  "title": "自然語言",
-  "count": 1,
-  "linkedFrom": [
-   {
-    "id": "taihu",
-    "title": "臺鵠"
    }
   ]
  },
@@ -2309,17 +2441,6 @@ export const redLinks: RedLink[] = [
   ]
  },
  {
-  "slug": "amis",
-  "title": "阿美族",
-  "count": 1,
-  "linkedFrom": [
-   {
-    "id": "taiwan",
-    "title": "台灣"
-   }
-  ]
- },
- {
   "slug": "umbrella-movement",
   "title": "雨傘運動",
   "count": 1,
@@ -2672,17 +2793,6 @@ export const redLinks: RedLink[] = [
   ]
  },
  {
-  "slug": "atayal",
-  "title": "泰雅族",
-  "count": 1,
-  "linkedFrom": [
-   {
-    "id": "taiwan",
-    "title": "台灣"
-   }
-  ]
- },
- {
   "slug": "pudong",
   "title": "浦東",
   "count": 1,
@@ -2969,17 +3079,6 @@ export const redLinks: RedLink[] = [
   ]
  },
  {
-  "slug": "national-languages-development-act",
-  "title": "國家語言發展法",
-  "count": 1,
-  "linkedFrom": [
-   {
-    "id": "taiwan",
-    "title": "台灣"
-   }
-  ]
- },
- {
   "slug": "keelung",
   "title": "基隆市",
   "count": 1,
@@ -3031,17 +3130,6 @@ export const redLinks: RedLink[] = [
    {
     "id": "bugcat-capoo",
     "title": "貓貓蟲咖波"
-   }
-  ]
- },
- {
-  "slug": "paiwan",
-  "title": "排灣族",
-  "count": 1,
-  "linkedFrom": [
-   {
-    "id": "taiwan",
-    "title": "台灣"
    }
   ]
  },
@@ -3211,17 +3299,6 @@ export const redLinks: RedLink[] = [
   ]
  },
  {
-  "slug": "fu-li-chen",
-  "title": "傅立成",
-  "count": 1,
-  "linkedFrom": [
-   {
-    "id": "taihu",
-    "title": "臺鵠"
-   }
-  ]
- },
- {
   "slug": "supreme-administrative-court",
   "title": "最高行政法院",
   "count": 1,
@@ -3295,17 +3372,6 @@ export const redLinks: RedLink[] = [
    {
     "id": "xi-jinping",
     "title": "習近平"
-   }
-  ]
- },
- {
-  "slug": "prompt-engineering",
-  "title": "提示工程",
-  "count": 1,
-  "linkedFrom": [
-   {
-    "id": "taihu",
-    "title": "臺鵠"
    }
   ]
  },
@@ -3618,17 +3684,6 @@ export const redLinks: RedLink[] = [
   ]
  },
  {
-  "slug": "new-taiwan-dollar",
-  "title": "新臺幣",
-  "count": 1,
-  "linkedFrom": [
-   {
-    "id": "taiwan",
-    "title": "台灣"
-   }
-  ]
- },
- {
   "slug": "new-party",
   "title": "新黨",
   "count": 1,
@@ -3669,17 +3724,6 @@ export const redLinks: RedLink[] = [
    {
     "id": "you-yi-cun-incident",
     "title": "又一村事件"
-   }
-  ]
- },
- {
-  "slug": "yeh-su-ling",
-  "title": "葉素玲",
-  "count": 1,
-  "linkedFrom": [
-   {
-    "id": "taihu",
-    "title": "臺鵠"
    }
   ]
  },
@@ -3827,17 +3871,6 @@ export const redLinks: RedLink[] = [
   ]
  },
  {
-  "slug": "taiwan-nichinichi-shimpo",
-  "title": "漢文台灣日日新報",
-  "count": 1,
-  "linkedFrom": [
-   {
-    "id": "taihu",
-    "title": "臺鵠"
-   }
-  ]
- },
- {
   "slug": "han-river",
   "title": "漢江",
   "count": 1,
@@ -3959,17 +3992,6 @@ export const redLinks: RedLink[] = [
   ]
  },
  {
-  "slug": "taiwan-sign-language",
-  "title": "臺灣手語",
-  "count": 1,
-  "linkedFrom": [
-   {
-    "id": "taiwan",
-    "title": "台灣"
-   }
-  ]
- },
- {
   "slug": "taiwan-bar",
   "title": "臺灣吧",
   "count": 1,
@@ -4087,17 +4109,6 @@ export const redLinks: RedLink[] = [
    {
     "id": "winnie-the-pooh",
     "title": "小熊維尼"
-   }
-  ]
- },
- {
-  "slug": "dagregister-van-het-kasteel-zeelandia",
-  "title": "熱蘭遮城日誌",
-  "count": 1,
-  "linkedFrom": [
-   {
-    "id": "taihu",
-    "title": "臺鵠"
    }
   ]
  },
@@ -4274,17 +4285,6 @@ export const redLinks: RedLink[] = [
    {
     "id": "wang-fei-tian-beng-kai-ju",
     "title": "王妃天崩開局穿越整頓霸凌者佀廣洋"
-   }
-  ]
- },
- {
-  "slug": "retrieval-augmented-generation",
-  "title": "檢索增強生成",
-  "count": 1,
-  "linkedFrom": [
-   {
-    "id": "taihu",
-    "title": "臺鵠"
    }
   ]
  },
