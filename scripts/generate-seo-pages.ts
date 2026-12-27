@@ -7,6 +7,7 @@ import { mkdirSync, writeFileSync, existsSync, readFileSync, copyFileSync } from
 import { join } from 'node:path';
 import { articles } from '../src/data/articles/index';
 import type { Article } from '../src/types';
+import { CATEGORY_SLUGS } from '../src/data/categorySlugs';
 
 const SITE = 'https://idlccp1984.github.io/akashipedia';
 const DIST = join(process.cwd(), 'dist');
@@ -197,6 +198,7 @@ for (const a of articles) {
 const urls = [
   { loc: `${SITE}/`, lastmod: articles.map((a) => a.date).sort().at(-1) },
   ...articles.map((a) => ({ loc: `${SITE}/article/${a.id}/`, lastmod: a.date })),
+  ...Object.values(CATEGORY_SLUGS).map((slug) => ({ loc: `${SITE}/categories/${slug}/`, lastmod: undefined })),
 ];
 writeFileSync(
   join(DIST, 'sitemap.xml'),

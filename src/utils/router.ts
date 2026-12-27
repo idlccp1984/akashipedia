@@ -3,12 +3,20 @@
  * 舊的 hash 網址（#article?id=<id>）進站時自動換成新網址，不會壞。
  * GitHub Pages 深連結靠 build 產生的 404.html 與條目靜態頁接住。
  */
+import { CATEGORY_NAME_BY_SLUG, CATEGORY_SLUGS } from '../data/categorySlugs';
+
 const BASE = import.meta.env.BASE_URL; // '/akashipedia/'（部署）或 '/'（本機）
 
 export const ROUTE_EVENT = 'akashipedia:route';
 
 /** 站內路徑 → 完整網址路徑 */
 export const sitePath = (path: string) => `${BASE}${path.replace(/^\//, '')}`;
+
+/** 分類網址：/categories/<英文代碼>/（傳完整路徑時取最後一段） */
+export const categoryPath = (nameOrPath: string) => {
+  const leaf = nameOrPath.split('/').at(-1) || nameOrPath;
+  return sitePath(`categories/${CATEGORY_SLUGS[leaf] || encodeURIComponent(leaf)}/`);
+};
 
 /** 條目網址 */
 export const articlePath = (id: string) => sitePath(`article/${id}/`);
@@ -39,7 +47,8 @@ export function currentRouteString(): string {
     return `article?id=${id}${section ? `#${section}` : ''}`;
   }
   if (rel.startsWith('categories/')) {
-    const cat = decodeURIComponent(rel.slice('categories/'.length).replace(/\/$/, ''));
+    const seg = decodeURIComponent(rel.slice('categories/'.length).replace(/\/$/, ''));
+    const cat = CATEGORY_NAME_BY_SLUG[seg] || seg; // 英文代碼或舊中文名稱都認
     return cat ? `categories?cat=${encodeURIComponent(cat)}` : 'categories';
   }
   const simple: Record<string, string> = {
@@ -68,7 +77,7 @@ export function cleanPathFor(route: string): string {
   if (main.startsWith('article/')) return `${articlePath(main.split('/')[1])}${suffix}`;
   if (main.startsWith('categories?')) {
     const cat = new URLSearchParams(main.slice(main.indexOf('?') + 1)).get('cat') || '';
-    return sitePath(`categories/${encodeURIComponent(cat)}/`);
+    return categoryPath(cat);
   }
   if (main.startsWith('search?')) return sitePath(`search/${main.slice(main.indexOf('?'))}`);
   if (main.startsWith('archive?')) return sitePath(`archive/${main.slice(main.indexOf('?'))}`);

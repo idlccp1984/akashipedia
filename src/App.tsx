@@ -1,4 +1,4 @@
-import { articlePath, currentRouteString, navigate, ROUTE_EVENT, sitePath, syncCleanUrl } from './utils/router';
+import { articlePath, categoryPath, currentRouteString, navigate, ROUTE_EVENT, sitePath, syncCleanUrl } from './utils/router';
 import React, { useState, useEffect, Component, ReactNode, Suspense, lazy } from 'react';
 import type { User } from 'firebase/auth';
 import { Header } from './components/Header';
@@ -530,7 +530,7 @@ export default function App() {
       setCurrentRoute('categories');
       navigate(
         cat && cat !== ROOT_CATEGORY_NAME
-          ? sitePath(`categories/${encodeURIComponent(cat)}/`)
+          ? categoryPath(cat)
           : sitePath('categories/')
       );
     } else if (route === 'archive' || route === 'history' || route === 'dyk' || route === 'numbers') {
