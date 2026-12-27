@@ -1,3 +1,4 @@
+import { articlePath, currentRouteString, navigate, ROUTE_EVENT, sitePath, syncCleanUrl } from './utils/router';
 import React, { useState, useEffect, Component, ReactNode, Suspense, lazy } from 'react';
 import type { User } from 'firebase/auth';
 import { Header } from './components/Header';
@@ -268,7 +269,8 @@ export default function App() {
   // Hash-based client router
   useEffect(() => {
     const handleHashChange = () => {
-      const rawHash = window.location.hash.replace(/^#\/?/, '').trim();
+      const rawHash = currentRouteString();
+      syncCleanUrl(rawHash);
       // 章節錨點：#article?id=<條目>#<章節名>（比照維基百科 #生平）
       const sectionSplit = rawHash.indexOf('#');
       const hash = sectionSplit >= 0 ? rawHash.slice(0, sectionSplit) : rawHash;
@@ -502,52 +504,59 @@ export default function App() {
 
     handleHashChange();
     window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
+    window.addEventListener('popstate', handleHashChange);
+    window.addEventListener(ROUTE_EVENT, handleHashChange);
+    return () => {
+      window.removeEventListener('hashchange', handleHashChange);
+      window.removeEventListener('popstate', handleHashChange);
+      window.removeEventListener(ROUTE_EVENT, handleHashChange);
+    };
   }, []);
 
   const handleSelectArticle = (articleId: string) => {
     const resolved = resolveArticleId(articleId);
     setSelectedArticleId(resolved);
     setCurrentRoute('article');
-    window.location.hash = `#article?id=${resolved}`;
+    navigate(articlePath(resolved));
   };
 
   const handleNavigate = (route: string, param?: string) => {
     if (route === 'home') {
       setCurrentRoute('home');
-      window.location.hash = '#/';
+      navigate(sitePath(''));
     } else if (route === 'categories') {
       const cat = param || ROOT_CATEGORY_NAME;
       setSelectedCategory(cat);
       setCurrentRoute('categories');
-      window.location.hash =
+      navigate(
         cat && cat !== ROOT_CATEGORY_NAME
-          ? `#categories?cat=${encodeURIComponent(cat)}`
-          : '#categories';
+          ? sitePath(`categories/${encodeURIComponent(cat)}/`)
+          : sitePath('categories/')
+      );
     } else if (route === 'archive' || route === 'history' || route === 'dyk' || route === 'numbers') {
       const tab: ArchiveTab =
         route === 'dyk' ? 'dyk' : route === 'numbers' ? 'numbers' : (param as ArchiveTab) || 'all';
       setArchiveInitialTab(tab);
       setCurrentRoute('archive');
-      window.location.hash = tab === 'all' ? '#archive' : `#archive?tab=${tab}`;
+      navigate(sitePath(tab === 'all' ? 'archive/' : `archive/?tab=${tab}`));
     } else if (route === 'redlinks') {
       setCurrentRoute('redlinks');
-      window.location.hash = '#redlinks';
+      navigate(sitePath('redlinks/'));
     } else if (route === 'search') {
       setCurrentRoute('search');
-      window.location.hash = param ? `#search?q=${encodeURIComponent(param)}` : '#search';
+      navigate(sitePath(param ? `search/?q=${encodeURIComponent(param)}` : 'search/'));
     } else if (route === 'about') {
       setCurrentRoute('about');
-      window.location.hash = '#about';
+      navigate(sitePath('about/'));
     } else if (route === 'guide' || route === 'how-to-add') {
       setCurrentRoute('guide');
-      window.location.hash = '#guide';
+      navigate(sitePath('guide/'));
     } else if (route === 'style-guide' || route === 'manual-of-style') {
       setCurrentRoute('style-guide');
-      window.location.hash = '#style-guide';
+      navigate(sitePath('style-guide/'));
     } else {
       setCurrentRoute('home');
-      window.location.hash = '#/';
+      navigate(sitePath(''));
     }
   };
 
@@ -564,7 +573,7 @@ export default function App() {
   const handleSearch = (query: string) => {
     setSearchQuery(query);
     setCurrentRoute('search');
-    window.location.hash = `#search?q=${encodeURIComponent(query)}`;
+    navigate(sitePath(`search/?q=${encodeURIComponent(query)}`));
   };
 
   const selectedArticleMeta =

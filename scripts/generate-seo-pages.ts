@@ -3,7 +3,7 @@
  * 讓搜尋引擎能逐篇收錄（主站是 hash 路由，爬蟲只看得到首頁）。
  * 同時產生 dist/sitemap.xml。新增條目後 build 會自動重產，不需手動維護。
  */
-import { mkdirSync, writeFileSync, existsSync } from 'node:fs';
+import { mkdirSync, writeFileSync, existsSync, readFileSync, copyFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { articles } from '../src/data/articles/index';
 import type { Article } from '../src/types';
@@ -17,6 +17,11 @@ if (!existsSync(DIST)) {
 }
 
 const ids = new Set(articles.map((a) => a.id));
+// 靜態頁同時載入主站程式：爬蟲看到預先產生的全文，讀者開頁直接進完整介面
+const shell = readFileSync(join(DIST, 'index.html'), 'utf8');
+const appTags = [...shell.matchAll(/<script[^>]*src="[^"]*"[^>]*><\/script>|<link[^>]*rel="stylesheet"[^>]*>/g)]
+  .map((m) => m[0]).join('\n');
+copyFileSync(join(DIST, 'index.html'), join(DIST, '404.html')); // 深連結（分類/搜尋等）靠它接住
 const esc = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -118,7 +123,7 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid #e5e5e5;font-family
 
 function articlePage(a: Article): string {
   const url = `${SITE}/article/${a.id}/`;
-  const appUrl = `${SITE}/#article?id=${a.id}`;
+  
   const desc = a.excerpt.replace(/\s+/g, ' ').slice(0, 160);
   const cats = a.categories?.length ? a.categories : a.category ? [a.category] : [];
   const image = a.banner?.url || a.infobox?.image?.url;
@@ -166,6 +171,7 @@ function articlePage(a: Article): string {
 <style>${CSS}</style>
 </head>
 <body>
+<div id="root">
 <main>
 <header class="site"><a href="${SITE}/">阿卡西百科</a></header>
 <h1>${esc(a.title)}</h1>
@@ -173,9 +179,10 @@ ${a.aliases?.length ? `<p class="aliases">別名：${a.aliases.map(esc).join('�
 ${infobox}
 ${markdownToHtml(a.markdown)}
 ${refs}
-<a class="open-app" href="${appUrl}">在阿卡西百科開啟本條目</a>
 <footer>${cats.length ? `分類：${cats.map((c) => esc(c.split('/').join(' › '))).join('、')}<br>` : ''}阿卡西百科 – 基於事實與客觀底線的自由民主百科全書</footer>
 </main>
+</div>
+${appTags}
 </body>
 </html>
 `;

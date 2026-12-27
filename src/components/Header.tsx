@@ -1,3 +1,4 @@
+import { navigate, sitePath } from '../utils/router';
 import React, { useState, useEffect } from 'react';
 import { Search, Menu, Shuffle } from 'lucide-react';
 import { articleMeta as articles } from '../data/articleMeta.generated';
@@ -57,7 +58,7 @@ export function Header({
           </button>
 
           <a
-            href="#/"
+            href={sitePath('')} onClick={(e) => { e.preventDefault(); navigate(sitePath('')); }}
             onClick={(e) => {
               e.preventDefault();
               onNavigate('home');

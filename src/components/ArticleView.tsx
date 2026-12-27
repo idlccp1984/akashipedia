@@ -1,3 +1,4 @@
+import { articlePath, navigate } from '../utils/router';
 import React, { useState, useMemo, useEffect } from 'react';
 import { Article } from '../types';
 import { articleMeta as articles } from '../data/articleMeta.generated';
@@ -271,7 +272,7 @@ export function ArticleView({
             onError={() => setBannerError(true)}
             className="relative mx-auto block w-full h-56 sm:w-auto sm:h-auto max-w-full max-h-[75vh] object-cover sm:object-contain cursor-pointer"
             title="點擊查看圖片來源"
-            onClick={() => { window.location.hash = `#article?id=${article.id}#${encodeURIComponent('圖片來源')}`; }}
+            onClick={() => { navigate(`${articlePath(article.id)}#${encodeURIComponent('圖片來源')}`); }}
           />
           {/* Legibility dark scrim behind title area */}
           <div
@@ -402,7 +403,7 @@ export function ArticleView({
               {article.infobox?.image && !infoboxImgError && (
                 <figure className="order-first sm:order-none sm:w-44 shrink-0 pt-2 text-center space-y-1.5">
                   <a
-                    href={`#article?id=${article.id}#${encodeURIComponent('圖片來源')}`}
+                    href={`${articlePath(article.id)}#${encodeURIComponent('圖片來源')}`}
                     title="點擊查看圖片來源"
                     className="block cursor-pointer"
                   >
@@ -489,7 +490,7 @@ export function ArticleView({
                   }`}
                 >
                   <a
-                    href={`#article?id=${article.id}#${encodeURIComponent(h.text)}`}
+                    href={`${articlePath(article.id)}#${encodeURIComponent(h.text)}`}
                     className="hover:text-blue-700 dark:hover:text-blue-400 hover:underline transition-colors inline-flex items-baseline gap-1.5 text-left cursor-pointer"
                   >
                     <span className="font-mono text-neutral-400 text-[11px] shrink-0">
@@ -502,7 +503,7 @@ export function ArticleView({
               {article.sources && article.sources.length > 0 && (
                 <li className="pt-0.5">
                   <a
-                    href={`#article?id=${article.id}#${encodeURIComponent('參考資料')}`}
+                    href={`${articlePath(article.id)}#${encodeURIComponent('參考資料')}`}
                     className="hover:text-blue-700 dark:hover:text-blue-400 hover:underline transition-colors inline-flex items-baseline gap-1.5 text-left cursor-pointer"
                   >
                     <span className="font-mono text-neutral-400 text-[11px] shrink-0">
