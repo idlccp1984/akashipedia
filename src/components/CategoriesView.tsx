@@ -329,27 +329,6 @@ export function CategoriesView({
             )}
           </section>
 
-          {parentCategories.length > 0 && (
-            <nav
-              aria-label="本分類所屬分類"
-              className="border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-[#14181d] px-4 py-3 text-xs sm:text-sm text-neutral-600 dark:text-neutral-400"
-            >
-              <span className="font-medium text-neutral-800 dark:text-neutral-200">
-                本分類屬於 {parentCategories.length} 個分類：
-              </span>
-              {parentCategories.map((parent, i) => (
-                <span key={parent.path}>
-                  {i > 0 && <span className="mx-1 text-neutral-300 dark:text-neutral-600">|</span>}
-                  <button
-                    onClick={() => handleCategoryClick(parent.path)}
-                    className="text-[#0645ad] dark:text-[#6b9eff] hover:underline cursor-pointer"
-                  >
-                    {parent.name}
-                  </button>
-                </span>
-              ))}
-            </nav>
-          )}
         </>
       )}
     </div>
