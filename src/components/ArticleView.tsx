@@ -360,7 +360,7 @@ export function ArticleView({
             : article.title;
         const subtitle = article.infobox?.subtitle;
         return (
-          <aside aria-label="條目資訊框" className="my-6 font-sans">
+          <aside aria-label="條目資訊框" className="infobox-box my-6 font-sans">
             <div className="pb-2 border-b border-neutral-200 dark:border-neutral-800 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
               <h2 className="font-serif font-bold text-sm sm:text-base text-neutral-900 dark:text-neutral-100">
                 {boxTitle}

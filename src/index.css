@@ -300,3 +300,37 @@ html.dark[data-plain-links='true'] aside[aria-label='條目資訊框'] dd button
 @media (prefers-reduced-motion: reduce) {
   .skeleton-shimmer, .skeleton-progress { animation: none; }
 }
+
+/* 資訊框樣式（顯示設定） */
+html[data-infobox-style='card'] .infobox-box {
+  border: 1px solid rgb(229 229 229);
+  border-radius: 1rem;
+  padding: 1rem 1.25rem;
+  background: rgb(250 250 250);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.06);
+}
+.dark html[data-infobox-style='card'] .infobox-box,
+html.dark[data-infobox-style='card'] .infobox-box {
+  border-color: rgb(38 38 38);
+  background: rgb(20 24 29);
+}
+html[data-infobox-style='wiki'] .infobox-box {
+  border: 1px solid rgb(162 169 177);
+  background: rgb(248 249 250);
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+}
+html.dark[data-infobox-style='wiki'] .infobox-box {
+  border-color: rgb(84 92 102);
+  background: rgb(20 24 29);
+}
+html[data-infobox-style='minimal'] .infobox-box {
+  border: none;
+  background: transparent;
+  padding: 0;
+}
+html[data-infobox-style='minimal'] .infobox-box dl > div {
+  border-bottom: none;
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+}

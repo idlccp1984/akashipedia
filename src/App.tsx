@@ -85,6 +85,7 @@ const DEFAULT_SETTINGS: UserSettings = {
   lineHeight: 'normal',
   hideFootnotes: false,
   plainLinks: false,
+  infoboxStyle: 'classic',
 };
 
 const FONT_SIZE_MAP: Record<FontSizeSetting, string> = {
@@ -204,6 +205,7 @@ export default function App() {
     root.dataset.lineHeight = settings.lineHeight;
     root.dataset.hideFootnotes = String(Boolean(settings.hideFootnotes));
     root.dataset.plainLinks = String(Boolean(settings.plainLinks));
+    root.dataset.infoboxStyle = settings.infoboxStyle || 'classic';
     root.style.fontSize = FONT_SIZE_MAP[settings.fontSize] || '16px';
 
     if (settings.themeMode === 'system') {

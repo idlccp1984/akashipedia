@@ -122,6 +122,8 @@ export type FontFamilySetting = 'default' | 'sans' | 'serif' | 'kai' | 'mono';
 export type FontSizeSetting = 'sm' | 'base' | 'lg' | 'xl';
 export type LineHeightSetting = 'compact' | 'normal' | 'relaxed';
 
+export type InfoboxStyleSetting = 'classic' | 'card' | 'wiki' | 'minimal';
+
 export interface UserSettings {
   themeMode: ThemeMode;
   monochrome: boolean;
@@ -130,6 +132,7 @@ export interface UserSettings {
   lineHeight: LineHeightSetting;
   hideFootnotes: boolean;
   plainLinks: boolean;
+  infoboxStyle: InfoboxStyleSetting;
 }
 
 

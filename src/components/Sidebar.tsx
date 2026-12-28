@@ -597,6 +597,45 @@ export function Sidebar({
                   </button>
                 </section>
 
+                {/* 6. 資訊框樣式 */}
+                <section className="space-y-2">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-neutral-500 dark:text-neutral-400">
+                    <SlidersHorizontal className="w-3.5 h-3.5" />
+                    <span>資訊框樣式</span>
+                  </div>
+                  <div className="grid grid-cols-4 gap-1.5" role="radiogroup" aria-label="資訊框樣式">
+                    {(
+                      [
+                        { id: 'classic', label: '經典' },
+                        { id: 'card', label: '卡片' },
+                        { id: 'wiki', label: '維基' },
+                        { id: 'minimal', label: '極簡' },
+                      ] as const
+                    ).map((opt) => {
+                      const active = (settings.infoboxStyle || 'classic') === opt.id;
+                      return (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          role="radio"
+                          aria-checked={active}
+                          onClick={() => onUpdateSettings({ infoboxStyle: opt.id })}
+                          className={`py-2 px-1 rounded-xl border text-xs font-medium transition-colors cursor-pointer ${
+                            active
+                              ? 'border-neutral-900 dark:border-neutral-100 bg-neutral-900 dark:bg-neutral-100 text-white dark:text-neutral-900'
+                              : 'border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-300 hover:bg-neutral-50 dark:hover:bg-neutral-800/50'
+                          }`}
+                        >
+                          {opt.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
+                    條目頁資訊框的外觀：經典為現行樣式，卡片加邊框圓角，維基仿維基百科灰底框，極簡去掉分隔線。
+                  </p>
+                </section>
+
                 <button
                   type="button"
                   onClick={onResetSettings}
